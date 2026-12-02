@@ -30,12 +30,12 @@ topic_v2:
     internal-label: Data collection
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: cd12bd7f6943be6c58694af1374d32a1639d1578
+source-git-commit: b8df7948f34976921078790fe74b57bf4489173b
 workflow-type: tm+mt
-source-wordcount: '1117'
+source-wordcount: '1179'
 ht-degree: 1%
 ---
-# Conversation Insights
+# Konversationserkenntnisse
 
 {{release-limited-testing}}
 
@@ -60,15 +60,20 @@ Mit Conversation Insights können Sie Folgendes verstehen:
 
 Sie können feststellen, wie Ihre Agenten die Richtlinien einhalten, wie genau die Agenten die Markenrichtlinien einhalten und ob die Ergebnisse die Kosten für die Ausführung von Agenten rechtfertigen.
 
+>[!IMPORTANT]
+>
+>Sie sind dafür verantwortlich, sicherzustellen, dass die Konversationsdaten, die Sie Adobe zur Verfügung stellen, Ihren geltenden Datenschutz- und Datenschutzverpflichtungen entsprechen, einschließlich der Entfernung oder anderweitigen Adressierung von personenbezogenen Daten (PII), sofern erforderlich. Adobe scannt Konversationsdaten nicht auf personenbezogene Daten oder andere vertrauliche Informationen und bereinigt, redigiert oder entfernt diese Informationen nicht automatisch aus den von Ihnen bereitgestellten Daten.
+
+
 
 ## Konzepte
 
-Auf einer hohen Ebene in Conversation Insights [&#x200B; eine &#x200B;](#conversation) von korrelierten [Wendungen](#turn). Jeder Zug kann unabhängig über Ereignisse [Eingabeaufforderung](#prompt), [Antwort](#response) und [Feedback](#feedback) verfügen. [Signale](#signal) sind strukturierte Beobachtungen, die aus der Konversation abgeleitet werden, während der gemischte Datensatz die Quellereignisse und Signale für das Reporting zusammenführt.
+Auf einer hohen Ebene in Conversation Insights ist eine [Konversation](#conversation) eine Sequenz von korrelierten [Wendungen](#turn). Jeder Zug kann unabhängig [Eingabeaufforderungen](#prompt), [Antworten](#response) und [Rückmeldungen](#feedback) senden. [Signale](#signal) sind strukturierte Beobachtungen, die aus der Konversation abgeleitet werden, während der gemischte Datensatz die Quellereignisse und Signale für das Reporting zusammenführt.
 
 Conversation Insights analysiert Interaktionen von Agenten auf zwei Ebenen:
 
-* [Konversationsebene](#conversation) Die vollständige Interaktion zwischen einem Benutzer und einem Agenten, die mehrere Runden enthält.
-* [Turn](#turn)-Ebene: Ein Interaktionszyklus innerhalb dieser Konversation, bestehend aus einer Benutzeraufforderung und einer Agentenantwort.
+* [Konversationsebene](#conversation): Die vollständige Interaktion zwischen einem Benutzer und einem Agenten, die mehrere Runden enthält.
+* [Turn](#turn) level: Ein Interaktionszyklus innerhalb dieser Konversation, bestehend aus einer Benutzeraufforderung und einer Agentenantwort.
 
 Die Agent-Anwendung oder der Service gibt konversationsbezogene Erlebnisereignisse in Experience Platform aus. Eingabeaufforderungs-, Antwort- und Feedback-Ereignisdaten können unabhängig voneinander eintreffen. Platform-Services korrelieren und verschmelzen diese Ereignisse zu einem Turn-Level-Datensatz, reichern die Daten optional mit extrahierten Signalen an und stellen die resultierenden Daten für Customer Journey Analytics-Berichte zur Verfügung.
 
@@ -83,7 +88,7 @@ Eine Konversation ist die Container- oder Gruppierungsebene. Dieser Container is
 * Wie hat sich Sentiment in einem Gespräch verändert?
 * Welche Gespräche führten schließlich zu einer Konversion?
 
-Weitere Informationen zur Implementierung finden Sie im [Konversation](./implement.md#conversation)-Objekt in der Dokumentation [Konversationseinblicke implementieren](./implement.md).
+Details zur Implementierung finden Sie im Objekt [Konversation](./implement.md#conversation) in der Dokumentation [Konversationseinblicke implementieren](./implement.md).
 
 ### abbiegen
 
@@ -97,7 +102,7 @@ Eine typische Wendung besteht aus
 
 Der Zug ist das primäre Analyseobjekt für Berichtszwecke. Der Conversation Blender-Service kombiniert die verfügbaren Eingabeaufforderungen, Antwort-, Feedback- und Signalinformationen in Turn-Level-Aufzeichnungen.
 
-Weitere Informationen zur Implementierung finden Sie im [Turn](./implement.md#turn)-Objekt in der Dokumentation [Implementieren von Konversationserkenntnissen](./implement.md) .
+Details zur Implementierung finden Sie im Objekt [Turn](./implement.md#turn) in der Dokumentation [Conversation Insights implementieren](./implement.md).
 
 ### Eingabeaufforderung
 
@@ -117,7 +122,7 @@ Die Eingabeaufforderung ist die primäre Eingabe, aus der Conversation Insights 
 * Die Sentiment des Benutzers
 * Andere unterstützte Signale
 
-Weitere Informationen zur Implementierung finden Sie im [Eingabeaufforderung](./implement.md#prompt)-Objekt in der Dokumentation [Implementieren von Konversationseinblicken](./implement.md).
+Details zur Implementierung finden Sie im Objekt [prompt](./implement.md#prompt) in der Dokumentation [Unterhaltungs-Insights implementieren](./implement.md).
 
 ### Antwort
 
@@ -133,7 +138,7 @@ Eine Antwort enthält oft verschiedene Inhaltstypen. Beispiel:
 
 Diese Unterscheidung ist nützlich, da die Analyse die Hauptantwort von unterstützenden Links, Zitaten, Anzeigen oder anderen Antwortkomponenten trennen muss.
 
-Weitere Informationen zur Implementierung finden Sie im [Antwort](./implement.md#response)-Objekt in der Dokumentation [Implementieren von Konversationseinblicken](./implement.md).
+Details zur Implementierung finden Sie im Objekt [Antwort](./implement.md#response) in der Dokumentation [Unterhaltungs-Insights implementieren](./implement.md).
 
 ### Feedback
 
@@ -148,13 +153,13 @@ Das Feedback kann Folgendes enthalten:
 
 Feedback muss nicht unbedingt gleichzeitig mit der Eingabeaufforderung oder der Antwort verfügbar sein. Sie können das Feedback zu einem späteren Zeitpunkt über die Agentenanwendung oder den Service senden, nachdem der Benutzer die Antwort ausgewertet hat.
 
-Weitere Informationen zur Implementierung finden Sie im [Feedback](./implement.md#feedback)-Objekt in der Dokumentation [Implementieren von &#x200B;](./implement.md) .
+Details zur Implementierung finden Sie im Objekt [feedback](./implement.md#feedback) in der Dokumentation [Unterhaltungs-Insights implementieren](./implement.md).
 
 ### Signal
 
 Ein Signal ist eine strukturierte analytische Beobachtung über Konversationsinhalte. Der Signalextraktionsdienst extrahiert Signale.
 
-Weitere Informationen zur Implementierung finden Sie im [Signal](./implement.md#signal)-Objekt in der Dokumentation [Implementieren von Konversationserkenntnissen](./implement.md) .
+Details zur Implementierung finden Sie im Objekt [Signal](./implement.md#signal) in der Dokumentation [Unterhaltungs-Insights implementieren](./implement.md).
 
 
 ### Agent
@@ -165,7 +170,7 @@ Um die Agentenanwendung oder den Service zu identifizieren, sind für jedes Conv
 
 Wenn Ihr Agent-Erlebnisprogramm den Aufruf von Fähigkeiten unterstützt, die während der Verarbeitung aufgerufene Funktionen darstellen, können Sie diese Fähigkeitsaufrufe als Teil der Feldergruppe für Agenteninformationen hinzufügen.
 
-Weitere Informationen zur Implementierung finden Sie in der [Agenteninformationen](./implement.md#agentic-information-field-group) in der Dokumentation [Implementieren von &#x200B;](./implement.md)&quot;.
+Details zur Implementierung finden Sie in der [Dokumentation zu Implementierungseinblicken](./implement.md) in der [Feldergruppe für Agenteninformationen](./implement.md#agentic-information-field-group).
 
 
 ## Funktionsweise
@@ -173,17 +178,17 @@ Weitere Informationen zur Implementierung finden Sie in der [Agenteninformatione
 Conversation Insights basiert auf drei Kernfunktionen:
 
 * **Datenerfassung**: Ermöglicht es Benutzenden zu verstehen, wie gut LLM und Agenten ihre Aufgaben ausführen. Die Datenerfassung ist erforderlich, um alle erforderlichen Datenpunkte zu erfassen.
-* **Signalextraktion und Konversationsmischung**: Wandelt die unstrukturierten Eingabeaufforderungen und Antworten (auch als „Turns“ bezeichnet) in berichtbare Datenpunkte um, z. B. Intent und Sentiment. Damit Anwender in großem Umfang Berichte zu diesen Datenpunkten erstellen können.
-* **Reporting**: Um die Effektivität und den ROI eines Agenten zu ermitteln, analysieren Sie Konversationen im großen Maßstab im Kontext des Kunden-Journey.
+* **Signalextraktion und Konversationsmischung**: Wandelt die unstrukturierten Eingabeaufforderungen und Antworten (auch als „Turns“ bezeichnet) in reportable Datenpunkte um, z. B. Intent und Sentiment. Damit Anwender in großem Umfang Berichte zu diesen Datenpunkten erstellen können.
+* **Berichterstellung**: Um die Effektivität und den ROI eines Agenten zu ermitteln, müssen Konversationen im Kontext der Kunden-Journey analysiert werden.
 
-Im Folgenden wird der Gesamtprozess der Datenerfassung, Signalextraktion und Konversationsmischung beschrieben.
+Der gesamte Prozess der Datenerfassung, Signalextraktion und Konversationsmischung wird im folgenden Abschnitt beschrieben.
 
-![Konversation Insights Wie es funktioniert Illustration](assets/conversation-insights.png){zoomable="yes"}
+![Konversationserkenntnisse: Funktionsweise Abbildung](assets/conversation-insights.png){zoomable="yes"}
 
 | | Beschreibung |
 |---|---|
-| 1 | Sie instrumentieren Ihr Agentprogramm oder Ihren Service, um Ereignisse zu erstellen, die Eingabeaufforderungen ![CommentText](/help/assets/icons2/CommentText.svg), Antworten ![CommentReply](/help/assets/icons2/CommentReply.svg) und Feedback-![&#x200B; (Feedback](/help/assets/icons2/Feedback.svg)-Datensätze enthalten.<br/>Weitere Informationen zum Instrumentieren der Agentenanwendung oder des Services finden Sie in der [Implementierungsdokumentation](./implement.md). |
-| 2 | Der Signalextraktions-Service extrahiert Signale aus den Eingabeaufforderungen ![CommentText](/help/assets/icons2/CommentText.svg), Antworten ![CommentReply](/help/assets/icons2/CommentReply.svg) und Feedback-Datensätzen ![Feedback](/help/assets/icons2/Feedback.svg) als Signalereignisse ![OnAir](/help/assets/icons/OnAir.svg) und speichert diese Signalereignisse in einem neuen Datensatz.<br>Dieser Schritt wird als Teil der Definition einer „Conversation [&quot;-Konfiguration &#x200B;](./configure.md). |
-| 3 | Der Conversation Blender-Service blendet die Ereignisse aus den ![CommentText](/help/assets/icons2/CommentText.svg), Antworten ![CommentReply](/help/assets/icons2/CommentReply.svg), Feedback ![Feedback](/help/assets/icons2/Feedback.svg) und Signalen ![OnAir](/help/assets/icons/OnAir.svg)-Ereignisdatensätzen zusammen und gibt die blended ![Merge](/help/assets/icons/Merge.svg)events in einen neuen Datensatz aus.<br>Dieser Schritt wird als Teil der Definition einer „Conversation [&quot;-Konfiguration &#x200B;](./configure.md). |
-| 4 | Der gemischte ![Zusammenführen](/help/assets/icons/Merge.svg)-Datensatz wird Teil der Verbindung und die Komponenten, die in dem Schema definiert sind, das für den gemischten Datensatz verwendet wird, werden Teil der Datenansicht.<br>Dieser Schritt wird als Teil der Definition einer „Conversation [&quot;-Konfiguration &#x200B;](./configure.md). |
+| 1 | Sie instrumentieren Ihre Agentenanwendung oder Ihren Service, um Ereignisse zu erstellen, die Eingabeaufforderungen ![CommentText](/help/assets/icons2/CommentText.svg), Antworten ![CommentReply](/help/assets/icons2/CommentReply.svg) und Feedback-![Feedback](/help/assets/icons2/Feedback.svg)-Datensätze enthalten.<br/>Weitere Informationen zum Instrumentieren der Agentenanwendung oder des Services finden Sie in der [Implementierungsdokumentation](./implement.md). |
+| 2 | Der Signalextraktions-Service extrahiert Signale aus den Eingabeaufforderungen ![Kommentartext](/help/assets/icons2/CommentText.svg), Antworten ![KommentarAntwort](/help/assets/icons2/CommentReply.svg) und Feedback-Datensätzen ![Feedback](/help/assets/icons2/Feedback.svg) als Signalereignisse ![OnAir](/help/assets/icons/OnAir.svg) und speichert diese Signalereignisse in einem neuen Datensatz.<br>Dieser Schritt wird als Teil der Definition einer [Conversation Insights-Konfiguration](./configure.md) implementiert. |
+| 3 | Der Conversation Blender-Service blendet die Ereignisse aus den Eingabeaufforderungen ![CommentText](/help/assets/icons2/CommentText.svg), den Antworten ![CommentReply](/help/assets/icons2/CommentReply.svg), dem Feedback ![Feedback](/help/assets/icons2/Feedback.svg) und den Signalen ![OnAir](/help/assets/icons/OnAir.svg)-Ereignisdatensätzen zusammen und gibt die gemischten ![Ereignisse zusammenführen](/help/assets/icons/Merge.svg) in einen neuen Datensatz aus.<br>Dieser Schritt wird als Teil der Definition einer [Conversation Insights-Konfiguration](./configure.md) implementiert. |
+| 4 | Der gemischte ![Zusammenführungsdatensatz](/help/assets/icons/Merge.svg) wird Teil der Verbindung und die Komponenten, die in dem für den gemischten Datensatz verwendeten Schema definiert sind, werden Teil der Datenansicht.<br>Dieser Schritt wird als Teil der Definition einer [Conversation Insights-Konfiguration](./configure.md) implementiert. |
 
