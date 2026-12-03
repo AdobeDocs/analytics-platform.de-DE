@@ -1,5 +1,5 @@
 ---
-description: Administrierende sind für die Überwachung des Zustands des Datenwörterbuchs zuständig. Dazu gehört auch, ob Komponenten Daten erfassen, genehmigt worden sind, Beschreibungen enthalten und frei von Duplikaten sind.
+description: Administrierende sind für das Monitoring der Gesundheit des Datenwörterbuchs zuständig. Dazu gehört auch, ob Komponenten Daten erfassen, genehmigt worden sind, Beschreibungen enthalten und frei von Duplikaten sind.
 title: Überwachen des Zustands des Datenwörterbuchs
 feature: Components
 role: Admin
@@ -31,7 +31,7 @@ ht-degree: 87%
 >[!CONTEXTUALHELP]
 >id="component_datadictionary"
 >title="Datenwörterbuch"
->abstract="Wenn diese Option ausgewählt ist, wird die primäre Komponente für alle Benutzenden freigegeben, die Zugriff auf die duplizierten Komponenten haben (sowohl für die Verantwortlichen als auch für alle anderen Benutzenden, für die die Komponenten freigegeben sind). Diese Benutzenden können die primäre Komponente dann für zukünftige Projekte aus der Komponentenliste auswählen. Sie können die Komponente jedoch nicht bearbeiten, selbst wenn sie die Verantwortlichen einer duplizierten Komponente waren, die konsolidiert wurde. <br/>Diese Option ist nur verfügbar, wenn die primäre Komponente ein Segment, eine berechnete Metrik oder ein Datumsbereich ist. Metriken und Dimensionen sind stets für alle Benutzenden verfügbar."
+>abstract="Wenn diese Option ausgewählt ist, wird die primäre Komponente für alle Benutzenden freigegeben, die Zugriff auf die Duplikat-Komponenten haben (sowohl für die Verantwortlichen als auch für alle anderen Benutzenden, für die die Komponenten freigegeben sind). Diese Benutzenden können die primäre Komponente dann für zukünftige Projekte aus der Komponentenliste auswählen. Sie können die Komponente jedoch nicht bearbeiten, selbst wenn sie die Verantwortlichen einer Duplikat-Komponente waren, die konsolidiert wurde. <br/>Diese Option ist nur verfügbar, wenn die primäre Komponente ein Segment, eine berechnete Metrik oder ein Datumsbereich ist. Metriken und Dimensionen sind stets für alle Benutzenden verfügbar."
 >
 >When this option is deselected, the primary component still replaces duplicates in existing projects and segments, but users who didn't previously have access to it can't access it from the component list for future projects. "
 
@@ -42,7 +42,7 @@ ht-degree: 87%
 >[!CONTEXTUALHELP]
 >id="datadictionary_share_primary"
 >title="Primäre Komponente freigeben"
->abstract="Wenn diese Option ausgewählt ist, wird die primäre Komponente für alle Benutzenden freigegeben, die Zugriff auf die duplizierten Komponenten haben (sowohl für die Verantwortlichen als auch für alle anderen Benutzenden, für die die Komponenten freigegeben sind). Diese Benutzenden können die primäre Komponente dann für zukünftige Projekte aus der Komponentenliste auswählen. Sie können die Komponente jedoch nicht bearbeiten, selbst wenn sie die Verantwortlichen einer duplizierten Komponente waren, die konsolidiert wurde."
+>abstract="Wenn diese Option ausgewählt ist, wird die primäre Komponente für alle Benutzenden freigegeben, die Zugriff auf die Duplikat-Komponenten haben (sowohl für die Verantwortlichen als auch für alle anderen Benutzenden, für die die Komponenten freigegeben sind). Diese Benutzenden können die primäre Komponente dann für zukünftige Projekte aus der Komponentenliste auswählen. Sie können die Komponente jedoch nicht bearbeiten, selbst wenn sie die Verantwortlichen einer Duplikat-Komponente waren, die konsolidiert wurde."
 
 <!-- markdownlint-disable MD034 -->
 
@@ -79,7 +79,7 @@ So identifizieren Sie Probleme mit Ihrem Datenwörterbuch:
 
    Das Fenster „Datenwörterbuch“ wird angezeigt.
 
-   ![Administratoransicht des Datenwörterbuchs mit Zustand des Wörterbuchs](assets/data-dictionary-admin.png)
+   Administratoransicht des ![Datenwörterbuchs zeigt Zustand des Wörterbuchs an](assets/data-dictionary-admin.png)
 
 1. Stellen Sie sicher, dass im Dropdown-Menü die richtige Datenansicht ausgewählt ist.
 

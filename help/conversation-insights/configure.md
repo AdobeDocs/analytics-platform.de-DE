@@ -48,7 +48,7 @@ Wenn Sie eine Conversation Insights-Konfiguration erstellen oder bearbeiten, geb
 
 Nur Systemadministratoren können Conversation Insights-Konfigurationen erstellen oder bearbeiten.
 
-Sie können Konfigurationen über die Benutzeroberfläche „Conversation Insights[Konfigurationen“ erstellen oder &#x200B;](./manage.md).
+Sie können Konfigurationen über die [Konfigurationsschnittstelle für Conversation Insights](./manage.md) erstellen oder bearbeiten.
 
 ## Fehlenden kombinierten Datensatz wiederherstellen
 
@@ -59,78 +59,78 @@ Wenn Sie eine Konfiguration bearbeiten und der für die Konfiguration generierte
 
 Für jede Konfiguration:
 
-1. Geben **[!UICONTROL im Abschnitt]** die folgenden Informationen an:
+1. Geben Sie im Abschnitt **[!UICONTROL Details]** die folgenden Informationen an:
 
-   ![Details zu Conversation Insights](assets/conversation-insights-configuration-details.png)
+   ![Details zu Konversations-Insights](assets/conversation-insights-configuration-details.png)
 
    | Feld | Beschreibung |
    |---------|----------|
    | **[!UICONTROL Name]** | Geben Sie einen Namen für die Konfiguration an. |
-   | **[!UICONTROL Sandbox]** | Wählen Sie die Experience Platform-Sandbox aus, die die Eingabeaufforderungen, Antworten und Feedback-Ereignis-Datensätze enthält, die Sie Ihrer Verbindung hinzufügen möchten. Sie werden benachrichtigt, wenn für die ausgewählte Sandbox keine kompatiblen Datensätze verfügbar sind. |
+   | **[!UICONTROL Sandbox]** | Select Die Experience Platform-Sandbox, die die Eingabeaufforderungen, Antworten und Feedback-Ereignis-Datensätze enthält, die Sie Ihrer Verbindung hinzufügen möchten. Sie werden benachrichtigt, wenn für die ausgewählte Sandbox keine kompatiblen Datensätze verfügbar sind. |
 
-1. Geben **[!UICONTROL im Abschnitt]** die folgenden Informationen an:
+1. Geben Sie im Abschnitt **[!UICONTROL Datensätze]** die folgenden Informationen an:
 
-   ![Conversation Insights-Datensätze](assets/conversation-insights-configuration-datasets.png)
+   ![Datensätze für Konversationserkenntnisse](assets/conversation-insights-configuration-datasets.png)
 
    | Feld | Beschreibung |
    |---------|----------|
-   | **[!UICONTROL Eingabeaufforderung für Ereignisdatensatz]** | Wählen Sie den Datensatz aus, der die Eingabeaufforderungsereignisdaten enthält. |
-   | **[!UICONTROL Datensatz für Antwortereignisse]** | Wählen Sie den Datensatz aus, der die Ereignisdaten für Antworten enthält. |
-   | **[!UICONTROL Feedback-Ereignisdatensatz]** | Wählen Sie den Datensatz aus, der die Feedback-Ereignisdaten enthält. |
+   | **[!UICONTROL Eingabeaufforderung für Ereignisdatensatz]** | Select : Der Datensatz, der die Ereignisdaten zu Eingabeaufforderungen enthält. |
+   | **[!UICONTROL Ereignis-Datensatz für Antworten]** | Select : Der Datensatz, der die Antwortereignisdaten enthält. |
+   | **[!UICONTROL Feedback-Ereignisdatensatz]** | Select : Der Datensatz, der die Feedback-Ereignisdaten enthält. |
 
-   Wenn ein Datensatz sowohl Eingabeaufforderungen als auch Antworten enthält, wählen Sie denselben Datensatz für **[!UICONTROL Eingabeaufforderungsereignis-Datensatz]** und **[!UICONTROL Antwortereignis-Datensatz]**.
+   Wenn ein Datensatz sowohl Eingabeaufforderungen als auch Antworten enthält, wählen Sie denselben Datensatz für den Ereignisdatensatz **[!UICONTROL Eingabeaufforderungen]** und den Ereignisdatensatz **[!UICONTROL Antworten]**.
 
-   Die Option [Angeben von gemischten Unterhaltungen](#blend-specification) über **[!UICONTROL Konfigurieren von gemischten Spezifikationen]** ist nur einmal verfügbar:
+   Die Option zum [Angeben von gemischten Konversationen](#blend-specification) bis **[!UICONTROL Konfigurieren von gemischten Spezifikationen]** ist nur einmal verfügbar:
    * Diese Konfiguration ist abgeschlossen.
    * Alle Datensätze sind verfügbar.
-   * Sie verfügen über Customer Journey Analytics [Berechtigungen zum Bearbeiten von Verbindungen](/help/technotes/access-control.md).
+   * Sie verfügen über [Berechtigungen für Customer Journey Analytics zum Bearbeiten von Verbindungen](/help/technotes/access-control.md).
 
-1. Wenn im Abschnitt **[!UICONTROL Verbindung]** bereits keine Verbindung konfiguriert ist, wählen Sie mit **[!UICONTROL Verbindung auswählen]** eine Verbindung aus.
+1. Wenn im Abschnitt **[!UICONTROL Verbindung]** noch keine Verbindung konfiguriert ist, wählen Sie mithilfe von **[!UICONTROL Select a-Verbindung]** eine Verbindung aus.
 
    ![Conversation Insights-Verbindung](assets/conversation-insights-configuration-connection.png)
 
    Wenn eine Verbindung bereits konfiguriert ist, wählen Sie ![Bearbeiten](/help/assets/icons/Edit.svg) **[!UICONTROL Bearbeiten]** aus, um eine andere Verbindung auszuwählen.
 
-   ![Conversation Insights - Verbindung bearbeiten](assets/conversation-insights-configuration-edit-connection.png)
+   ![Konversationseinblicke - Verbindung bearbeiten](assets/conversation-insights-configuration-edit-connection.png)
 
-   Im Dialogfeld **[!UICONTROL Verbindung auswählen]**:
+   Im Dialogfeld **[!UICONTROL Select a]**:
 
-   ![Conversation Insights - Verbindung auswählen](assets/conversation-insights-configuration-select-connection.png)
+   ![Select-Verbindung für Conversation Insights](assets/conversation-insights-configuration-select-connection.png)
 
-   1. Aktivieren Sie das Kontrollkästchen neben der Verbindung, der Sie die Datensätze für Eingabeaufforderungen, Antworten und Feedback-Ereignisse hinzufügen möchten.
-   1. Wählen **[!UICONTROL Verbindung verwenden]**.
+   1. Aktivieren Sie in Select das Kontrollkästchen neben der Verbindung, der Sie die Datensätze für Eingabeaufforderungen, Antworten und Feedback-Ereignisse hinzufügen möchten.
+   1. Select **[!UICONTROL Verbindung verwenden]**.
 
    * Um in der Liste der auszuwählenden Verbindungen zu suchen, verwenden Sie das Feld ![Suche](/help/assets/icons/Search.svg).
-   * Um zu konfigurieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![ColumnSetting](/help/assets/icons/ColumnSetting.svg) aus. Wählen **[!UICONTROL Dialogfeld „Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Übernehmen]** aus.
+   * Um zu konfigurieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![ColumnSetting](/help/assets/icons/ColumnSetting.svg) aus. Wählen Sie im Dialogfeld **[!UICONTROL Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Anwenden]**.
 
-1. Wenn **[!UICONTROL Datenansichten bereits konfiguriert]**, wählen Sie **[!UICONTROL Datenansichten auswählen]** aus, um Datenansichten auszuwählen.
+1. Wenn im Abschnitt **[!UICONTROL Datenansichten]** noch keine Datenansichten konfiguriert sind, wählen Sie **[!UICONTROL Select-Datenansichten]**, um Datenansichten auszuwählen.
 
-   Wenn Datenansichten bereits konfiguriert sind, wählen Sie ![Bearbeiten](/help/assets/icons/Edit.svg) **[!UICONTROL Datenansichtsauswahl bearbeiten]** aus, um die Auswahl der Datenansichten neu zu konfigurieren.
+   Wenn Datenansichten bereits konfiguriert sind, wählen Sie ![Bearbeiten](/help/assets/icons/Edit.svg) **[!UICONTROL Auswahl der Datenansicht bearbeiten]**, um die Auswahl der Datenansichten neu zu konfigurieren.
 
-   Im Dialogfeld **[!UICONTROL Mehrere Datenansichten auswählen]**:
+   Im Dialogfeld **[!UICONTROL Select für mehrere Datenansichten]**:
 
-   ![Conversation Insights - Datenansichten auswählen](assets/conversation-insights-configuration-select-data-views.png)
+   ![Select-Datenansichten für Conversation Insights](assets/conversation-insights-configuration-select-data-views.png)
 
-   1. Wählen Sie eine oder mehrere Datenansichten aus, die Sie für die Conversation Insights-Konfiguration verwenden möchten.
+   1. Select : Eine oder mehrere Datenansichten, die Sie für die Conversation Insights-Konfiguration verwenden möchten.
 
-   1. Wählen **[!UICONTROL Verwenden von Datenansichten]** aus, um die Datenansichten zu verwenden. Wählen Sie „Abbrechen“ aus, um abzubrechen.
+   1. Select **[!UICONTROL Datenansichten verwenden]**, um die Datenansichten zu verwenden. Wählen Sie „Abbrechen“ aus, um abzubrechen.
 
    * Um in der Liste der auszuwählenden Datenansichten zu suchen, verwenden Sie das Feld ![Suche](/help/assets/icons/Search.svg).
-   * Um zu konfigurieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![ColumnSetting](/help/assets/icons/ColumnSetting.svg) aus. Wählen **[!UICONTROL Dialogfeld „Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Übernehmen]** aus.
+   * Um zu konfigurieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![ColumnSetting](/help/assets/icons/ColumnSetting.svg) aus. Wählen Sie im Dialogfeld **[!UICONTROL Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Anwenden]**.
 
 1. So beenden Sie die Konfiguration:
 
-   * Wählen Sie **[!UICONTROL Verwerfen]** für eine neue Konfiguration aus, die nicht erstellt wird.
+   * Select **[!UICONTROL Verwerfen]** für eine neue Konfiguration, die nicht erstellt wird.
 
-   * Wählen Sie **[!UICONTROL Für später speichern]** für eine neue Konfiguration aus, die Sie speichern möchten, für die Sie jedoch kein Artefakt erstellen möchten (z. B. Aktualisierungen an Datenansichten). Sie können die Konfiguration später erneut aufrufen und die tatsächliche Erstellung der Konfiguration abschließen.
+   * Select **[!UICONTROL Für später speichern]** für eine neue Konfiguration, die Sie speichern möchten, für die Sie jedoch kein Artefakt erstellen möchten (z. B. Aktualisierungen an Datenansichten). Sie können die Konfiguration später erneut aufrufen und die tatsächliche Erstellung der Konfiguration abschließen.
 
-   * Wählen **[!UICONTROL Erstellen]** aus, um die neue Konfiguration zu erstellen.
+   * Select **[!UICONTROL Erstellen]**, um die neue Konfiguration zu erstellen.
 
-   * Klicken Sie **[!UICONTROL Speichern]**, um die geänderte Konfiguration zu speichern.
+   * Select **[!UICONTROL Speichern]** zum Speichern der geänderten Konfiguration.
 
-   * Wählen Sie **[!UICONTROL Wiederherstellen]** aus, um die Konfiguration wiederherzustellen und einen neuen gemischten Datensatz für die Konfiguration neu zu generieren.
+   * Select **[!UICONTROL Wiederherstellen]**, um die Konfiguration wiederherzustellen und so einen neuen gemischten Datensatz für die Konfiguration neu zu generieren.
 
-   * Wählen Sie **[!UICONTROL Beenden]** aus, um alle Änderungen an der Konfiguration zu ignorieren.
+   * Select **[!UICONTROL Beenden]**, um Konfigurationsänderungen zu ignorieren.
 
 ## Mischspezifikation
 
@@ -147,42 +147,42 @@ Für jede Konfiguration:
 >title="Datensatzgewinner"
 >abstract="Wählen Sie den Datensatz aus, der den Wert für entsprechend benannte Felder (wenn es sich um einen Container handelt) im gemischten Konversationsdatensatz bestimmt."
 
-Nachdem Sie eine Konfiguration erstellt haben, können Sie konfigurieren[&#x200B; wie Konversationen aus den Eingabeaufforderungen, Antworten, Feedback- und Signaldatensätzen gemischt werden](/help/conversation-insights/overview.md#how-it-works).
+Nachdem Sie eine Konfiguration erstellt haben, können Sie [konfigurieren, wie Konversationen aus den Eingabeaufforderungen, Antworten, Feedback- und Signal-Datensätzen zusammengeführt werden](/help/conversation-insights/overview.md#how-it-works).
 
 Mit dieser Spezifikation können Sie den Datensatz auswählen, der den Wert für entsprechend benannte Felder (wenn es sich um einen Container handelt) im gemischten Konversations-Datensatz bestimmt.
 
-Beispiel: Wenn Sie möchten, dass der Feldname **[!UICONTROL Produziert von]** im gemischten Konversationsdatensatz anhand dieses ähnlichen benannten Felds im Feedback-Datensatz definiert wird, wählen Sie **[!UICONTROL Feedback-]** aus dem Dropdown-Menü **[!UICONTROL Datensatzsieger]** für dieses Feld aus.
+Beispiel: Wenn Sie möchten, dass der Feldname **[!UICONTROL Produziert von]** im gemischten Konversationsdatensatz anhand dieses ähnlichen benannten Felds im Feedback-Datensatz definiert wird, wählen Sie **[!UICONTROL Feedback-Datensatz]** aus dem Dropdown-Menü **[!UICONTROL Datensatzsieger]** für dieses Feld aus.
 
 So geben Sie die gemischte Konversation an:
 
-1. Wählen Sie **[!UICONTROL Mischspezifikation konfigurieren]**.
+1. Select **[!UICONTROL Gemischspezifikation konfigurieren]**.
 
-1. Überprüfen Sie **[!UICONTROL Dialogfeld]** Mischungsspezifikation“ für jeden **[!UICONTROL Feldnamen]** den vorgeschlagenen **[!UICONTROL Datensatzsieger]** und wählen Sie optional einen anderen Datensatz aus.
+1. Überprüfen Sie im Dialogfeld **[!UICONTROL Mischspezifikation]** für jeden **[!UICONTROL Feldnamen]** den vorgeschlagenen **[!UICONTROL Datensatzsieger]** und wählen Sie optional einen anderen Datensatz aus.
 
-   * Wählen Sie für jedes aktivierte Feld optional einen anderen **[!UICONTROL Datensatzgewinner]**. Sie können zwischen **[!UICONTROL Eingabeaufforderungen-Datensatz]**, **[!UICONTROL Antwortdatensatz]** und **[!UICONTROL Feedback-Datensatz]**.
-   * Wählen Sie optional für jedes Container-Feld einen anderen **[!UICONTROL Datensatzgewinner]** aus, um alle Felder zu aktualisieren, die zum Container gehören. Sie können zwischen **[!UICONTROL Eingabeaufforderungen-Datensatz]**, **[!UICONTROL Antwortdatensatz]** und **[!UICONTROL Feedback-Datensatz]**.
-   * Sie können keinen **[!UICONTROL Datensatzgewinner“ für]** auswählen, die von den Unterhaltungsdatensätzen gemeinsam verwendet werden (Eingabeaufforderungen, Antworten, Feedback und Signale). Diese Felder sind Teil der folgenden Feldgruppen:
+   * Wählen Sie für jedes aktivierte Feld optional einen anderen **[!UICONTROL Datensatzsieger]** aus. Sie können zwischen dem Datensatz **[!UICONTROL Eingabeaufforderungen]**, dem Datensatz **[!UICONTROL Antworten]** und dem Datensatz **[!UICONTROL Feedback]** wählen.
+   * Wählen Sie optional für jedes Container-Feld einen anderen **[!UICONTROL Datensatzsieger]** aus, um alle Felder zu aktualisieren, die zum Container gehören. Sie können zwischen dem Datensatz **[!UICONTROL Eingabeaufforderungen]**, dem Datensatz **[!UICONTROL Antworten]** und dem Datensatz **[!UICONTROL Feedback]** wählen.
+   * Für Felder, die von den Unterhaltungsdatensätzen gemeinsam verwendet werden (Eingabeaufforderungen, Antworten, Feedback und Signale), kann kein **[!UICONTROL Datensatzsieger]** ausgewählt werden. Diese Felder sind Teil der folgenden Feldgruppen:
 
      | Feldname | Feldergruppe | Datensatzgewinner |
      |---|---|---|
-     | **[!UICONTROL prompt]** | `conversation.prompt.*` | **[!UICONTROL Eingabeaufforderungen - Datensatz]** |
+     | **[!UICONTROL Eingabeaufforderung]** | `conversation.prompt.*` | **[!UICONTROL Eingabeaufforderung für Datensatz]** |
      | **[!UICONTROL response]** | `conversation.response.*` | **[!UICONTROL Antwortdatensatz]** |
      | **[!UICONTROL Feedback]** | `conversation.feedback.*` | **[!UICONTROL Feedback-Datensatz]** |
      | **[!UICONTROL agentExperience]** | `agentExperience.*` | **[!UICONTROL Antwortdatensatz]** |
      | **[!UICONTROL Signale]** | `conversation.signals.*` | **[!UICONTROL Signaldatensatz]** |
 
-   * Für bestimmte Identitätsfelder **[!UICONTROL keine]** Datensatzgewinner“ verfügbar, z. B. **[!UICONTROL Konversations-ID]** oder **[!UICONTROL Turn-ID]**.
+   * Für bestimmte Identitätsfelder wie **[!UICONTROL Konversations-ID]** oder **[!UICONTROL Turn-ID]** ist keine Auswahl von **[!UICONTROL Datensatzsiegern]** verfügbar.
 
-1. Klicken Sie **[!UICONTROL Speichern]**, um die Spezifikation zu speichern. Wählen Sie **[!UICONTROL Abbrechen]**, um die Spezifikation aufzuheben.
+1. Select **[!UICONTROL Speichern]**, um die Spezifikation zu speichern. Select **[!UICONTROL Abbrechen]**, um die Spezifikation aufzuheben.
 
 ## Verifizierung der Datenansicht
 
-Die Datenansichten, die Sie in [Konfigurationsschritte](#configuration-steps) konfiguriert haben, **[!UICONTROL Konversationserkenntnisse]** als Wert für **[!UICONTROL Integrationen]** in [Datenansichten](/help/data-views/manage-dataviews.md).
+Die Datenansichten, die Sie in [Konfigurationsschritten](#configuration-steps) konfiguriert haben, haben **[!UICONTROL Konversationserkenntnisse]** als Wert für **[!UICONTROL Integrationen]** in [Datenansichten](/help/data-views/manage-dataviews.md).
 
 Für jede der konfigurierten Datenansichten:
 
-* **Container**: Die [Registerkarte Container](/help/data-views/create-dataview.md#containers) enthält einen neuen **[!UICONTROL Container-Namen]**: **[!UICONTROL Konversation]** mit **[!UICONTROL Anzeigename]**: **[!UICONTROL Container]** als zusätzlichen **&#x200B;**&#x200B;System **[!UICONTROL Container-Typ]**.
-* **Komponenten**: Es werden zusätzliche Ordner mit Schemafeldern angezeigt. Beispiel: agentExperience und Konversation. Darüber hinaus werden die folgenden Komponenten automatisch hinzugefügt:
+* **Container**: Die Registerkarte [Container](/help/data-views/create-dataview.md#containers) enthält einen neuen **[!UICONTROL Container-Namen]**: **[!UICONTROL Konversation]** mit **[!UICONTROL Anzeigename]**: **[!UICONTROL Container]** als zusätzlichen **[!UICONTROL System]**-**[!UICONTROL Container-Typ]**.
+* **Komponenten**: Es werden zusätzliche Schemafeldordner angezeigt. Beispiel: agentExperience und Konversation. Darüber hinaus werden die folgenden Komponenten automatisch hinzugefügt:
 
   | Metrik | Datentyp des Schemas | Pfad des Schemas |
   |---|---|---|
