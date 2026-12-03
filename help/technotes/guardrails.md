@@ -41,14 +41,14 @@ topic_v2:
     internal-label: Insights
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 06501e010875aa3838948e7b977f85b508f66299
+source-git-commit: 35c542234e621cd340f47015b1055d0729c963f2
 workflow-type: tm+mt
-source-wordcount: '2440'
+source-wordcount: '2441'
 ht-degree: 12%
 ---
 # Customer Journey Analytics-Leitplanken
 
-In diesem Dokument werden Grenzwerte für verschiedene Komponenten von Customer Journey Analytics festgelegt. Leitplanken, Bereichsparameter und Berechtigungen finden Sie unter [Produktbeschreibung für Customer Journey Analytics](https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics.html), [Produktbeschreibung für Adobe Analytics-Add-on: Customer Journey Analytics](https://helpx.adobe.com/de/legal/product-descriptions/adobe-analytics-addon-customer-journey-analytics.html) oder [Produktbeschreibung für Customer Journey Analytics B2B edition](https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics-b2b.html).
+In diesem Dokument werden Grenzwerte für verschiedene Komponenten von Customer Journey Analytics festgelegt. Leitplanken, Bereichsparameter und Berechtigungen finden Sie in der [Produktbeschreibung für Customer Journey Analytics](https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics.html), der [Produktbeschreibung für Adobe Analytics-Add-on: Customer Journey Analytics](https://helpx.adobe.com/de/legal/product-descriptions/adobe-analytics-addon-customer-journey-analytics.html) oder der [Produktbeschreibung für Customer Journey Analytics B2B edition](https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics-b2b.html).
 
 ## Arten von Beschränkungen
 
@@ -56,7 +56,7 @@ In diesem Dokument gibt es zwei Arten von Standardbeschränkungen:
 
 | Art der Leitplanke | Beschreibung |
 |----------|---------|
-| **Leistungs-Leitplanken (weiches Limit)** | Die Leistung betreffende Leitplanken sind Nutzungsbeschränkungen, die sich auf den Umfang Ihrer Anwendungsfälle beziehen. Beim Überschreiten der Leistungsleitplanken kann es zu Leistungseinbußen und Latenzzeiten kommen. Adobe ist für eine solche Leistungsbeeinträchtigung nicht verantwortlich. Kunden, die ständig eine Leistungsschutzmaßnahme überschreiten, können sich dafür entscheiden, zusätzliche Kapazität zu lizenzieren, um eine Leistungsbeeinträchtigung zu vermeiden. |
+| **Leistungs-Schutzmechanismen (weiches Limit)** | Die Leistung betreffende Leitplanken sind Nutzungsbeschränkungen, die sich auf den Umfang Ihrer Anwendungsfälle beziehen. Beim Überschreiten der Leistungsleitplanken kann es zu Leistungseinbußen und Latenzzeiten kommen. Adobe ist für eine solche Leistungsbeeinträchtigung nicht verantwortlich. Kunden, die ständig eine Leistungsschutzmaßnahme überschreiten, können sich dafür entscheiden, zusätzliche Kapazität zu lizenzieren, um eine Leistungsbeeinträchtigung zu vermeiden. |
 | **Vom System erzwungene Leitplanken (feste Grenze)** | Systemerzwungene Leitplanken werden von der Customer Journey Analytics-Benutzeroberfläche oder -API erzwungen. Dies sind Beschränkungen, die Sie nicht überschreiten können, da die Benutzeroberfläche und die API Sie daran hindern oder einen Fehler zurückgeben. |
 
 {style="table-layout:auto"}
@@ -84,7 +84,7 @@ Einige der Funktionen und ihr zugehöriger Wert für das Limit hängen vom Custo
 |---|--:|---|---|
 | Sichtbare Zeilen pro Tabelle | 400 | Vom System erzwungene Leitplanken | Maximale Anzahl sichtbarer Zeilen in einer beliebigen Freiformtabelle in einem Analysis Workspace-Projekt. |
 | Exportierbare Zeilen pro Tabelle | 50.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Zeilen, die pro Dimension exportiert werden können. |
-| Bedienfelder pro Projekt | 15 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Bedienfeldern](../analysis-workspace/home.md#panels) pro Projekt. |
+| Bedienfelder pro Projekt | 15 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Bereichen](../analysis-workspace/home.md#panels) pro Projekt. |
 | Visualisierungen pro Bedienfeld | 25 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Visualisierungen](../analysis-workspace/home.md#visualizations) pro Bedienfeld. |
 | Abgeleitete Felder pro Freiformtabelle | 5 | Vom System erzwungene Leitplanken | Maximale Anzahl verschiedener abgeleiteter Felder in einer einzelnen Freiformtabelle. |
 | Kommentare pro Projekt | 1.000 | Vom System erzwungene Leitplanken | Maximale Anzahl an Kommentaren pro Projekt. |
@@ -117,16 +117,16 @@ Einige der Funktionen und ihr zugehöriger Wert für das Limit hängen vom Custo
 
 | Name | Wert | Art von Limit | Beschreibung |
 |---|--:|---|---|
-| Zielgruppensegmente | 20 | Vom System erzwungene Leitplanken | Maximale Anzahl [Segmente](../components/segments/seg-overview.md) pro Zielgruppe. |
+| Zielgruppensegmente | 20 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Segmenten](../components/segments/seg-overview.md) pro Zielgruppe. |
 | Anzahl der Zielgruppenidentitäten | 20 Million | Vom System erzwungene Leitplanken | Maximale Anzahl von Identitäten pro Zielgruppe. |
-| Häufigkeit der Zielgruppenaktualisierung | 4 | Vom System erzwungene Leitplanken | Die maximale Häufigkeit in Stunden, in [&#x200B; eine &#x200B;](../components/audiences/audiences-overview.md) aktualisiert werden kann. |
+| Häufigkeit der Zielgruppenaktualisierung | 4 | Vom System erzwungene Leitplanken | Maximale Häufigkeit in Stunden, mit der eine [Zielgruppe](../components/audiences/audiences-overview.md) aktualisiert werden kann. |
 | Lookback-Fenster zur Zielgruppenaktualisierung | 90 | Vom System erzwungene Leitplanken | Maximale Anzahl von Tagen für das Aktualisierungs-Lookback-Fenster |
 | Ablaufdatum der Zielgruppe aktualisieren | 13 | Vom System erzwungene Leitplanken | Die maximale Anzahl von Monaten, die die Zielgruppe ab dem Erstellungsdatum nicht mehr aktualisiert wird. Kunden können dies um weitere 13 Monate verlängern. |
-| Anzahl der aktualisierten Zielgruppen | 75 - 150 | Vom System erzwungene Leitplanken | Maximale Anzahl [Zielgruppen, die für die Aktualisierung konfiguriert sind](/help/components/audiences/publish.md#audience-builder) in geplanten Abständen (einmalige Aktualisierungen werden für dieses Limit nicht angerechnet). Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
+| Anzahl der aktualisierten Zielgruppen | 75 - 150 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Zielgruppen, die so konfiguriert sind, dass sie](/help/components/audiences/publish.md#audience-builder) regelmäßig aktualisieren (einmalige Aktualisierungen werden bei diesem Limit nicht berücksichtigt). Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
 
 {style="table-layout:auto"}
 
-Siehe auch Experience Platform [Leitplanken für die Echtzeit-Kundendatenplattform](https://experienceleague.adobe.com/de/docs/experience-platform/rtcdp/guardrails/overview).
+Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platform](https://experienceleague.adobe.com/de/docs/experience-platform/rtcdp/guardrails/overview).
 
 
 ## Automatisierte Datensatzgültigkeit
@@ -144,16 +144,16 @@ Siehe auch Experience Platform [Leitplanken für die Echtzeit-Kundendatenplattfo
 | Name | Wert | Art von Limit | Beschreibung |
 |---|--:|---|---|
 | Projekte | 50.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Projekten für eine Organisation. |
-| Datenansichten | 5.000 | Vom System erzwungene Leitplanken | Maximale Anzahl [Datenansichten](../data-views/data-views.md) für eine Organisation. |
+| Datenansichten | 5.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Datenansichten](../data-views/data-views.md) für eine Organisation. |
 | Datenansichten | 500-1000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Datenansichten für eine Verbindung. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
-| Datensätze | 100 | Vom System erzwungene Leitplanken | Maximale Anzahl [Datensätze](https://experienceleague.adobe.com/docs/experience-platform/catalog/datasets/overview.html?lang=de) pro Verbindung |
+| Datensätze | 100 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Datensätzen](https://experienceleague.adobe.com/docs/experience-platform/catalog/datasets/overview.html?lang=de) pro Verbindung. |
 | Verbindungen | 1.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Verbindungen](../connections/overview.md) für eine Organisation. |
 | Connection Title | 500 | Vom System erzwungene Leitplanken | Maximale Zeichenanzahl für einen Verbindungstitel. |
 | Metriken | 5.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Metriken in einer Datenansicht. |
 | Dimensionen | 5.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Dimensionen in einer Datenansicht. |
 | Titel der Anmerkung | 100 | Vom System erzwungene Leitplanken | Maximale Zeichenanzahl für einen Anmerkungstitel. |
 | Beschreibung der Anmerkung | 250 | Vom System erzwungene Leitplanken | Maximale Zeichenanzahl für eine Anmerkungsbeschreibung |
-| Schemafelder | 10 | Vom System erzwungene Leitplanken | Maximale Anzahl von Schemafeldern (ohne Standardfelder) beim Definieren von Regeln für ein ([&#x200B; Feld](../data-views/derived-fields/derived-fields.md). |
+| Schemafelder | 10 | Vom System erzwungene Leitplanken | Maximale Anzahl von Schemafeldern (ohne Standardfelder) beim Definieren von Regeln für ein [abgeleitetes Feld](../data-views/derived-fields/derived-fields.md). |
 | Lookup-/Profilfelder | 3 | Vom System erzwungene Leitplanken | Maximale Anzahl von Lookup- oder Profilschemafeldern innerhalb der maximalen Anzahl von Schemafeldern (ohne Standardfelder) beim Definieren von Regeln für ein abgeleitetes Feld. |
 | Abgeleitete Felder | 100 - 500 | Vom System erzwungene Leitplanken | Maximale Anzahl abgeleiteter Felder pro Verbindung Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
 
@@ -168,7 +168,7 @@ Siehe auch Experience Platform [Leitplanken für die Echtzeit-Kundendatenplattfo
 | Eindeutige Zeichenfolgen | 10 Millionen - 1 Milliarde | Vom System erzwungene Leitplanken | Maximale Anzahl eindeutiger Schlüssel pro Lookup-Datensatz. Hängt vom Customer Journey Analytics-Paket ab (siehe Produktbeschreibung).<ul><li>Stiftung: 10 Millionen.</li><li>Select: 100 Millionen.</li><li>Prime: 250 Millionen.</li><li>Ultimate: 1 Milliarde</li><ul> |
 | Zeilen pro Person | 1 Million | Vom System erzwungene Leitplanken | Maximale Anzahl von Zeilen pro eindeutiger Personen-ID in einem bestimmten Monat innerhalb einer Verbindung. |
 | Zeilen pro Tag | 2,5 Mrd | Leistungs-Schutzmaßnahme | Maximale durchschnittliche Anzahl von Zeilen pro Tag in einer Verbindung. |
-| Zeilen pro Verbindung pro Jahr | Variiert je nach zugewiesenem Rechenzentrum (weitere Informationen in der Beschreibung) | Leistungs-Schutzmaßnahme | Zeilenbegrenzung pro Jahr in einer Verbindung. Die unten aufgeführten Beschränkungen gelten ab dem 20. Januar 2026 und können im Laufe der Zeit erhöht werden, um mehr Zeilen pro Verbindung zuzulassen. <p>Die Zeilenbegrenzung variiert je nach zugewiesenem Rechenzentrum wie folgt:</p><ul><li>**USA Azure (Standard für US-Kunden)**: Ungefähr 500 Mrd. (etwa 42 Mrd. pro Monat)</li><li>**USA AWS (auf Anfrage für US-Kunden erhältlich)**: Ungefähr 30 Mrd. (etwa 2,5 Mrd. pro Monat)</li><li>**Amsterdam**: rund 200 Milliarden (rund 16,5 Milliarden pro Monat)</li><li>**Alle anderen Rechenzentren**: 25 Milliarden (etwa 2 Milliarden pro Monat)</li></ul><p>Wenn Sie erwarten, diese Grenzwerte zu überschreiten, und Leistungsprobleme vermeiden möchten, wenden Sie sich an Ihr Adobe-Accountteam, um alternative Konfigurationen zu besprechen.</p><p>Unternehmen können bei der ersten Implementierung von AEP+Apps ihr Rechenzentrum auswählen. Diese Entscheidung basiert in der Regel auf den eigenen Anforderungen an die Datenresidenz jedes Kunden. Bei der Auswahl eines Rechenzentrums sollten alle Anwendungsfälle für AEP+Apps (nicht nur Zeilenvolumen in Customer Journey Analytics) berücksichtigt werden.</p><p>Informationen zum Anzeigen des Ihnen zugewiesenen Rechenzentrums finden Sie unter [Customer Journey Analytics-Hosting-Standorte](/help/technotes/data-centers.md).</p> |
+| Zeilen pro Verbindung pro Jahr | Variiert je nach zugewiesenem Rechenzentrum (weitere Informationen in der Beschreibung) | Leistungs-Schutzmaßnahme | Zeilenbegrenzung pro Jahr in einer Verbindung. Die unten aufgeführten Beschränkungen können im Laufe der Zeit ansteigen, um mehr Zeilen pro Verbindung zuzulassen. <p>Die Zeilenbegrenzung variiert je nach zugewiesenem Rechenzentrum wie folgt:</p><ul><li>**USA Azure (Standard für US-Kunden)**: Etwa 500 Mrd. (etwa 42 Mrd. pro Monat)</li><li>**USA AWS (auf Anfrage für US-Kunden verfügbar)**: Etwa 250 Mrd. (etwa 21 Mrd. pro Monat)</li><li>**Amsterdam**: Etwa 250 Milliarden (etwa 21 Milliarden pro Monat)</li><li>**Kanada**: Etwa 250 Milliarden (etwa 21 Milliarden pro Monat)</li><li>**Alle anderen Rechenzentren**: 25 Milliarden (etwa 2 Milliarden pro Monat)</li></ul><p>Wenn Sie erwarten, diese Grenzwerte zu überschreiten, und Leistungsprobleme vermeiden möchten, wenden Sie sich an Ihr Adobe-Accountteam, um alternative Konfigurationen zu besprechen.</p><p>Unternehmen können bei der ersten Implementierung von AEP+Apps ihr Rechenzentrum auswählen. Diese Entscheidung basiert in der Regel auf den eigenen Anforderungen an die Datenresidenz jedes Kunden. Bei der Auswahl eines Rechenzentrums sollten alle Anwendungsfälle für AEP+Apps (nicht nur Zeilenvolumen in Customer Journey Analytics) berücksichtigt werden.</p><p>Informationen zum Anzeigen des Ihnen zugewiesenen Rechenzentrums finden Sie unter [Customer Journey Analytics-Hosting-Standorte](/help/technotes/data-centers.md).</p> |
 | Zeilengröße | 2 | Leistungs-Schutzmaßnahme/Vom System erzwungene Schutzmaßnahme | Durchschnittliche Größe in Kilobyte pro Datenzeile, die in Customer Journey Analytics aufgenommen wird (weiche Grenze). Eine statische Begrenzung für die Zeilengröße wird durch Leitplanken für die Datenaufnahme in Experience Platform bestimmt. |
 
 {style="table-layout:auto"}
@@ -185,7 +185,7 @@ Siehe auch Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://
 
 {style="table-layout:auto"}
 
-Siehe auch Experience Platform [Leitplanken für den Datensatzexport](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/guardrails#dataset-exports)
+Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279;](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/guardrails#dataset-exports)
 
 
 ## Data Landing Zone
@@ -287,7 +287,7 @@ Siehe auch Experience Platform [Leitplanken für den Datensatzexport](https://ex
 
 | Name | Wert | Art von Limit | Beschreibung |
 |---|--:|---|---|
-| Datenansichten | 50 | Vom System erzwungene Leitplanken | Maximale Anzahl von Datenansichten, die für Data Insights Agent aktiviert werden können. Wenn weitere Datenansichten aktiviert sind, stehen dem Data Insights Agent nur die am häufigsten verwendeten Datenansichten zur Verfügung. Diese Schutzmaßnahme hat keine Auswirkungen auf die [Schutzmechanismen, die die maximale Anzahl von Datenansichten definieren, die Sie für eine Verbindung oder in Ihrer Organisation definieren können](#connections-data-views-projects). |
+| Datenansichten | 50 | Vom System erzwungene Leitplanken | Maximale Anzahl von Datenansichten, die für Data Insights Agent aktiviert werden können. Wenn weitere Datenansichten aktiviert sind, stehen dem Data Insights Agent nur die am häufigsten verwendeten Datenansichten zur Verfügung. Diese Schutzmaßnahme wirkt sich nicht auf die [Schutzmechanismen aus, die die maximale Anzahl von Datenansichten definieren, die Sie für eine Verbindung oder in Ihrer Organisation definieren können](#connections-data-views-projects). |
 
 
 ## Customer Journey Analytics B2B Edition
@@ -303,7 +303,7 @@ Siehe auch Experience Platform [Leitplanken für den Datensatzexport](https://ex
 
 >[!NOTE]
 >
->Die folgenden Verarbeitungszeiten sind Leitplanken, keine vertraglichen Service Level Agreements (SLAs). Die Latenz variiert je nach Kundenkonfiguration, Datenvolumen und Kundenanwendungen. Häufig sind die tatsächlichen Verarbeitungszeiten schneller. Die spezifischen Vertragsbedingungen und SLAs finden Sie in Ihrem Customer Journey Analytics-Vertrag. Weitere Informationen finden Sie [&#x200B; Experience Platform &#x200B;](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html?lang=de)Leitplanken für die Datenaufnahme).
+>Die folgenden Verarbeitungszeiten sind Leitplanken, keine vertraglichen Service Level Agreements (SLAs). Die Latenz variiert je nach Kundenkonfiguration, Datenvolumen und Kundenanwendungen. Häufig sind die tatsächlichen Verarbeitungszeiten schneller. Die spezifischen Vertragsbedingungen und SLAs finden Sie in Ihrem Customer Journey Analytics-Vertrag. Weitere Informationen finden Sie unter Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html?lang=de).
 
 | Datenfluss | Erwartete Latenz |
 |---|---|
@@ -313,7 +313,7 @@ Siehe auch Experience Platform [Leitplanken für den Datensatzexport](https://ex
 | Datenaufnahme in den Data Lake von Edge Network oder Streaming-Aufnahme | &lt; 60 Minuten |
 | Datenaufnahme in den Data Lake vom Adobe Analytics Source-Connector | &lt; 2,25 Stunden |
 | Datenaufnahme in Customer Journey Analytics aus dem Data Lake | &lt; 90 Minuten |
-| Stitching (optionale Funktion; weitere Informationen [Stitching-Übersicht](../stitching/overview.md)) | &lt; 4 Stunden |
+| Zusammenfügen (optionale Funktion; weitere Informationen finden Sie unter [Übersicht über das Zusammenfügen](../stitching/overview.md)) | &lt; 4 Stunden |
 | Adobe Analytics Source Connector-Aufstockung von weniger als 10 Milliarden Ereignissen (maximal 13 Monate historischer Daten) | &lt; 4 Wochen |
 | Zielgruppenveröffentlichung im Echtzeit-Kundenprofil, einschließlich der automatischen Erstellung des Streaming-Segments, sodass das Segment bereit für den Empfang der Daten ist. | ≈ 60 Minuten |
 | Aktualisierungshäufigkeit für Zielgruppen | Alle 4 Stunden, täglich, wöchentlich, monatlich aktualisieren. |
