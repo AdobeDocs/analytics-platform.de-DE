@@ -15,7 +15,7 @@ subfeature_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: e3958dfbad19f5fdd78b2755817d21afad8f8e84
+source-git-commit: d4e5167bfcb453e16eb83e523f8fe8f704df5ce9
 workflow-type: tm+mt
 source-wordcount: '844'
 ht-degree: 3%
@@ -23,13 +23,13 @@ ht-degree: 3%
 
 # Adobe Brand Visibility-Integration
 
-[Adobe Brand Visibility](https://experienceleague.adobe.com/de/docs/brand-visibility/using/home){target="_blank"} ist eine generative KI-First-Anwendung für die Optimierung von generativen Modulen, die Marken dabei hilft, ihre Sichtbarkeit, Genauigkeit und ihren Einfluss in KI-gestützten Suchumgebungen zu verbessern. Markensichtbarkeit bietet Einblicke in das Markenpräsenz in KI-generierte Antworten, bietet präskriptive Inhaltsempfehlungen und automatisiert Optimierungskorrekturen.
+[Adobe Brand Visibility](https://experienceleague.adobe.com/de/docs/brand-visibility/using/home){target="_blank"} ist eine generative KI-First-Anwendung für die Optimierung von generativen Modulen, die Marken dabei unterstützt, ihre Sichtbarkeit, Genauigkeit und ihren Einfluss in KI-gestützten Suchumgebungen zu verbessern. Markensichtbarkeit bietet Einblicke in das Markenpräsenz in KI-generierte Antworten, bietet präskriptive Inhaltsempfehlungen und automatisiert Optimierungskorrekturen.
 
 KI ist zu einem primären Erkennungskanal geworden. Agenten für große Sprachmodelle (LLM) wie ChatGPT, Claude, Copilot und Perplexity crawlen Markeninhalte.
 
 >[!NOTE]
 >
->Sie benötigen ein kostenpflichtiges Markensichtbarkeit-Angebot. Anschließend [&#x200B; Sie die Adobe Brand Visibility](./configure.md)Quelle in Ihrer Experience Platform-Sandbox konfigurieren und aktivieren.
+>Sie benötigen ein kostenpflichtiges Markensichtbarkeit-Angebot. Anschließend [konfigurieren und aktivieren Sie](./configure.md) die Adobe Brand Visibility-Quelle in Ihrer Experience Platform-Sandbox.
 >
 
 
@@ -63,7 +63,7 @@ Die Integration zwischen Customer Journey Analytics und Markensichtbarkeit biete
 
 LLM-Traffic gelangt auf zwei Arten zu Ihrer Site. Customer Journey Analytics misst jede Richtung aus einer anderen Datenquelle.
 
-Der erste Weg ist eine Person, die eine KI-Antwort liest und sich dann zu Ihrer Site durchklickt. Bei diesem Besuch wird dieselbe JavaScript ausgeführt, die auch die restlichen Web-Daten erfasst. Ihre bestehenden Customer Journey Analytics-Web-Daten umfassen daher den Besuch und die Referrer-Domain, von der der Benutzer an Sie gesendet wurde, z. B. chatgpt.com. Customer Journey Analytics kennzeichnet diese Besuche nicht eigenständig als KI-Traffic. Um sie zu identifizieren und zu gruppieren, erstellen Sie ein abgeleitetes Feld für die Verbindung, das mit den KI-verweisenden Domains übereinstimmt, und erstellen Sie dann Segmente und Berichte für dieses Feld. Siehe [Abgeleitete &#x200B;](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-dataviews/derived-fields){target="_blank"}. Sie benötigen den Markensichtbarkeit-Datensatz für diesen Traffic an Personen nicht.
+Der erste Weg ist eine Person, die eine KI-Antwort liest und sich dann zu Ihrer Site durchklickt. Bei diesem Besuch wird dieselbe JavaScript ausgeführt, die auch die restlichen Web-Daten erfasst. Ihre bestehenden Customer Journey Analytics-Web-Daten umfassen daher den Besuch und die Referrer-Domain, von der der Benutzer an Sie gesendet wurde, z. B. chatgpt.com. Customer Journey Analytics kennzeichnet diese Besuche nicht eigenständig als KI-Traffic. Um sie zu identifizieren und zu gruppieren, erstellen Sie ein abgeleitetes Feld für die Verbindung, das mit den KI-verweisenden Domains übereinstimmt, und erstellen Sie dann Segmente und Berichte für dieses Feld. Siehe [Abgeleitete Felder](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-dataviews/derived-fields){target="_blank"}. Sie benötigen den Markensichtbarkeit-Datensatz für diesen Traffic an Personen nicht.
 
 Die zweite Möglichkeit ist ein Bot oder Agent, der Ihre Seiten direkt anfordert. Dazu gehören Crawler, die einen KI-Index erstellen, und Live-Abrufe, die auftreten, wenn ein Benutzer eine Eingabeaufforderung an einen KI-Assistenten sendet. Bei diesen Anfragen wird keine JavaScript ausgeführt, sodass die vorhandenen Web-Daten sie nicht aufzeichnen. Der Markensichtbarkeit-Datensatz erfasst diesen Traffic von der CDN-Ebene. Im Rest dieses Abschnitts wird dieser Datensatz beschrieben.
 
@@ -77,7 +77,7 @@ Sie aktivieren die Adobe Brand Visibility-Quelle in Experience Platform. Die Que
 
 Der Datensatz:
 
-* Verwendet [Zusammenfassungsdatensätze](/help/data-views/summary-data.md) die auf der Klasse XDM Summary Metrics basieren.
+* Verwendet [Zusammenfassungsdatensätze](/help/data-views/summary-data.md), die auf der Klasse „XDM-Zusammenfassungsmetriken“ basieren.
 * Sammelt Daten nach URL und Host, Uhrzeit und Anfrageeigenschaften wie Bot-Typ, CDN-Anbieter und Status.
 
 >[!NOTE]
@@ -87,7 +87,7 @@ Der Datensatz:
 
 Da es sich um einen Zusammenfassungsdatensatz handelt, können Sie ihn als Lookup-Datensatz verwenden und ihn mit einem Ereignis-Datensatz über einen vollständigen URL-Schlüssel verbinden.
 
-Markensichtbarkeit stellt diesen Schlüssel für Sie in der Dimension **CDN URL** bereit. Er kombiniert den Host und den angeforderten Pfad zu einer einzigen normalisierten vollständigen URL, ähnlich wie Customer Journey Analytics Web-Daten speichert. Ob der Join erfolgreich ist, hängt von Ihrer eigenen Datenerfassung ab. Ihr Ereignis-Datensatz benötigt ein entsprechendes vollständiges URL-Feld oder ein Feld, das Sie analysieren und normalisieren können, sodass es mit der von Markensichtbarkeit bereitgestellten URL übereinstimmt. Wenn beide Seiten dieselbe vollständige URL erhalten, stimmt der Markensichtbarkeit-Eintrag mit der entsprechenden Seite in Ihren Web-Daten überein.
+Markensichtbarkeit stellt diesen Schlüssel in der Dimension **CDN-URL** für Sie bereit. Er kombiniert den Host und den angeforderten Pfad zu einer einzigen normalisierten vollständigen URL, ähnlich wie Customer Journey Analytics Web-Daten speichert. Ob der Join erfolgreich ist, hängt von Ihrer eigenen Datenerfassung ab. Ihr Ereignis-Datensatz benötigt ein entsprechendes vollständiges URL-Feld oder ein Feld, das Sie analysieren und normalisieren können, sodass es mit der von Markensichtbarkeit bereitgestellten URL übereinstimmt. Wenn beide Seiten dieselbe vollständige URL erhalten, stimmt der Markensichtbarkeit-Eintrag mit der entsprechenden Seite in Ihren Web-Daten überein.
 
 Weitere Informationen finden Sie unter:
 
@@ -96,4 +96,5 @@ Weitere Informationen finden Sie unter:
 
 ## Ausgehende Integration
 
-Informationen zur ausgehenden Integration finden Sie unter [Customer Journey Analytics-Integration](https://experienceleague.adobe.com/de/docs/brand-visibility/using/resources/customer-journey-analytics-integration){target="_blank"} in der Dokumentation zu Adobe Brand Visibility.
+Informationen zur ausgehenden Integration finden Sie unter [Customer Journey Analytics-Integration](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/customer-journey-analytics-integration){target="_blank"} in der Dokumentation zu Adobe Brand Visibility.
+
