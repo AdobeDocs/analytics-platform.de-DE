@@ -71,13 +71,13 @@ Siehe [Berichtsvergleich](#reporting-comparison) für weitere Details.
 
 Gehen Sie wie folgt vor, um Berichte zu Marketo Engage-Daten in Customer Journey Analytics zu erstellen:
 
-+++ID-Strategie auswählen
++++Select ID-Strategie
 
 Wenn Sie Marketo-Aktivitätsdaten in Customer Journey Analytics aufnehmen möchten, müssen Sie eine geeignete ID-Strategie auswählen, um sicherzustellen, dass Marketo-Daten mit Customer Journey Analytics-Daten verknüpft werden können.
 
-Marketo-Daten enthalten nativ keine ECID, das ECID-Feld kann jedoch als benutzerdefiniertes Feld hinzugefügt werden, das mit der `munchkin.js`-Bibliothek erfasst wird. Durch diese Hinzufügung wird eine gemeinsame Kennung zwischen Marketo und vorhandenen Customer Journey Analytics-Web-Daten erstellt.
+Marketo-Daten enthalten nativ keine ECID, aber das ECID-Feld kann als benutzerdefiniertes Feld hinzugefügt werden, das mit der Bibliothek `munchkin.js` erfasst wird. Durch diese Hinzufügung wird eine gemeinsame Kennung zwischen Marketo und vorhandenen Customer Journey Analytics-Web-Daten erstellt.
 
-Um Marketo- und Customer Journey Analytics-Daten zu verknüpfen[&#x200B; verwenden Sie das &#x200B;](/help/stitching/gbs.md)-basierte Stitching für die entsprechenden Datensätze. Je nach Implementierung können Sie mehrere verfügbare IDs verwenden:
+Um Marketo- und Customer Journey Analytics-Daten zu verknüpfen, verwenden Sie die [Diagrammbasierte Zuordnung](/help/stitching/gbs.md) für die entsprechenden Datensätze. Je nach Implementierung können Sie mehrere verfügbare IDs verwenden:
 
 * ECID, bereitgestellt vom Experience Platform Identity Service
 * E-Mail
@@ -123,7 +123,7 @@ Verwenden Sie den [Marketo Engage-Connector](https://experienceleague.adobe.com/
 
 +++ Einrichten einer Verbindung zu diesem Datensatz in Customer Journey Analytics
 
-Um Berichte zu Experience Platform-Datensätzen zu erstellen, müssen Sie zunächst eine Verbindung zwischen den Datensätzen in Experience Platform und Customer Journey Analytics herstellen. Siehe [Erstellen oder Bearbeiten einer Verbindung](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-connections/create-connection).
+Um Berichte zu Experience Platform-Datensätzen zu erstellen, müssen Sie zunächst eine Verbindung zwischen den Datensätzen in Experience Platform und Customer Journey Analytics herstellen. Siehe [Verbindung erstellen oder bearbeiten](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-connections/create-connection).
 
 +++
 
@@ -141,7 +141,7 @@ Ein möglicher Anwendungsfall ist: Wie viele Web-Seitenbesuche durch Leads hatte
 1. Öffnen Sie [Analysis Workspace](/help/analysis-workspace/home.md) und erstellen Sie ein neues Projekt.
 Kunden mit B2B/B2P CDP können eine B2C-Analyse in Customer Journey Analytics durchführen. B2B-Objekte sind noch nicht verfügbar.
 
-1. Erstellen Sie [Segment](/help/components/segments/seg-create.md) für Web-Seitenansichten wie folgt: Ereignistyp = web.webpagedetails.pageViews :
+1. Erstellen Sie ein [Segment](/help/components/segments/seg-create.md) für Web-Seitenansichten wie folgt: Ereignistyp = web.webpagedetails.pageViews :
 
    ![Definitionsfenster mit Ereignis- und Ereignistyp](../assets/marketo-filter.png)
 
@@ -151,7 +151,7 @@ Kunden mit B2B/B2P CDP können eine B2C-Analyse in Customer Journey Analytics du
 
 1. Oder rufen Sie die folgenden Dimensionen ab: Person Key oder Work Email Address. Mit dieser Aktion erhalten Sie die Web-Seitenbesuche nach Lead:
 
-   ![Freiformtabelle mit Ereignissen und „workEmail.Address“ und Web-Seitenansichten.](../assets/marketo-freeform2.png)
+   ![Freiformtabelle mit Ereignissen und workEmail.Address und Web-Seitenansichten.](../assets/marketo-freeform2.png)
 
 Marketo Engage-Daten in Customer Journey Analytics können sich von denen in den Berichten in Marketo Engage unterscheiden.
 
@@ -168,12 +168,12 @@ Customer Journey Analytics ist ein erweitertes Tool zur kanalübergreifenden Ana
 
 #### Wichtige Funktionen
 
-* **Datenquellen**: Kann mehrere Datensätze kombinieren (Web, CRM, E-Mail, Callcenter, Offline, Marketo usw.), für 360°-Kunden-Journey-Reporting.
+* **Datenquellen**: Können mehrere Datensätze kombinieren (Web, CRM, E-Mail, Callcenter, Offline, Marketo usw.) für 360°-Kunden-Journey-Reporting.
 * **Self-Service-Analyse**: Arbeitsbereich per Drag-and-Drop mit hochgradig interaktiven, anpassbaren Dashboards und Visualisierungen.
 * **Erweiterte Attribution**: Unterstützt komplexe, Multi-Touch- und benutzerdefinierte Attributionsmodelle für alle verbundenen Daten, nicht nur für Marketing-Programme.
-* **Zielgruppen- und Pfadanalyse**: Detaillierte Segmentierung, Kohorten- und Pfadanalyse in Käufer-Journey.
-* **Verwertbare Insights**: Aktiviert die datengesteuerte Orchestrierung (z. B. sendet Insights zurück zu Marketing- oder Personalisierungs-Engines).
-* **Enterprise Scale**: Geeignet für Organisationen, die eine Unternehmens-Governance, mehrere Marken und ein hohes Datenvolumen benötigen.
+* **Zielgruppen- und Pfadanalyse**: Detaillierte Segmentierung, Kohorten- und Pfadanalyse in den Journey der Käufer.
+* **Verwertbare Einblicke**: Aktiviert die datengesteuerte Orchestrierung (z. B. das Zurücksenden von Einblicken an Marketing- oder Personalisierungs-Engines).
+* **Unternehmensskala**: Geeignet für Organisationen, die Unternehmenssteuerung, mehrere Marken und ein hohes Datenvolumen benötigen.
 
 #### Typische Customer Journey Analytics-Anwendungsfälle
 
@@ -189,11 +189,11 @@ Marketo Engage bietet In-App-Berichte, die sich auf KPIs zur Marketing-Automatis
 
 #### Wichtige Funktionen
 
-* **Native Marketing-**: Standardberichte für E-Mail, Landingpages, Kampagnen, Leads, Opportunities, Pipeline und Umsatzzuordnung (zuerst, zuletzt, Multi-Touch).
-* **Advanced BI Analytics (Add-on)**: Erstellen von benutzerdefinierten Berichten mit Drag-and-Drop und Point-and-Click zur Analyse von Programm-/Konto-/Lead-Daten (siehe Übersicht über Advanced BI Analytics).
+* **Native Marketing-Analysen**: Standardberichte für E-Mail, Landingpages, Kampagnen, Leads, Opportunities, Pipeline und Umsatzzuordnung (erste, letzte, Multi-Touch).
+* **Erweiterte BI-Analyse (Add-on)**: Erstellen Sie benutzerspezifischen Bericht per Drag-and-Drop per Drag-and-Drop, um Programm-/Konto-/Lead-Daten zu analysieren (siehe Übersicht über die letzte erweiterte BI-Analyse).
 * **Vordefinierte Dashboards**: Für Kampagnenleistung, Kanaleffektivität und Pipeline-/Umsatzbeitrag.
-* **Programm- und Kanalanalyse**: Attribution und ROI speziell für von Marketo verwaltete Journey.
-* **Marketing-orientiert**: Mit Fokus auf Benutzende, die Transparenz in der Marketing-funnel benötigen: E-Mail-Statistiken, Formulare, intelligente Kampagnen und Auswirkungen auf den Umsatz.
+* **Programm- und Kanalanalyse**: Attribution und ROI spezifisch für von Marketo verwaltete Journeys.
+* **Marketing-orientiert**: Mit Fokus auf Benutzende, die Transparenz bei der Marketing-funnel benötigen: E-Mail-Statistiken, Formulare, intelligente Kampagnen und Auswirkungen auf den Umsatz.
 
 
 #### Typische Marketo Engage-Anwendungsfälle
@@ -209,12 +209,12 @@ Unten finden Sie eine kurze Vergleichstabelle zu den Reporting-Funktionen von Ma
 
 | Funktion | Marketo Engage | Customer Journey Analytics |
 |---|---|---|
-| **Primärer Fokus** | Marketing-Programm und kampagnenorientierte Berichterstattung. | Ganzheitliches Omni-Channel-Journey und Verhaltensanalysen und Reporting. |
+| **Primärer Fokus** | Marketing-Programm und kampagnenorientierte Berichterstattung. | Ganzheitliches Omni-Channel-Journey sowie Verhaltensanalysen und -berichte. |
 | **Datenquellen** | In und über Marketo Engage generierte Daten. | Kombiniert Daten aus allen Experience Platform-aktivierten Daten, einschließlich Marketo, Website, Mobile App, Offline-Kanälen und mehr. |
 | **Attribution** | Einzel- und Multi-Touch-Attribution auf Marketo-Daten. | Benutzerdefinierte, kanalübergreifende Attribution für alle in der Lösung verfügbaren Daten. |
-| **Benutzerdefiniertes Reporting und Flexibilität** | Erweitertes BI (Add-on) für umfassende Einblicke in Programme und Konten. | Hohe Flexibilität beim Erstellen von benutzerdefinierten Arbeitsbereichen, Dashboards oder Berichten mit allen verfügbaren Daten. |
+| **Benutzerdefinierte Berichte und Flexibilität** | Erweitertes BI (Add-on) für umfassende Einblicke in Programme und Konten. | Hohe Flexibilität beim Erstellen von benutzerdefinierten Arbeitsbereichen, Dashboards oder Berichten mit allen verfügbaren Daten. |
 | **Zielgruppenanalyse** | Filtern und Segmentieren von Programmlisten, Interaktionen und Smart-Listen. | Umfangreiche Persona- und Journey-Visualisierungen, Zielgruppenpfade und Segmentüberschneidungsanalysen. |
 | **Vorgesehene Benutzer** | Marketingexperten, Marketing-Operatoren, Nachfrager, Umsatzverantwortliche. | Analysten, Datenwissenschaftler, Marketing-Strategen, Fachleute für Kundenerlebnisse. |
-| **Deduplizierung einer Metrik** | Bei E-Mail-Leistungsberichten werden Metriken automatisch nach Lead-ID, Kampagnen-ID und E-Mail-Asset-ID dedupliziert. Wenn mehrere E-Mails aus demselben E-Mail-Asset erstellt und vom selben Programm an denselben Lead gesendet werden, werden diese E-Mails nur als eine gezählt. | Ohne zusätzliche Filter und Metriken werden die E-Mail-Berichtsdaten als Gesamtanzahl der E-Mail-Leistung ohne [Metrikdeduplizierung](/help/data-views/component-settings/metric-deduplication.md) gemeldet. |
+| **Deduplizierung einer Metrik** | Bei E-Mail-Leistungsberichten werden Metriken automatisch nach Lead-ID, Kampagnen-ID und E-Mail-Asset-ID dedupliziert. Wenn mehrere E-Mails aus demselben E-Mail-Asset erstellt und vom selben Programm an denselben Lead gesendet werden, werden diese E-Mails nur als eine gezählt. | Ohne zusätzliche Filter und Metriken werden die E-Mail-Berichtsdaten als Gesamtanzahl der E-Mail-Leistung ohne [Deduplizierung der Metrik](/help/data-views/component-settings/metric-deduplication.md) gemeldet. |
 
 {style="table-layout:fixed"}
