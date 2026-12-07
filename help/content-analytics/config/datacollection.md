@@ -163,7 +163,7 @@ Content Analytics verarbeitet Identitäten für den Webkanal wie folgt:
 * Feldbasiertes Stitching wird nicht unterstützt, da das Schema vom System verwaltet wird. Um das feldbasierte Stitching zu unterstützen, können Sie dem Schema kein weiteres Feld hinzufügen.
 
 
-Um sicherzustellen, dass Content Analytics-Identitätsdaten und Web-SDK-Identitätsdaten auf Feldebene korrekt zugeordnet sind, ändern Sie die Web-SDK [ein , bevor Sie einen Callback für den Ereignisversand](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend){target="_blank"} senden.
+Um sicherzustellen, dass Content Analytics-Identitätsdaten und Web-SDK-Identitätsdaten auf Feldebene korrekt zugeordnet sind, ändern Sie die Web-SDK [ein , bevor Sie einen Callback für den Ereignisversand](https://experienceleague.adobe.com/de/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend){target="_blank"} senden.
 
 1. Navigieren Sie zu Ihrer **[!UICONTROL Tags]**-Eigenschaft, die die Adobe Experience Platform Web SDK-Erweiterung und die Adobe Content Analytics-Erweiterung enthält.
 1. Wählen Sie ![Stecker](/help/assets/icons/Plug.svg) **[!UICONTROL Erweiterungen]** aus.
