@@ -25,30 +25,36 @@ topic_v2:
     internal-label: Measurement
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: d9715c3da9893e1c47b702acb4daef5e666bedd7
+source-git-commit: d46b652e5cc3179fe9d76e67a7abe8e38bbe008d
 workflow-type: tm+mt
-source-wordcount: 1093
-ht-degree: 52%
-
+source-wordcount: '1297'
+ht-degree: 36%
 ---
 
+# Datenerfassung in Content Analytics
 
-# Content Analytics-Benutzeroberfläche
+In diesem Artikel wird ausführlich erläutert, wie Content Analytics Daten erfasst.
 
-In diesem Artikel wird ausführlich beschrieben, wie Content Analytics Daten erfasst.
+>[!IMPORTANT]
+>
+>Wenn Sie Adobe Content Analytics konfigurieren und implementieren und effektiv mit der Erfassung von Inhaltsanalysedaten beginnen, stellen Sie sicher, dass Ihre Konfiguration keine personenbezogenen Daten an Content Analytics sendet.
+>Sie sollten auch sicherstellen, dass sensible personenbezogene Daten nicht über Content Analytics erfasst, verarbeitet oder gespeichert werden.
+>Um sicherzustellen, dass die erfassten Informationen für Content Analytics geeignet sind und den Datenschutzanforderungen Ihres Unternehmens entsprechen, überprüfen Sie Ihre Konfiguration, bevor Sie die Datenerfassung aktivieren.
+>
+
 
 ## Definitionen
 
-Im Zusammenhang mit diesem Artikel werden die folgenden Definitionen verwendet:
+Die folgenden Definitionen werden in diesem Artikel verwendet:
 
 * **Erfahrung**:
   * Für den **Web**-Kanal wird ein Erlebnis als Textinhalt auf einer gesamten Web-Seite definiert. Für die Datenerfassung zeichnet Content Analytics die Erlebnis-ID auf, die auf der Seiten-URL basiert. Später wird der Text auf der Seite über den Abrufdienst erfasst.
-  * Für den **mobile**-Kanal wird ein Erlebnis in der Mobile App mithilfe der Content Analytics-Erweiterung für Adobe Experience Platform Mobile SDK definiert und verfolgt.
-* **Experience ID**:
-  * Für den Web-Kanal ist die Erlebnis-ID eine eindeutige Kombination aus relevanter URL (Basis-URL plus alle Parameter, die den Inhalt auf der Seite steuern) und [Erlebnisversion](manual.md#versioning).
+  * Für den **Mobile**-Kanal wird ein Erlebnis in der Mobile App mithilfe der Content Analytics-Erweiterung für Adobe Experience Platform Mobile SDK definiert und verfolgt.
+* **Erlebnis-ID**:
+  * Für den Webkanal ist die Erlebnis-ID eine eindeutige Kombination aus relevanter URL (Basis-URL plus alle Parameter, die den Inhalt auf der Seite steuern) und [Erlebnisversion](manual.md#versioning).
     * Sie geben im Rahmen der [Konfiguration](configuration.md) an, welche Parameter für eine bestimmte vollständige URL relevant sind.
     * Sie definieren eine [Versionskennung](manual.md#versioning), damit Sie Änderungen an Ihren Erlebnissen ordnungsgemäß erfassen können.
-  * Für den **mobile**-Kanal ist die Erlebnis-ID der Rückgabewert von unter Verwendung des `registerExperience`-API-Aufrufs.
+  * Für den **mobilen**-Kanal ist die Erlebnis-ID der Rückgabewert von unter Verwendung des `registerExperience`-API-Aufrufs.
 * **Asset**: Ein Bild. Content Analytics zeichnet die Asset-URL auf.
 * **Asset-ID**: Die URL des Assets.
 * **Relevante URL**: Die Basis-URL plus alle Parameter, die den Inhalt auf der Seite steuern.
@@ -62,12 +68,29 @@ Die Content Analytics-Bibliothek erfasst Daten in folgenden Fällen:
 
 * Content Analytics ist in der Tag-Bibliothek enthalten, die auf der Seite geladen oder in der Mobile App verwendet wird.
 * Die Seiten-URL und die Asset-URL werden in der [Content Analytics-Web-Erweiterung](https://experienceleague.adobe.com/de/docs/experience-platform/tags/extensions/client/content-analytics/overview){target="_blank"} konfiguriert, die Teil der enthaltenen Tag-Bibliothek ist.
-* Die Asset-URL, der Asset-Speicherort oder der Erlebnisspeicherort sind in der [Content Analytics Mobile-Erweiterung nicht &#x200B;](https://developer.adobe.com/client-sdks/solution/adobe-content-analytics/).
+* Die Asset-URL, der Asset-Speicherort oder der Erlebnisspeicherort sind in der [Content Analytics Mobile-Erweiterung](https://developer.adobe.com/client-sdks/solution/adobe-content-analytics/) nicht ausgeschlossen.
+
+### Erlebnisse
+
+Content Analytics stellt die öffentliche Version einer Seite bereit, die aus ihrer URL resultiert.
+
+Wenn Personalisierung oder dynamische Inhalte durch Parameter in relevanten URL-Einstellungen implementiert werden (z. B. Abfrageparameter), werden die verschiedenen Erlebnisse erfasst, die aus dieser Personalisierung oder dynamischen Inhalten resultieren.
+
+Erlebnisse, die aus Personalisierung oder dynamischen Inhalten resultieren, die auf Profilen, Cookies oder DOM-Änderungen basieren, werden nicht erfasst.
+
+
+### Assets
+
+Assets werden basierend auf den Asset-URLs dargestellt, die sich in der HTML befinden, wenn eine Seite aufgerufen wird.
+
+Assets, deren URL im HTML einer Seite angezeigt wird, werden bei jedem Besuch gesucht und gezählt. Bilder, die aufgrund von Personalisierung oder dynamischen Inhalten auf einer Version einer Seite, aber nicht auf einer anderen Seite angezeigt werden, werden also weiterhin angezeigt, dargestellt und gezählt.
+
+
 
 
 ## Content Analytics-Ereignis
 
-In diesem Abschnitt werden die Besonderheiten für Web-Content Analytics-Ereignisse beschrieben. Siehe [Erlebnis-Tracking](https://developer.adobe.com/client-sdks/solution/adobe-content-analytics/experience-tracking/) für Details zu mobilen Content Analytics-Ereignissen.
+In diesem Abschnitt werden die Besonderheiten für Web-Content Analytics-Ereignisse beschrieben. Siehe [Erlebnis-Tracking](https://developer.adobe.com/client-sdks/solution/adobe-content-analytics/experience-tracking) für Details zu mobilen Content Analytics-Ereignissen.
 Ein Content Analytics-Ereignis besteht aus:
 
 * Standardfeldern
@@ -80,16 +103,16 @@ Ein Content Analytics-Ereignis besteht aus:
 
 Content Analytics-Ereignisse werden erfasst als eine Abfolge:
 
-1. Eine [aufgezeichnete Ansicht oder ein Klicken](#recorded-view-or-click).
+1. Eine [aufgezeichnete Ansicht oder ein aufgezeichneter Klick](#recorded-view-or-click).
 1. Ein [Trigger zum Senden eines Content Analytics-Ereignisses](#trigger-to-send-a-content-analytics-event).
 
-Content Analytics erfasst auf diese Weise Daten, die diese Abfolge widerspiegeln, anstatt eine Ansicht oder einen Klick getrennt von dem Ereignis zu erfassen, das unmittelbar auf diese Ansicht oder diesen Klick folgt. Diese Methode zur Erfassung von Content Analytics-Daten reduziert auch die Menge der erfassten Daten.
+Content Analytics erfasst Daten in dieser Sequenz, anstatt eine Ansicht zu erfassen oder separat von der Erfassung des Ereignisses zu klicken, das unmittelbar auf diese Ansicht oder diesen Klick folgt. Diese Methode zur Erfassung von Content Analytics-Daten reduziert auch die Menge der erfassten Daten.
 
-### Aufgezeichnete Ansichten oder Klicks
+### Aufgezeichnete Ansicht oder Klick
 
 Eine Asset-Ansicht wird in folgenden Fällen aufgezeichnet:
 
-* Das Asset wurde gemäß der Konfiguration der Content Analytics-Erweiterung nicht ausgeschlossen.
+* Das Asset wurde gemäß der Konfiguration der Content Analytics Erweiterung nicht ausgeschlossen.
 * Das Asset wird zu 75 % angezeigt.
 * Dieses Asset wurde für diese Seite noch nicht aufgezeichnet.
 
@@ -97,7 +120,7 @@ Ein Asset-Klick wird in folgenden Fällen aufgezeichnet:
 
 * Das Asset wurde angezeigt.
 * Das Asset wurde gemäß der Konfiguration der Content Analytics-Erweiterung nicht ausgeschlossen.
-* Ein Klick direkt auf das Asset, bei dem es sich um einen Link handelt, führt zu einer anderen Seite.
+* Das Asset wird angeklickt. Um auch die Ziel-URL für das Asset aufzuzeichnen, ist ein Link zum Asset erforderlich, und auf diesen Link wird geklickt.
 
 Eine Erlebnisansicht wird in folgenden Fällen aufgezeichnet:
 
@@ -113,7 +136,7 @@ Ein Erlebnisklick wird in folgendem Fall aufgezeichnet:
 Um die Anzahl der von der Seite gesendeten Netzwerkanfragen zu reduzieren, sammelt Content Analytics Informationen, sendet diese jedoch nicht sofort. Informationen zu Inhaltsinteraktionen werden erfasst und ein Ereignis, das diese Informationen enthält, wird nur gesendet, wenn einer der folgenden Trigger auftritt:
 
 * Web SDK oder Adobe AppMeasurement senden ein Ereignis.
-* Die Sichtbarkeit ändert sich (ausgeblendeter Status). Beispiele:
+* Die Sichtbarkeit ändert sich auf ausgeblendet, zum Beispiel:
   * Die Seite wird entladen.
   * Die Registerkarte wird gewechselt.
   * Der Browser wird minimiert.
@@ -124,7 +147,7 @@ Um die Anzahl der von der Seite gesendeten Netzwerkanfragen zu reduzieren, samme
 
 >[!NOTE]
 >
->Die weiteren Content Analytics-Ereignisse wirken sich höchstwahrscheinlich auf alle Definitionen von Absprungraten aus, die auf der Anzahl der Ereignisse in einer Sitzung oder auf einer Seite basieren.
+>Die zusätzlichen Content Analytics-Ereignisse wirken sich auf jede Absprungratendefinition aus, die auf der Anzahl der Ereignisse in einer Sitzung oder einer Seite basiert.
 >
 
 ## Identitäten
@@ -137,10 +160,10 @@ Content Analytics verarbeitet Identitäten für den Webkanal wie folgt:
 
 * ECID wird im Abschnitt „`identityMap`“ des Content Analytics-Schemas automatisch gefüllt.
 * Wenn Sie andere Identitätswerte in der `identityMap` benötigen, müssen Sie diese Werte im `onBeforeEventSend`-Rückruf innerhalb der Web SDK-Erweiterung festlegen.
-* Feldbasiertes Stitching wird nicht unterstützt, da das Schema systemeigen ist. Sie können dem Schema also kein weiteres Feld zur Unterstützung von feldbasiertem Stitching hinzufügen.
+* Feldbasiertes Stitching wird nicht unterstützt, da das Schema vom System verwaltet wird. Um das feldbasierte Stitching zu unterstützen, können Sie dem Schema kein weiteres Feld hinzufügen.
 
 
-Um sicherzustellen, dass Content Analytics-Identitätsdaten und Web-SDK-Daten-Identitätsdaten auf Feldebene korrekt zugeordnet werden, ändern Sie den Rückruf Web SDK [on vor &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend){target="_blank"}.
+Um sicherzustellen, dass Content Analytics-Identitätsdaten und Web-SDK-Identitätsdaten auf Feldebene korrekt zugeordnet sind, ändern Sie die Web-SDK [ein , bevor Sie einen Callback für den Ereignisversand](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend){target="_blank"} senden.
 
 1. Navigieren Sie zu Ihrer **[!UICONTROL Tags]**-Eigenschaft, die die Adobe Experience Platform Web SDK-Erweiterung und die Adobe Content Analytics-Erweiterung enthält.
 1. Wählen Sie ![Stecker](/help/assets/icons/Plug.svg) **[!UICONTROL Erweiterungen]** aus.
@@ -171,9 +194,9 @@ Um sicherzustellen, dass Content Analytics-Identitätsdaten und Web-SDK-Daten-Id
 
 ### Mobile
 
-Weitere Informationen [&#x200B; Arbeiten mit Identitäten in Ihrer Mobile App finden Sie unter &#x200B;](https://developer.adobe.com/client-sdks/home/base/mobile-core/identity/)Identity for Experience Cloud ID Service-Erweiterung[&#128279;](https://developer.adobe.com/client-sdks/edge/identity-for-edge-network/) und Identity for Edge Network Mobile-Erweiterung .
+Weitere Informationen zum Arbeiten mit Identitäten in Ihrer Mobile App finden Sie unter der [Identity for Experience Cloud ID Service-Erweiterung](https://developer.adobe.com/client-sdks/home/base/mobile-core/identity/) und der [Identity for Edge Network Mobile-Erweiterung](https://developer.adobe.com/client-sdks/edge/identity-for-edge-network/).
 
-Sobald sich die Identität in der Mobile App ändert, wird der aktuelle [Batch](https://developer.adobe.com/client-sdks/solution/adobe-content-analytics/#batching-settings) der Content Analytics-Daten zurückgesetzt, um eine neue Erfassung der Content Analytics-Daten für die neue Identität zu starten.
+Sobald sich die Identität in der Mobile App ändert, wird der aktuelle [Batch](https://developer.adobe.com/client-sdks/solution/adobe-content-analytics/#batching-settings) von Content Analytics-Daten zurückgesetzt, um eine neue Erfassung von Content Analytics-Daten für die neue Identität zu starten.
 
 ## Schemata
 
