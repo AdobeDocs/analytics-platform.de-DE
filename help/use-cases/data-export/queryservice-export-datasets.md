@@ -73,7 +73,7 @@ Stellen Sie sicher, dass Sie alle folgenden Anforderungen erfüllen, bevor Sie d
 
 Mit Experience Platform Query Service können Sie einen beliebigen Datensatz im Data Lake von Experience Platform abfragen und verbinden, als ob es sich um eine Datenbanktabelle handelt. Anschließend können Sie die Ergebnisse als neuen Datensatz erfassen, der beim Reporting oder für den Export weiter verwendet werden kann.
 
-Sie können die Benutzeroberfläche des Abfrage-Services [](https://experienceleague.adobe.com/en/docs/experience-platform/query/ui/overview), einen [Client, der über das PostgresQL-Protokoll verbunden ist](https://experienceleague.adobe.com/de/docs/experience-platform/query/clients/overview), oder [RESTful-APIs](https://experienceleague.adobe.com/en/docs/experience-platform/query/api/getting-started) verwenden, um Abfragen zu erstellen und zu planen, die die Daten für Ihren Daten-Feed erfassen.
+Sie können die Benutzeroberfläche des Abfrage-Services [&#128279;](https://experienceleague.adobe.com/en/docs/experience-platform/query/ui/overview), einen [Client, der über das PostgresQL-Protokoll verbunden ist](https://experienceleague.adobe.com/de/docs/experience-platform/query/clients/overview), oder [RESTful-APIs](https://experienceleague.adobe.com/en/docs/experience-platform/query/api/getting-started) verwenden, um Abfragen zu erstellen und zu planen, die die Daten für Ihren Daten-Feed erfassen.
 
 ### Abfrage erstellen
 
@@ -430,7 +430,7 @@ Alternativ können Sie den Export von Ausgabedatensätzen mithilfe von APIs expo
 
 #### Erste Schritte
 
-Um Datensätze zu exportieren, stellen Sie sicher, dass Sie über die [erforderlichen Berechtigungen](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/api/export-datasets#permissions) verfügen. Überprüfen Sie außerdem, ob das Ziel, an das Sie Ihren Ausgabedatensatz senden möchten, das Exportieren von Datensätzen unterstützt. Anschließend müssen Sie [ die Werte für die erforderlichen und optionalen Kopfzeilen](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/api/export-datasets#gather-values-headers) erfassen, die Sie in den API-Aufrufen verwenden. Außerdem müssen Sie [ die Verbindungsspezifikations- und Flussspezifikations-IDs des Ziels ](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/api/export-datasets#gather-connection-spec-flow-spec) identifizieren, an das Sie Datensätze exportieren möchten.
+Um Datensätze zu exportieren, stellen Sie sicher, dass Sie über die [erforderlichen Berechtigungen](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/api/export-datasets#permissions) verfügen. Überprüfen Sie außerdem, ob das Ziel, an das Sie Ihren Ausgabedatensatz senden möchten, das Exportieren von Datensätzen unterstützt. Anschließend müssen Sie [&#x200B; die Werte für die erforderlichen und optionalen Kopfzeilen](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/api/export-datasets#gather-values-headers) erfassen, die Sie in den API-Aufrufen verwenden. Außerdem müssen Sie [&#x200B; die Verbindungsspezifikations- und Flussspezifikations-IDs des Ziels &#x200B;](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/api/export-datasets#gather-connection-spec-flow-spec) identifizieren, an das Sie Datensätze exportieren möchten.
 
 #### Abrufen zulässiger Datensätze
 
