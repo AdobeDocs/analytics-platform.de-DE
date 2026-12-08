@@ -107,19 +107,19 @@ Um diese ID-Strategie zu überprüfen, führen Sie ein gesteuertes diagrammbasie
 1. Definieren Sie einen engen Datenbereich, um eine begrenzte, aber darstellbare Datenmenge zu importieren.
 1. Überprüfen Sie die Zuordnung durch Einrichtung einer Datenansicht und von Berichten in Workspace. Weitere Informationen finden Sie in den folgenden Schritten.
 
-Informationen zu einem stabileren Verhalten bei der Datenaufnahme und Identitätsverwaltung finden Sie unter [Migrieren der ECID-Zuordnung vom Personendatensatz zum Aktivitätsdatensatz](https://experienceleague.adobe.com/en/docs/experience-platform/sources/connectors/adobe-applications/marketo/migration){target="_blank"} in der Dokumentation zu Experience Platform.
+Informationen zu einem stabileren Verhalten bei der Datenaufnahme und Identitätsverwaltung finden Sie unter [Migrieren der ECID-Zuordnung vom Personendatensatz zum Aktivitätsdatensatz](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/marketo/migration){target="_blank"} in der Dokumentation zu Experience Platform.
 
 +++
 
 +++Zuordnen von Marketo-Quelldatenfeldern zu ihren XDM-Zielen
 
-Ordnen Sie die Objekte [Personen](https://experienceleague.adobe.com/en/docs/experience-platform/sources/connectors/adobe-applications/mapping/marketo) und [Aktivitäten](https://experienceleague.adobe.com/en/docs/experience-platform/sources/connectors/adobe-applications/mapping/marketo) den jeweiligen XDM-Schema-Zielfeldern zu.
+Ordnen Sie die Objekte [Personen](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/mapping/marketo) und [Aktivitäten](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/mapping/marketo) den jeweiligen XDM-Schema-Zielfeldern zu.
 
 +++
 
 +++Aufnehmen von Marketo-Daten in Adobe Experience Platform
 
-Verwenden Sie den [Marketo Engage-Connector](https://experienceleague.adobe.com/en/docs/experience-platform/sources/connectors/adobe-applications/marketo/marketo), um Daten aus Marketo in Experience Platform zu übertragen und mithilfe von Experience Platform-Programmen auf dem neuesten Stand zu halten.
+Verwenden Sie den [Marketo Engage-Connector](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/marketo/marketo), um Daten aus Marketo in Experience Platform zu übertragen und mithilfe von Experience Platform-Programmen auf dem neuesten Stand zu halten.
 
 +++
 
