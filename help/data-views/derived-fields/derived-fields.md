@@ -71,7 +71,7 @@ Standardkomponenten werden nur für Ereignisdatensätze in abgeleiteten Feldern 
 
 >[!TIP]
 >
->Unter [Richtlinien](/help/use-cases/data-views/derived-fields/guidelines.md) finden Sie Best Practices, Leitplanken und allgemeine Fallstricke beim Arbeiten mit abgeleiteten Feldern.
+>Siehe [Richtlinien](/help/use-cases/data-views/derived-fields/guidelines.md) für Best Practices, Leitplanken und allgemeine Fallstricke beim Arbeiten mit abgeleiteten Feldern.
 >
 
 ## Oberfläche für abgeleitete Felder {#interface}
@@ -315,7 +315,7 @@ Um die Vorlage zu verwenden, müssen Sie die richtigen Parameter für jede Funkt
 
 ![Screenshot des Regel-Builders für „Alle Werte in durch Trennzeichen getrennter Liste abrufen“](assets/function-template-get-all-values-in-delimited-list.png)
 
-Das abgeleitete Feld wird als [benutzerdefinierter Container“ verfügbar](/help/data-views/create-dataview.md#containers-1) den Sie in Ihrer Datenansicht auswählen und für die [Analyse von Unterereignissen) in &#x200B;](/help/components/segments/sub-event.md) Workspace-Projekt verwenden können.
+Das abgeleitete Feld wird als [benutzerdefinierter Container](/help/data-views/create-dataview.md#containers-1) verfügbar, den Sie in Ihrer Datenansicht auswählen und für die [Analyse von Unterereignissen](/help/components/segments/sub-event.md) in einem Workspace-Projekt verwenden können.
 
 +++
 
@@ -363,7 +363,7 @@ Um die Vorlage zu verwenden, müssen Sie die richtigen Parameter für jede Funkt
 
 ### Abfragezeichenfolgenparameter abrufen {#querystring}
 
-Diese Funktionsvorlage extrahiert Abfragezeichenfolgenwerte für den angegebenen Abfrageparameter. Beim Abfrageparameter wird zwischen Groß- und Kleinschreibung unterschieden. Fügen Sie eine Funktion [Kleinbuchstaben](#lowercase) ein, um sicherzustellen, dass alle Varianten des Abfrageparameters in Groß- und Kleinbuchstaben berücksichtigt werden.
+Diese Funktionsvorlage extrahiert Abfragezeichenfolgenwerte für den angegebenen Abfrageparameter. Beim Abfrageparameter wird zwischen Groß- und Kleinschreibung unterschieden. Fügen Sie eine Funktion in [Kleinbuchstaben](#lowercase) ein, um sicherzustellen, dass alle Varianten des Abfrageparameters in Groß- und Kleinbuchstaben berücksichtigt werden.
 
 +++ Details
 
@@ -470,9 +470,9 @@ Diese Funktionsvorlage extrahiert den Wert der angegebenen UTM-Abfrageparameter 
 
 {{select-package}}
 
-Um die Vorlage zu verwenden, müssen Sie die Parameter für jede Funktion angeben, die als Teil der Regeln in der Vorlage aufgeführt ist. Entfernen Sie Funktionen (z. B. [URL analysieren](#url-parse)) oder Parameter in Funktionen (z. B. [Verketten](#concatenate) und [Wenn](#case-when)) für die UTM-Abfrageparameter, die Sie nicht verwenden. Weitere Informationen finden Sie unter [Funktionsreferenz](#function-reference).
+Um die Vorlage zu verwenden, müssen Sie die Parameter für jede Funktion angeben, die als Teil der Regeln in der Vorlage aufgeführt ist. Entfernen Sie Funktionen (z. B. [URL analysieren](#url-parse)) oder Parameter in Funktionen (z. B. für [Verketten](#concatenate) und [Wenn](#case-when)) für die UTM-Abfrageparameter, die Sie nicht verwenden. Weitere Informationen finden Sie unter [Funktionsreferenz](#function-reference).
 
-![Screenshot des Regel-Builders zum Analysieren von UTM-Parametern](assets/function-template-utm-parameters-parse.png)
+![Screenshot des Builders zum Analysieren von UTM-Parametern](assets/function-template-utm-parameters-parse.png)
 
 +++
 
@@ -1802,7 +1802,7 @@ Sie erstellen ein abgeleitetes `Second Response`-Feld, um den letzten Wert aus d
 
 ## Benutzerdefinierter Container
 
-Das abgeleitete Feld wird als [benutzerdefinierter Container“ verfügbar](/help/data-views/create-dataview.md#containers-1) den Sie in Ihrer Datenansicht auswählen und für die [Analyse von Unterereignissen) in &#x200B;](/help/components/segments/sub-event.md) Workspace-Projekt verwenden können.
+Das abgeleitete Feld wird als [benutzerdefinierter Container](/help/data-views/create-dataview.md#containers-1) verfügbar, den Sie in Ihrer Datenansicht auswählen und für die [Analyse von Unterereignissen](/help/components/segments/sub-event.md) in einem Workspace-Projekt verwenden können.
 
 +++
 

@@ -42,9 +42,9 @@ ht-degree: 88%
 + Aktualisieren und Vergleichen {#compare-aa-cja}
   + Upgrade auf Customer Journey Analytics {#upgrade-to-cja}
     + {hide-from-toc}[Erste Schritte](/help/getting-started/cja-upgrade/cja-upgrade-getstarted.md)
-    + {hide-from-toc}[Wählen Sie Ihren Aktualisierungspfad](/help/getting-started/cja-upgrade/cja-upgrade-path.md)
-    + {hide-from-toc}[Senden von Daten an Platform](/help/getting-started/cja-upgrade/cja-upgrade-send-to-platform.md)
-    + {hide-from-toc}[Verlaufsdaten aufbewahren](/help/getting-started/cja-upgrade/cja-upgrade-historical-data.md)
+    + {hide-from-toc}[Aktualisierungspfad auswählen](/help/getting-started/cja-upgrade/cja-upgrade-path.md)
+    + {hide-from-toc}[Daten an Platform senden](/help/getting-started/cja-upgrade/cja-upgrade-send-to-platform.md)
+    + {hide-from-toc}[Verlaufsdaten beibehalten](/help/getting-started/cja-upgrade/cja-upgrade-historical-data.md)
     + [Empfohlener Upgrade-Prozess](/help/getting-started/cja-upgrade/cja-upgrade-recommendations.md)
     + [Vorbereiten Ihrer Organisation](/help/getting-started/cja-upgrade/cja-upgrade-org-readiness.md)
     + Entwerfen und Erstellen eines Schemas {#schema}
@@ -204,7 +204,7 @@ ht-degree: 88%
     + [Hotkeys](../analysis-workspace/build-workspace-project/fa-shortcut-keys.md)
     + [Farbpaletten](../analysis-workspace/build-workspace-project/color-palettes.md)
     + [Anzeigen der Dichte](../analysis-workspace/build-workspace-project/view-density.md)
-    + {hide-from-toc}[Verwenden von zwischengespeicherten Ergebnissen](../analysis-workspace/build-workspace-project/cached-results.md)
+    + {hide-from-toc}[Zwischengespeicherte Ergebnisse verwenden](../analysis-workspace/build-workspace-project/cached-results.md)
     + [Debugger](../analysis-workspace/build-workspace-project/debugger.md)
   + Vorlagen {#templates}
     + [Verwenden von Vorlagen](../analysis-workspace/templates/use-templates.md)
@@ -437,15 +437,15 @@ ht-degree: 88%
     + Daten-Feeds {#cja-data-feeds}
       + {hide-from-toc}[Überblick](/help/components/exports/cja-data-feeds/data-feed-overview.md)
       + {hide-from-toc}[Vergleichen von Adobe Analytics-Daten-Feeds](/help/components/exports/cja-data-feeds/df-comparison.md)
-      + {hide-from-toc}[Vergleichen von Workspace und Daten-Feeds](/help/components/exports/cja-data-feeds/df-comparison-workspace.md)
+      + {hide-from-toc}[Workspace und Daten-Feeds vergleichen](/help/components/exports/cja-data-feeds/df-comparison-workspace.md)
       + {hide-from-toc}[Komponentenverfügbarkeit](/help/components/exports/cja-data-feeds/df-components.md)
-      + {hide-from-toc}[Vorbereiten der Spaltenzuordnung](/help/components/exports/cja-data-feeds/df-column-mapping-prep.md)
+      + {hide-from-toc}[Spalten zuordnen](/help/components/exports/cja-data-feeds/df-column-mapping-prep.md)
       + {hide-from-toc}[Spalten zuordnen](/help/components/exports/cja-data-feeds/aa-cja-column-reference.md)
-      + {hide-from-toc}[Erstellen von Daten-Feeds](/help/components/exports/cja-data-feeds/create-feed.md)
+      + {hide-from-toc}[Daten-Feeds erstellen](/help/components/exports/cja-data-feeds/create-feed.md)
       + {hide-from-toc}[Segmentierung in Daten-Feeds](/help/components/exports/cja-data-feeds/df-segmentation.md)
-      + {hide-from-toc}[Anwenden von Datenumwandlungen](/help/components/exports/cja-data-feeds/df-data-transformations.md)
-      + {hide-from-toc}[Komponenten für Unterereignisse](/help/components/exports/cja-data-feeds/df-sub-event.md)
-      + {hide-from-toc}[Verwenden von Parquet-Dateien](/help/components/exports/cja-data-feeds/df-parquet.md)
+      + {hide-from-toc}[Datenumwandlungen anwenden](/help/components/exports/cja-data-feeds/df-data-transformations.md)
+      + {hide-from-toc}[Komponenten von Unterereignissen](/help/components/exports/cja-data-feeds/df-sub-event.md)
+      + {hide-from-toc}[Parquet-Dateien verwenden](/help/components/exports/cja-data-feeds/df-parquet.md)
   + Datenwörterbuch {#data-dictionary}
     + [Überblick](../components/data-dictionary/data-dictionary-overview.md)
     + [Komponenteninformationen im Datenwörterbuch anzeigen](../components/data-dictionary/view-data-dictionary.md)

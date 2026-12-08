@@ -40,21 +40,21 @@ ht-degree: 10%
 ---
 # Abfrage-Service-Daten (Distiller) und Datensätze exportieren
 
-In diesem Artikel wird beschrieben, wie die Kombination aus Experience Platform Query Service (Data Distiller) und Datensatzexport verwendet werden kann, um die folgenden [Anwendungsfälle für den Datenexport) zu &#x200B;](overview.md):
+In diesem Artikel wird beschrieben, wie die Kombination aus Experience Platform Query Service (Data Distiller) und Datensatzexport verwendet werden kann, um die folgenden [Anwendungsfälle für den Datenexport](overview.md) zu implementieren:
 
 - Datenvalidierung
 - Data Lake, Data Warehouse für BI-Tools
 - Bereitschaft für künstliche Intelligenz und maschinelles Lernen.
 
 
-Adobe Analytics kann diese Anwendungsfälle mithilfe seiner [Daten-Feeds](https://experienceleague.adobe.com/de/docs/analytics/export/analytics-data-feed/data-feed-overview) implementieren. Daten-Feeds sind eine effektive Möglichkeit, Rohdaten aus Adobe Analytics zu exportieren. In diesem Artikel wird beschrieben, wie Sie einen ähnlichen Rohdatentyp aus Experience Platform exportieren können, damit Sie die oben genannten Anwendungsfälle implementieren können. Gegebenenfalls werden die in diesem Artikel beschriebenen Funktionen mit den Daten-Feeds von Adobe Analytics verglichen, um Unterschiede bei Daten und Prozessen zu verdeutlichen.
+Adobe Analytics kann diese Anwendungsfälle mithilfe seiner [Daten-Feeds](https://experienceleague.adobe.com/de/docs/analytics/export/analytics-data-feed/data-feed-overview)-Funktion implementieren. Daten-Feeds sind eine effektive Möglichkeit, Rohdaten aus Adobe Analytics zu exportieren. In diesem Artikel wird beschrieben, wie Sie einen ähnlichen Rohdatentyp aus Experience Platform exportieren können, damit Sie die oben genannten Anwendungsfälle implementieren können. Gegebenenfalls werden die in diesem Artikel beschriebenen Funktionen mit den Daten-Feeds von Adobe Analytics verglichen, um Unterschiede bei Daten und Prozessen zu verdeutlichen.
 
 ## Einführung
 
 Der Datenexport mithilfe von Query Service (Data Distiller) und der Datensatzexport besteht aus:
 
-- Definieren einer **geplanten Abfrage** die die Daten für Ihren Daten-Feed als Ausgabedatensatz (![) &#x200B;](../assets/output-dataset.svg) mithilfe von **Query Service** generiert.
-- Definieren eines **geplanten Datensatzexports** der den Ausgabedatensatz mithilfe eines Datensatzexports in ein Cloud-**exportiert**.
+- Definieren einer **geplanten Abfrage**, die die Daten für Ihren Daten-Feed als Ausgabedatensatz generiert ![Ausgabedatensatz](../assets/output-dataset.svg), mithilfe von **Abfrage-Service**.
+- Definieren eines **geplanten Datensatzexports**, der den Ausgabedatensatz mithilfe eines **Datensatzexports** in ein Cloud-Speicher-Ziel exportiert.
 
 ![Daten-Feed](../assets/queryservice-export-datasets.png)
 
@@ -64,8 +64,8 @@ Der Datenexport mithilfe von Query Service (Data Distiller) und der Datensatzexp
 Stellen Sie sicher, dass Sie alle folgenden Anforderungen erfüllen, bevor Sie die in diesem Anwendungsfall beschriebenen Funktionen verwenden:
 
 - Eine funktionierende Implementierung, die Daten im Data Lake von Experience Platform erfasst.
-- Zugriff auf das Data Distiller-Add-on, um sicherzustellen, dass Sie berechtigt sind, Batch-Abfragen auszuführen. Die Begrenzung der Abfragezeile und die Ausführungszeitlimits hängen von Ihrer Berechtigung ab. Weitere Informationen finden [&#x200B; unter &quot;](https://experienceleague.adobe.com/de/docs/experience-platform/query/packaging) von Query Service“.
-- Zugriff auf die Funktion zum Exportieren von Datensätzen, verfügbar, wenn Sie das Real-Time CDP Prime- oder Ultimate-Paket, Adobe Journey Optimizer oder Customer Journey Analytics erworben haben. Weitere Informationen finden Sie unter [Exportieren von Datensätzen zu Cloud-Speicher-Zielen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets).
+- Zugriff auf das Data Distiller-Add-on, um sicherzustellen, dass Sie berechtigt sind, Batch-Abfragen auszuführen. Die Begrenzung der Abfragezeile und die Ausführungszeitlimits hängen von Ihrer Berechtigung ab. Weitere Informationen finden Sie unter [Query Service Packaging](https://experienceleague.adobe.com/de/docs/experience-platform/query/packaging).
+- Zugriff auf die Funktion zum Exportieren von Datensätzen, verfügbar, wenn Sie das Real-Time CDP Prime- oder Ultimate-Paket, Adobe Journey Optimizer oder Customer Journey Analytics erworben haben. Weitere Informationen finden Sie unter [Exportieren von Datensätzen an Cloud-Speicher-Ziele](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets).
 - Ein oder mehrere konfigurierte Ziele (z. B. Amazon S3, Google Cloud Storage), an die Sie die Rohdaten Ihres Daten-Feeds exportieren können.
 
 
@@ -73,27 +73,27 @@ Stellen Sie sicher, dass Sie alle folgenden Anforderungen erfüllen, bevor Sie d
 
 Mit Experience Platform Query Service können Sie einen beliebigen Datensatz im Data Lake von Experience Platform abfragen und verbinden, als ob es sich um eine Datenbanktabelle handelt. Anschließend können Sie die Ergebnisse als neuen Datensatz erfassen, der beim Reporting oder für den Export weiter verwendet werden kann.
 
-Sie können den Abfrage-Service [Benutzeroberfläche](https://experienceleague.adobe.com/de/docs/experience-platform/query/ui/overview), einen [Client, der über das PostgresQL-](https://experienceleague.adobe.com/de/docs/experience-platform/query/clients/overview) verbunden ist, oder [RESTful-APIs](https://experienceleague.adobe.com/de/docs/experience-platform/query/api/getting-started) verwenden, um Abfragen zu erstellen und zu planen, die die Daten für Ihren Daten-Feed erfassen.
+Sie können die Benutzeroberfläche des Abfrage-Services [&#128279;](https://experienceleague.adobe.com/de/docs/experience-platform/query/ui/overview), einen [Client, der über das PostgresQL-Protokoll verbunden ist](https://experienceleague.adobe.com/de/docs/experience-platform/query/clients/overview), oder [RESTful-APIs](https://experienceleague.adobe.com/de/docs/experience-platform/query/api/getting-started) verwenden, um Abfragen zu erstellen und zu planen, die die Daten für Ihren Daten-Feed erfassen.
 
 ### Abfrage erstellen
 
-Sie können alle Funktionen von ANSI SQL für SELECT-Anweisungen und andere eingeschränkte Befehle verwenden, um Abfragen zu erstellen und auszuführen, die die Daten für Ihren Daten-Feed generieren. Siehe [SQL-](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/syntax) für weitere Informationen. Über diese SQL-Syntax hinaus unterstützt Adobe Folgendes:
+Sie können alle Funktionen von ANSI SQL für SELECT-Standardanweisungen und anderen eingeschränkten Befehlen verwenden, um Abfragen zu erstellen und auszuführen, die die Daten für Ihren Daten-Feed generieren. Weitere Informationen finden Sie unter [SQL-Syntax](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/syntax). Über diese SQL-Syntax hinaus unterstützt Adobe Folgendes:
 
-- vordefinierte [Adobe-definierte &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/adobe-defined-functions) (ADF), die Sie bei der Durchführung gängiger geschäftsbezogener Aufgaben im Zusammenhang mit im Experience Platform Data Lake gespeicherten Ereignisdaten unterstützen, einschließlich Funktionen für [Sessionization](https://experienceleague.adobe.com/de/docs/analytics/components/virtual-report-suites/vrs-mobile-visit-processing) und [Attribution](https://experienceleague.adobe.com/de/docs/analytics/analyze/analysis-workspace/attribution/overview),
-- mehrere integrierte [Spark SQL-](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/spark-sql-functions),
-- [Metadaten PostgreSQL-](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/metadata),
+- vordefinierte [Adobe-definierte Funktionen (ADF)](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/adobe-defined-functions), die Sie bei der Durchführung gängiger geschäftsbezogener Aufgaben im Zusammenhang mit im Experience Platform Data Lake gespeicherten Ereignisdaten unterstützen, einschließlich Funktionen für die [Sitzungserstellung](https://experienceleague.adobe.com/de/docs/analytics/components/virtual-report-suites/vrs-mobile-visit-processing) und [Zuordnung](https://experienceleague.adobe.com/de/docs/analytics/analyze/analysis-workspace/attribution/overview),
+- mehrere integrierte [Spark SQL-Funktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/spark-sql-functions),
+- [Metadaten-PostgreSQL-Befehle](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/metadata),
 - [Vorbereitete Anweisungen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/prepared-statements).
 
 #### Daten-Feed-Spalten
 
-Die in Ihrer Abfrage verfügbaren XDM-Felder hängen vom Datensatzschema ab. Stellen Sie sicher, dass Sie das dem Datensatz zugrunde liegende Schema verstehen. Weitere Informationen finden Sie [&#x200B; Handbuch zur Datensatz](https://experienceleague.adobe.com/de/docs/experience-platform/catalog/datasets/user-guide)Benutzeroberfläche .
+Die in Ihrer Abfrage verfügbaren XDM-Felder hängen vom Datensatzschema ab. Stellen Sie sicher, dass Sie das dem Datensatz zugrunde liegende Schema verstehen. Weitere Informationen finden Sie im Handbuch zur Benutzeroberfläche von [Datensätzen](https://experienceleague.adobe.com/de/docs/experience-platform/catalog/datasets/user-guide).
 
-Informationen zum Definieren der Zuordnung zwischen den Daten-Feed-Spalten und XDM-Feldern finden Sie unter [Analytics-Feldzuordnung](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/mapping/analytics). Informationen zum Verwalten von XDM[Ressourcen finden Sie &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/ui/overview#defining-xdm-fields) der Übersicht zur Schemas-Benutzeroberfläche .
+Informationen zum Definieren der Zuordnung zwischen den Daten-Feed-Spalten und XDM-Feldern finden Sie unter [Analytics-Feldzuordnung](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/mapping/analytics). Informationen zum Verwalten von XDM-Ressourcen finden Sie auch in der Übersicht über die Benutzeroberfläche der [Schemata](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/ui/overview#defining-xdm-fields).
 
 Beispiel: Sie möchten *Seitenname* als Teil Ihres Daten-Feeds verwenden:
 
-- Wählen Sie in der Adobe Analytics-Daten-Feed **[!UICONTROL Benutzeroberfläche „pageName]** als Spalte aus, die Sie Ihrer Daten-Feed-Definition hinzufügen möchten.
-- In Query Service schließen Sie `web.webPageDetails.name` aus dem `sample_event_dataset_for_website_global_v1_1` Datensatz (basierend auf dem Erlebnisereignisschema **Sample Event Schema for Website (Global v1.1)** in Ihre Abfrage ein. Weitere Informationen finden [&#x200B; in der Schemafeldgruppe &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/web-details)Web-Details“.
+- Wählen Sie in der Adobe Analytics-Daten-Feed-Benutzeroberfläche **[!UICONTROL pagename]** als Spalte aus, die Sie Ihrer Daten-Feed-Definition hinzufügen möchten.
+- Im Abfrage-Service schließen Sie `web.webPageDetails.name` aus dem Datensatz `sample_event_dataset_for_website_global_v1_1` (basierend auf dem Erlebnisereignis-Schema **für die Website (Global v1.1)**) in Ihre Abfrage ein. Weitere Informationen finden Sie in der Schemafeldgruppe [Web-Details](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/web-details).
 
 
 #### Identitäten
@@ -101,13 +101,13 @@ Beispiel: Sie möchten *Seitenname* als Teil Ihres Daten-Feeds verwenden:
 In Experience Platform sind verschiedene Identitäten verfügbar. Stellen Sie beim Erstellen Ihrer Abfragen sicher, dass Sie Identitäten korrekt abfragen.
 
 
-Häufig finden Sie Identitäten in einer separaten Feldergruppe. In einer Implementierung kann ECID (`ecid`) als Teil einer Feldergruppe mit einem `core`-Objekt definiert werden, das selbst Teil eines `identification`-Objekts ist (zum Beispiel: `_sampleorg.identification.core.ecid`). ECIDs sind in Ihren Schemata unterschiedlich organisiert.
+Häufig finden Sie Identitäten in einer separaten Feldergruppe. In einer Implementierung kann ECID (`ecid`) als Teil einer Feldergruppe mit einem `core`-Objekt definiert werden, das selbst Teil eines `identification`-Objekts ist (Beispiel: `_sampleorg.identification.core.ecid`). ECIDs sind in Ihren Schemata unterschiedlich organisiert.
 
-Alternativ können Sie `identityMap` verwenden, um Identitäten abzufragen. Der `identityMap` ist vom Typ `Map` und verwendet eine [verschachtelte Datenstruktur](#nested-data-structure).
+Alternativ können Sie `identityMap` verwenden, um Identitäten abzufragen. `identityMap` ist vom Typ `Map` und verwendet eine [verschachtelte Datenstruktur](#nested-data-structure).
 
-Weitere [&#x200B; zum Definieren von Identitätsfeldern in Experience Platform finden &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/ui/fields/identity) unter „Definieren von Identitätsfeldern in der Benutzeroberfläche“.
+Weitere Informationen zum Definieren von Identitätsfeldern in Experience Platform finden Sie unter [Definieren von Identitätsfeldern in der Benutzeroberfläche](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/ui/fields/identity).
 
-Unter [Primäre Kennungen in Analytics-Daten](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/analytics#primary-identifiers-in-analytics-data) erhalten Sie Informationen darüber, wie Adobe Analytics-Identitäten bei Verwendung des Analytics-Quell-Connectors Experience Platform-Identitäten zugeordnet werden. Diese Zuordnung dient als Anleitung zum Einrichten Ihrer Identitäten, auch wenn Sie den Analytics-Quell-Connector nicht verwenden.
+Unter [Primäre Identifikatoren in Analytics-Daten](https://experienceleague.adobe.com/de/docs/experience-platform/sources/connectors/adobe-applications/analytics#primary-identifiers-in-analytics-data) erfahren Sie, wie Adobe Analytics-Identitäten bei Verwendung des Analytics-Quell-Connectors Experience Platform-Identitäten zugeordnet werden. Diese Zuordnung dient als Anleitung zum Einrichten Ihrer Identitäten, auch wenn Sie den Analytics-Quell-Connector nicht verwenden.
 
 
 #### Daten und Identifizierung auf Trefferebene
@@ -141,25 +141,25 @@ Basierend auf der Implementierung werden Trefferdaten, die traditionell in Adobe
 
 #### Spalten posten
 
-Adobe Analytics-Daten-Feeds verwenden das Konzept der Spalten mit `post_` Präfix, d. h. Spalten, die Daten nach der Verarbeitung enthalten. Weitere Informationen finden Sie in den [häufig gestellten Fragen zu Daten-Feeds](https://experienceleague.adobe.com/de/docs/analytics/export/analytics-data-feed/df-faq#post).
+Adobe Analytics-Daten-Feeds verwenden das Konzept der Spalten mit dem Präfix `post_`, bei denen es sich um Spalten handelt, die Daten nach der Verarbeitung enthalten. Weitere Informationen finden Sie in den [häufig gestellten Fragen zu Daten-Feeds](https://experienceleague.adobe.com/de/docs/analytics/export/analytics-data-feed/df-faq#post).
 
-Daten, die in Datensätzen über die Experience Platform Edge Network (Web SDK, Mobile SDK, Server-API) erfasst werden, haben kein Konzept von `post_`. Daher werden `post_` Daten-Feed-Spalten mit Präfixen *Nicht*`post_` Präfixen denselben XDM-Feldern zugeordnet. Beispielsweise werden sowohl `page_url`- als auch `post_page_url` Daten-Feed-Spalten demselben `web.webPageDetails.URL` XDM-Feld zugeordnet.
+Daten, die über Experience Platform Edge Network (Web SDK, Mobile SDK, Server-API) in Datensätzen erfasst werden, verstehen sich nicht als `post_` Felder. Daher werden `post_` Daten-Feed-Spalten mit Präfixen und *nicht*-`post_` mit Präfixen denselben XDM-Feldern zugeordnet. Beispielsweise werden sowohl `page_url` als auch `post_page_url` Daten-Feed-Spalten demselben `web.webPageDetails.URL`-XDM-Feld zugeordnet.
 
-Einen [&#x200B; über die Unterschiede bei der Datenverarbeitung finden Sie unter „Vergleich &#x200B;](https://experienceleague.adobe.com/de/docs/analytics-platform/using/compare-aa-cja/cja-aa-comparison/data-processing-comparisons) Datenverarbeitung in Adobe Analytics und Customer Journey Analytics&quot;.
+Einen Überblick über die Unterschiede bei der Datenverarbeitung finden Sie unter [Vergleich der Datenverarbeitung zwischen Adobe Analytics und Customer Journey Analytics](https://experienceleague.adobe.com/de/docs/analytics-platform/using/compare-aa-cja/cja-aa-comparison/data-processing-comparisons).
 
-Der Datentyp &quot;`post_`-Präfix-Spalte“ erfordert bei der Erfassung im Data Lake von Experience Platform jedoch erweiterte Umwandlungen, bevor er in einem Daten-Feed-Anwendungsfall erfolgreich verwendet werden kann. Die Durchführung dieser erweiterten Transformationen in Ihren Abfragen umfasst die Verwendung von [Adobe-definierten Funktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/adobe-defined-functions) für die Sitzungserstellung, Attribution und Deduplizierung. Siehe [Beispiele](#examples) zur Verwendung dieser Funktionen.
+Der Datentyp mit der Präfixspalte `post_` erfordert bei der Erfassung im Data Lake von Experience Platform jedoch erweiterte Umwandlungen, bevor er in einem Daten-Feed-Anwendungsfall erfolgreich verwendet werden kann. Die Durchführung dieser erweiterten Transformationen in Ihren Abfragen umfasst die Verwendung von [Adobe-definierten Funktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/adobe-defined-functions) für die Sitzungserstellung, Attribution und Deduplizierung. Siehe [Beispiele](#examples) für die Verwendung dieser Funktionen.
 
 #### Lookups
 
-Zum Nachschlagen von Daten aus anderen Datensätzen verwenden Sie standardmäßige SQL-Funktionen (`WHERE`, `INNER JOIN`, `OUTER JOIN` und andere).
+Zum Nachschlagen von Daten aus anderen Datensätzen verwenden Sie standardmäßige SQL-Funktionen (`WHERE`-Klausel, `INNER JOIN`, `OUTER JOIN` und andere).
 
 #### Berechnungen
 
-Um Berechnungen für Felder (Spalten) durchzuführen, verwenden Sie die standardmäßigen SQL-Funktionen (z. B. `COUNT(*)`) oder die [mathematischen und statistischen Operatoren und Funktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/spark-sql-functions#math), die Teil von Spark SQL sind. Außerdem unterstützen [Fensterfunktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/adobe-defined-functions#window-functions) die Aktualisierung von Aggregationen und geben einzelne Elemente für jede Zeile in einer sortierten Teilmenge zurück. Siehe [Beispiele](#examples) zur Verwendung dieser Funktionen.
+Um Berechnungen für Felder (Spalten) durchzuführen, verwenden Sie die standardmäßigen SQL-Funktionen (z. B. `COUNT(*)`) oder die [mathematischen und statistischen Operatoren und Funktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/spark-sql-functions#math) von Spark SQL. Außerdem bieten [Fensterfunktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/adobe-defined-functions#window-functions) Unterstützung beim Aktualisieren von Aggregationen und beim Zurückgeben einzelner Elemente für jede Zeile in einer sortierten Teilmenge. Siehe [Beispiele](#examples) für die Verwendung dieser Funktionen.
 
 #### Verschachtelte Datenstruktur
 
-Die Schemata, auf denen die Datensätze basieren, enthalten oft komplexe Datentypen, einschließlich verschachtelter Datenstrukturen. Das zuvor erwähnte `identityMap` ist ein Beispiel für eine verschachtelte Datenstruktur. Ein Beispiel für `identityMap` Daten finden Sie unten.
+Die Schemata, auf denen die Datensätze basieren, enthalten oft komplexe Datentypen, einschließlich verschachtelter Datenstrukturen. `identityMap` ist ein Beispiel für eine verschachtelte Datenstruktur. Unten finden Sie ein Beispiel für `identityMap`-Daten.
 
 ```json
 {
@@ -180,7 +180,7 @@ Die Schemata, auf denen die Datensätze basieren, enthalten oft komplexe Datenty
 }
 ```
 
-Sie können die [`explode()` oder andere Array-Funktionen &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/spark-sql-functions#arrays) Spark SQL verwenden, um zu den Daten in einer verschachtelten Datenstruktur zu gelangen, z. B.:
+Sie können [`explode()` oder andere Array-Funktionen](https://experienceleague.adobe.com/de/docs/experience-platform/query/sql/spark-sql-functions#arrays) von Spark SQL verwenden, um zu den Daten in einer verschachtelten Datenstruktur zu gelangen, z. B.:
 
 ```sql
 select explode(identityMap) from demosys_cja_ee_v1_website_global_v1_1 limit 15;
@@ -208,25 +208,25 @@ Siehe:
 - [Abgebrochenes Durchsuchen](https://experienceleague.adobe.com/de/docs/experience-platform/query/use-cases/abandoned-browse)
 - [Attributionsanalyse](https://experienceleague.adobe.com/de/docs/experience-platform/query/use-cases/attribution-analysis)
 - [Bot-Filterung](https://experienceleague.adobe.com/de/docs/experience-platform/query/use-cases/bot-filtering)
-- und andere [unterstützte Anwendungsfälle im Query Service-Handbuch](https://experienceleague.adobe.com/de/docs/experience-platform/query/use-cases/overview).
+- und andere [unterstützte Anwendungsfälle im Handbuch zu Query Service](https://experienceleague.adobe.com/de/docs/experience-platform/query/use-cases/overview).
 
 Im Folgenden finden Sie ein Beispiel für die ordnungsgemäße Anwendung der Attribution auf Sitzungen. Es wird gezeigt, wie
 
 - Verwenden Sie die letzten 90 Tage als Lookback,
 - Fensterfunktionen wie Sitzungserstellung und/oder Attribution anwenden und
-- schränken Sie die Ausgabe anhand der `ingest_time` ein.
+- schränken Sie die Ausgabe basierend auf `ingest_time` ein.
 
   +++ Details
 
   Um dies zu tun, müssen Sie…
 
-  - Verwenden Sie `checkpoint_log` eine Verarbeitungsstatustabelle, um den aktuellen Zeitpunkt im Vergleich zur letzten Aufnahme zu verfolgen. Weitere Informationen finden [&#x200B; in &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/query/key-concepts/incremental-load) Handbuch.
+  - Verwenden Sie eine Verarbeitungsstatustabelle, `checkpoint_log`, um den aktuellen Zeitpunkt im Vergleich zur letzten Aufnahme zu verfolgen. Weitere Informationen finden Sie in [diesem Handbuch](https://experienceleague.adobe.com/de/docs/experience-platform/query/key-concepts/incremental-load).
   - Deaktivieren Sie das Ablegen von Systemspalten, damit Sie `_acp_system_metadata.ingestTime` verwenden können.
   - Verwenden Sie eine innerste `SELECT`, um die Felder zu erfassen, die Sie verwenden möchten, und beschränken Sie die Ereignisse auf Ihren Lookback-Zeitraum für Sitzungs- und/oder Attributionsberechnungen. Beispiel: 90 Tage.
   - Verwenden Sie eine `SELECT` der nächsten Ebene, um Ihre Sitzungs- und/oder Attributionsfensterfunktionen und andere Berechnungen anzuwenden.
-  - Um den Lookback auf die Ereignisse zu beschränken, die seit der letzten Verarbeitungszeit eingegangen sind, verwenden Sie `INSERT INTO` in Ihrer Ausgabetabelle. Hierfür filtern Sie nach der Zeit`_acp_system_metadata.ingestTime ` die zuletzt in Ihrer Verarbeitungsstatustabelle gespeichert wurde.
+  - Um den Lookback auf die Ereignisse zu beschränken, die seit der letzten Verarbeitungszeit eingegangen sind, verwenden Sie `INSERT INTO` in Ihrer Ausgabetabelle. Hierfür filtern Sie nach `_acp_system_metadata.ingestTime ` im Vergleich zur letzten in Ihrer Verarbeitungsstatustabelle gespeicherten Zeit.
 
-  **Beispiel für Fensterfunktionen des Sitzungsfensters**
+  Beispiel für **Funktionen des Sitzungsfensters**
 
   ```sql
   $$ BEGIN
@@ -289,7 +289,7 @@ Im Folgenden finden Sie ein Beispiel für die ordnungsgemäße Anwendung der Att
   $$;
   ```
 
-  **Beispiel für Funktionen des Attributionsfensters**
+  Beispiel für **Funktionen des Attributionsfensters**
 
   ```sql
   $$ BEGIN
@@ -370,19 +370,19 @@ Um sicherzustellen, dass die Abfrage ausgeführt wird und die Ergebnisse in Ihre
 
 #### Verwenden des Abfrage-Editors
 
-Sie können eine Abfrage mit dem Abfrage-Editor planen. Beim Planen der Abfrage definieren Sie einen Ausgabedatensatz. Weitere Informationen finden [&#x200B; unter &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/query/ui/query-schedules) .
+Sie können eine Abfrage mit dem Abfrage-Editor planen. Beim Planen der Abfrage definieren Sie einen Ausgabedatensatz. Weitere Informationen finden Sie unter [Abfragezeitpläne](https://experienceleague.adobe.com/de/docs/experience-platform/query/ui/query-schedules).
 
 
 #### Verwenden der Abfrage-Service-API
 
-Alternativ können Sie die RESTful-APIs verwenden, um eine Abfrage zu definieren und einen Zeitplan für die Abfrage festzulegen. Weitere Informationen finden Sie [&#x200B; „Handbuch zur Abfrage](https://experienceleague.adobe.com/de/docs/experience-platform/query/api/getting-started)Service-API“.
-Stellen Sie sicher, dass Sie den Ausgabedatensatz als Teil der optionalen `ctasParameters`-Eigenschaft definieren, wenn Sie die Abfrage erstellen ([Abfrage erstellen](https://developer.adobe.com/experience-platform-apis/references/query-service#operation/createQuery) oder wenn Sie den Zeitplan für eine Abfrage erstellen [Geplante Abfrage erstellen](https://developer.adobe.com/experience-platform-apis/references/query-service#operation/createSchedule).
+Alternativ können Sie die RESTful-APIs verwenden, um eine Abfrage zu definieren und einen Zeitplan für die Abfrage festzulegen. Weitere Informationen finden Sie im [Handbuch zur Abfrage-Service-API](https://experienceleague.adobe.com/de/docs/experience-platform/query/api/getting-started).
+Stellen Sie sicher, dass Sie den Ausgabedatensatz als Teil der optionalen Eigenschaft `ctasParameters` definieren, wenn Sie die Abfrage erstellen ([Abfrage erstellen](https://developer.adobe.com/experience-platform-apis/references/query-service#operation/createQuery)) oder den Zeitplan für eine Abfrage erstellen [Geplante Abfrage erstellen](https://developer.adobe.com/experience-platform-apis/references/query-service#operation/createSchedule).
 
 
 
 ## Exportieren von Datensätzen
 
-Erstellen und planen Sie Ihre Abfrage und überprüfen Sie die Ergebnisse, um die Rohdatensätze in Cloud-Speicher-Ziele zu exportieren. Dieser Export wird in der Terminologie von Experience Platform-Zielen als Datensatzexportziele bezeichnet. Eine Übersicht finden Sie unter [Exportieren von Datensätzen zu Cloud-Speicher-Zielen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets).
+Erstellen und planen Sie Ihre Abfrage und überprüfen Sie die Ergebnisse, um die Rohdatensätze in Cloud-Speicher-Ziele zu exportieren. Dieser Export wird in der Terminologie von Experience Platform-Zielen als Datensatzexportziele bezeichnet. Einen Überblick finden Sie unter [Exportieren von Datensätzen an Cloud-Speicher-Ziele](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets).
 
 Die folgenden Cloud-Speicherziele werden unterstützt:
 
@@ -398,9 +398,9 @@ Die folgenden Cloud-Speicherziele werden unterstützt:
 
 Sie können den Export Ihrer Ausgabedatensätze über die Experience Platform-Benutzeroberfläche exportieren und planen. In diesem Abschnitt werden die beteiligten Schritte beschrieben.
 
-#### Ziel auswählen
+#### Select-Ziel
 
-Bestimmen Sie, an welches Cloud-Speicher-Ziel Sie den Ausgabedatensatz exportieren möchten. Wählen Sie dann [Ziel aus](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#select-destination). Wenn Sie noch kein Ziel für Ihren bevorzugten Cloud-Speicher konfiguriert haben, müssen Sie [eine neue Zielverbindung erstellen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/connect-destination).
+Bestimmen Sie, an welches Cloud-Speicher-Ziel Sie den Ausgabedatensatz exportieren möchten. Wählen Sie dann [das Ziel aus](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#select-destination). Wenn Sie noch kein Ziel für Ihren bevorzugten Cloud-Speicher konfiguriert haben, müssen Sie [eine neue Zielverbindung erstellen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/connect-destination).
 
 Beim Konfigurieren eines Ziels haben Sie folgende Möglichkeiten
 
@@ -411,35 +411,35 @@ Beim Konfigurieren eines Ziels haben Sie folgende Möglichkeiten
 
 #### Datensatz auswählen
 
-Wenn Sie das Ziel ausgewählt haben, müssen **[!UICONTROL nächsten Schritt]** Auswählen von Datensätzen“ Ihren Ausgabedatensatz aus der Liste der Datensätze auswählen. Wenn Sie mehrere geplante Abfragen erstellt haben und die Ausgabedatensätze an dasselbe Cloud-Speicher-Ziel gesendet werden sollen, können Sie die entsprechenden Ausgabedatensätze auswählen. Weitere [&#x200B; finden Sie unter &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#select-datasets) auswählen .
+Wenn Sie das Ziel ausgewählt haben, müssen Sie im nächsten Schritt **[!UICONTROL Select-Datensätze]** Ihren Ausgabedatensatz aus der Liste der Datensätze auswählen. Wenn Sie mehrere geplante Abfragen erstellt haben und die Ausgabedatensätze an dasselbe Cloud-Speicher-Ziel gesendet werden sollen, können Sie die entsprechenden Ausgabedatensätze auswählen. Weitere Informationen finden Sie unter [Datensätze in Select](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#select-datasets).
 
 #### Planen des Datensatzexports
 
-Schließlich möchten Sie den Datensatzexport als Teil des Schritts „Planung **&#x200B;**. Definieren Sie in diesem Schritt den Zeitplan und ob der Ausgabedatensatz-Export inkrementell ist. Weitere Informationen [&#x200B; Sie unter „Planen &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#scheduling) Datensatzexports“.
+Schließlich möchten Sie den Datensatzexport im Rahmen des Schritts **[!UICONTROL Planung]** planen. Definieren Sie in diesem Schritt den Zeitplan und ob der Ausgabedatensatz-Export inkrementell ist. Weitere Informationen finden Sie unter [Planen des Datensatzexports](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#scheduling).
 
 
 #### Letzte Schritte
 
 [Überprüfen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#review) Sie Ihre Auswahl und beginnen Sie, Ihren Ausgabedatensatz nach Bedarf an das Cloud-Speicher-Ziel zu exportieren.
 
-[Überprüfen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#verify) einen erfolgreichen Datenexport. Beim Exportieren von Datensätzen erstellt Experience Platform eine oder mehrere `.json` oder `.parquet` Dateien am Speicherort Ihres Ziels. Neue Dateien werden voraussichtlich entsprechend dem von Ihnen eingerichteten Exportzeitplan an Ihrem Speicherort abgelegt. Experience Platform erstellt eine Ordnerstruktur an dem Speicherort, den Sie als Teil des ausgewählten Ziels angegeben haben, und legt dort die exportierten Dateien ab. Für jeden Exportzeitpunkt wird ein neuer Ordner erstellt, der dem Muster folgt: `folder-name-you-provided/datasetID/exportTime=YYYYMMDDHHMM`. Der standardmäßige Dateiname wird nach dem Zufallsprinzip generiert, was sicherstellt, dass die Namen von exportierten Dateien eindeutig sind.
+[Überprüfen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#verify) eines erfolgreichen Datenexports. Beim Exportieren von Datensätzen erstellt Experience Platform eine oder mehrere `.json` oder `.parquet` Dateien am Speicherort Ihres Ziels. Neue Dateien werden voraussichtlich entsprechend dem von Ihnen eingerichteten Exportzeitplan an Ihrem Speicherort abgelegt. Experience Platform erstellt eine Ordnerstruktur an dem Speicherort, den Sie als Teil des ausgewählten Ziels angegeben haben, und legt dort die exportierten Dateien ab. Für jeden Exportzeitpunkt wird ein neuer Ordner nach dem Muster erstellt: `folder-name-you-provided/datasetID/exportTime=YYYYMMDDHHMM`. Der standardmäßige Dateiname wird nach dem Zufallsprinzip generiert, was sicherstellt, dass die Namen von exportierten Dateien eindeutig sind.
 
 ### Flow Service-API
 
-Alternativ können Sie den Export von Ausgabedatensätzen mithilfe von APIs exportieren und planen. Die hierfür erforderlichen Schritte werden in [Exportieren von Datensätzen mithilfe der Flow Service-API](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets) dokumentiert.
+Alternativ können Sie den Export von Ausgabedatensätzen mithilfe von APIs exportieren und planen. Die beteiligten Schritte werden in [Exportieren von Datensätzen mithilfe der Flow Service-API](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets) dokumentiert.
 
 #### Erste Schritte
 
-Um Datensätze zu exportieren, stellen Sie sicher, dass Sie über die [erforderlichen Berechtigungen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#permissions) verfügen. Überprüfen Sie außerdem, ob das Ziel, an das Sie Ihren Ausgabedatensatz senden möchten, das Exportieren von Datensätzen unterstützt. Anschließend müssen Sie [&#x200B; Werte für erforderliche und optionale Kopfzeilen &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#gather-values-headers), die Sie in den API-Aufrufen verwenden. Außerdem müssen Sie [die Verbindungsspezifikations- und Flussspezifikations-IDs des Ziels identifizieren](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#gather-connection-spec-flow-spec) für das Sie Datensätze exportieren möchten.
+Um Datensätze zu exportieren, stellen Sie sicher, dass Sie über die [erforderlichen Berechtigungen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#permissions) verfügen. Überprüfen Sie außerdem, ob das Ziel, an das Sie Ihren Ausgabedatensatz senden möchten, das Exportieren von Datensätzen unterstützt. Anschließend müssen Sie [&#x200B; die Werte für die erforderlichen und optionalen Kopfzeilen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#gather-values-headers) erfassen, die Sie in den API-Aufrufen verwenden. Außerdem müssen Sie [&#x200B; die Verbindungsspezifikations- und Flussspezifikations-IDs des Ziels &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#gather-connection-spec-flow-spec) identifizieren, an das Sie Datensätze exportieren möchten.
 
 #### Abrufen zulässiger Datensätze
 
-Sie können [eine Liste von geeigneten Datensätzen abrufen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#retrieve-list-of-available-datasets) um sie zu exportieren und mithilfe der [`GET /connectionSpecs/{id}/configs`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/getDatasets)-API zu überprüfen, ob Ihr Ausgabedatensatz Teil dieser Liste ist.
+Mit der API [`GET /connectionSpecs/{id}/configs`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/getDatasets) können Sie [eine Liste der für den Export geeigneten Datensätze abrufen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#retrieve-list-of-available-datasets) und überprüfen, ob Ihr Ausgabedatensatz Teil dieser Liste ist.
 
 
 #### Quellverbindung erstellen
 
-Als Nächstes müssen Sie [Quellverbindung erstellen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#create-source-connection) für den Ausgabedatensatz unter Verwendung seiner eindeutigen ID, die Sie an das Cloud-Speicher-Ziel exportieren möchten. Sie verwenden die [`POST /sourceConnections`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/postSourceConnection)-API.
+Als Nächstes müssen Sie [eine Quellverbindung](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#create-source-connection) für den Ausgabedatensatz unter Verwendung seiner eindeutigen ID erstellen, die Sie an das Cloud-Speicher-Ziel exportieren möchten. Sie verwenden die API [`POST /sourceConnections`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/postSourceConnection).
 
 #### Beim Ziel authentifizieren (Basisverbindung erstellen)
 
@@ -448,17 +448,17 @@ Um sich zu authentifizieren und die Anmeldeinformationen sicher in Ihrem Cloud-S
 
 #### Exportparameter angeben
 
-Als Nächstes müssen Sie [eine zusätzliche Zielverbindung erstellen, die die Exportparameter speichert](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#create-target-connection) für Ihren Ausgabedatensatz, indem Sie erneut die [`POST /targetConnection`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/postTargetConnection)-API verwenden. Zu diesen Exportparametern gehören Speicherort, Dateiformat, Komprimierung und mehr.
+Als Nächstes müssen Sie [eine zusätzliche Zielverbindung erstellen, die die Exportparameter](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#create-target-connection) für Ihren Ausgabedatensatz speichert, und dabei erneut die API [`POST /targetConnection`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/postTargetConnection) verwenden. Zu diesen Exportparametern gehören Speicherort, Dateiformat, Komprimierung und mehr.
 
 #### Einrichten eines Datenflusses
 
-Um sicherzustellen, dass Ihr Ausgabedatensatz in Ihr Cloud-Speicher-Ziel exportiert wird, [richten Sie den Datenfluss ein](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#create-dataflow) indem Sie die [`POST /flows`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/postFlow) API verwenden. In diesem Schritt können Sie den Zeitplan für den Export mithilfe des `scheduleParams` definieren.
+Um sicherzustellen, dass Ihr Ausgabedatensatz in Ihr Cloud-Speicher-Ziel exportiert wird, [richten Sie den Datenfluss](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#create-dataflow) mithilfe der [`POST /flows`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/postFlow)-API ein. In diesem Schritt können Sie den Zeitplan für den Export mithilfe des Parameters `scheduleParams` definieren.
 
 #### Validieren eines Datenflusses
 
-Um [erfolgreiche Ausführungen Ihres Datenflusses zu überprüfen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#get-dataflow-runs) verwenden Sie die [`GET /runs`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/getFlowRuns)-API und geben Sie die Datenfluss-ID als Abfrageparameter an. Diese Datenfluss-ID ist eine Kennung, die beim Einrichten des Datenflusses zurückgegeben wird.
+Um [erfolgreiche Ausführungen Ihres Datenflusses zu überprüfen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/api/export-datasets#get-dataflow-runs), verwenden Sie die [`GET /runs`](https://developer.adobe.com/experience-platform-apis/references/destinations#operation/getFlowRuns)-API und geben Sie die Datenfluss-ID als Abfrageparameter an. Diese Datenfluss-ID ist eine Kennung, die beim Einrichten des Datenflusses zurückgegeben wird.
 
-[Überprüfen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#verify) einen erfolgreichen Datenexport. Beim Exportieren von Datensätzen erstellt Experience Platform eine oder mehrere `.json` oder `.parquet` Dateien am Speicherort Ihres Ziels. Neue Dateien werden voraussichtlich entsprechend dem von Ihnen eingerichteten Exportzeitplan an Ihrem Speicherort abgelegt. Experience Platform erstellt eine Ordnerstruktur an dem Speicherort, den Sie als Teil des ausgewählten Ziels angegeben haben, und legt dort die exportierten Dateien ab. Für jeden Exportzeitpunkt wird ein neuer Ordner erstellt, der dem Muster folgt: `folder-name-you-provided/datasetID/exportTime=YYYYMMDDHHMM`. Der standardmäßige Dateiname wird nach dem Zufallsprinzip generiert, was sicherstellt, dass die Namen von exportierten Dateien eindeutig sind.
+[Überprüfen](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/ui/activate/export-datasets#verify) eines erfolgreichen Datenexports. Beim Exportieren von Datensätzen erstellt Experience Platform eine oder mehrere `.json` oder `.parquet` Dateien am Speicherort Ihres Ziels. Neue Dateien werden voraussichtlich entsprechend dem von Ihnen eingerichteten Exportzeitplan an Ihrem Speicherort abgelegt. Experience Platform erstellt eine Ordnerstruktur an dem Speicherort, den Sie als Teil des ausgewählten Ziels angegeben haben, und legt dort die exportierten Dateien ab. Für jeden Exportzeitpunkt wird ein neuer Ordner nach dem Muster erstellt: `folder-name-you-provided/datasetID/exportTime=YYYYMMDDHHMM`. Der Standard-Dateiname wird zufällig generiert und stellt sicher, dass die Namen exportierter Dateien eindeutig sind.
 
 ## Zusammenfassung
 

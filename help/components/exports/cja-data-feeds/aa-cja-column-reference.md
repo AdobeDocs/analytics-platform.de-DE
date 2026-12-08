@@ -62,7 +62,7 @@ Diese Referenz hilft Dateningenieuren, Adobe Analytics-Daten-Feed-Spalten zu bew
 
 >[!NOTE]
 >
->Diese Referenz enthält nur Spalten, die von Adobe auf der Grundlage der [Analytics-Daten-Feed-Spaltenreferenz) als aktuell &#x200B;](https://experienceleague.adobe.com/de/docs/analytics/export/analytics-data-feed/data-feed-contents/datafeeds-reference) werden. Wenn Sie eine Analytics-Daten-Feed-Spalte haben, die nicht in dieser Tabelle aufgeführt ist und die Sie aktiv verwenden, finden Sie im Lösungs-Design-Dokument Ihres Unternehmens die beste Entsprechung in Customer Journey Analytics.
+>Diese Referenz enthält nur Spalten, die von Adobe auf der Grundlage der [Analytics-Daten-Feed-Spaltenreferenz](https://experienceleague.adobe.com/de/docs/analytics/export/analytics-data-feed/data-feed-contents/datafeeds-reference) als aktuell betrachtet werden. Wenn Sie eine Analytics-Daten-Feed-Spalte haben, die nicht in dieser Tabelle aufgeführt ist und die Sie aktiv verwenden, finden Sie im Lösungs-Design-Dokument Ihres Unternehmens die beste Entsprechung in Customer Journey Analytics.
 
 +++**`accept_language`**
 
@@ -171,7 +171,7 @@ Die Dimension Site-Abschnitte .
 
 Client-Hinweise, die über den HTTP-Request-Header erfasst werden.
 
-In Adobe Analytics wurden Client-Hinweise als verkettete Zeichenfolge in diese Spalte aufgenommen. Es gilt als modernerer Ansatz als die `user_agent`.
+In Adobe Analytics wurden Client-Hinweise als verkettete Zeichenfolge in diese Spalte aufgenommen. Es gilt als modernerer Ansatz als die Spalte `user_agent`.
 
 {{cja-df-ua}}
 
@@ -181,9 +181,9 @@ In Adobe Analytics wurden Client-Hinweise als verkettete Zeichenfolge in diese S
 
 Client-Hinweise, die über die JavaScript-API „User-Agent Client Hints“ erfasst werden.
 
-In Adobe Analytics wurden Client-Hinweise als verkettete Zeichenfolge in diese Spalte aufgenommen. Es gilt als modernerer Ansatz als die `user_agent`.
+In Adobe Analytics wurden Client-Hinweise als verkettete Zeichenfolge in diese Spalte aufgenommen. Es gilt als modernerer Ansatz als die Spalte `user_agent`.
 
-Sie können diese Daten mithilfe der [`highEntropyUserAgentHints`](https://experienceleague.adobe.com/de/docs/experience-platform/collection/js/commands/configure/context) Kontextzeichenfolge bei der Konfiguration der Web-SDK erfassen. Anstelle einer langen verketteten Zeichenfolge werden mehrere XDM-Felder ausgefüllt:
+Sie können diese Daten mithilfe der Kontextzeichenfolge [`highEntropyUserAgentHints`](https://experienceleague.adobe.com/de/docs/experience-platform/collection/js/commands/configure/context) erfassen, wenn Sie die Web-SDK konfigurieren. Anstelle einer langen verketteten Zeichenfolge werden mehrere XDM-Felder ausgefüllt:
 
 * **Betriebssystemversion**: `xdm.environment.browserDetails.userAgentClientHints.platformVersion`
 * **Architektur**: `xdm.environment.browserDetails.userAgentClientHints.architecture`
@@ -193,7 +193,7 @@ Sie können diese Daten mithilfe der [`highEntropyUserAgentHints`](https://exper
 * **Browser-Name**: `xdm.environment.browserDetails.userAgentClientHints.brand`
 * **Browser-Version**: `xdm.environment.browserDetails.userAgentClientHints.version`
 
-Weitere Informationen finden [&#x200B; unter &#x200B;](https://experienceleague.adobe.com/de/docs/experience-platform/collection/use-cases/client-hints)-Client-Hinweise für Benutzeragenten .
+Weitere Informationen finden Sie unter [User Agent Client Hints](https://experienceleague.adobe.com/de/docs/experience-platform/collection/use-cases/client-hints).
 
 {{cja-df-ua}}
 
@@ -271,7 +271,7 @@ Numerische ID, die die Dimension Verbindungstyp darstellt.
 
 +++**`cookies`**
 
-Die Cookie-Unterstützungsdimension <br>.Y: Aktiviert<br>N: Deaktiviert<br>U: Unbekannt
+Die Dimension „Cookie-Unterstützung“.<br>Y: Aktiviert<br>N: Deaktiviert<br>U: Unbekannt
 
 {{cja-df-post}}
 
@@ -339,7 +339,7 @@ Customer Journey Analytics hat kein Konzept von Zeitstempeln im Vergleich zu Rep
 
 Die benutzerdefinierte Besucher-ID, sofern sie über `visitorID` festgelegt wurde.
 
-Customer Journey Analytics unterstützt eine beliebige Anzahl von Identitäten mithilfe von [`identityMap`](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/profile/identitymap). Wenn Ihr Unternehmen benutzerdefinierte Identitäten verwendet, ist dies wahrscheinlich innerhalb der Identitätszuordnung.
+Customer Journey Analytics unterstützt eine beliebige Anzahl von Identitäten mit [`identityMap`](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/profile/identitymap). Wenn Ihr Unternehmen benutzerdefinierte Identitäten verwendet, ist dies wahrscheinlich innerhalb der Identitätszuordnung.
 
 {{cja-df-post}}
 
@@ -385,7 +385,7 @@ Sie können `xdm.timestamp` verwenden und die Komponenteneinstellung **[!UICONTR
 
 Die Dimension Domain . Basierend auf dem Internetzugangspunkt des Besuchers oder der Besucherin.
 
-Aktivieren **[!UICONTROL Netzwerksuche]** beim [Konfigurieren eines Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/configure). Das XDM-Feld wird `xdm.environment.domain`, wenn es in Ihrem Schema enthalten ist.
+Aktivieren Sie **[!UICONTROL Netzwerksuche]** beim [Konfigurieren eines Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/configure). Das XDM-Feld ist `xdm.environment.domain`, wenn es in Ihrem Schema enthalten ist.
 
 +++
 
@@ -413,9 +413,9 @@ Customer Journey Analytics hat kein einzelnes Feld, das als Deduplizierungs-Mark
 
 Eine Markierung, die bestimmt, ob das Kaufereignis für diesen Treffer ignoriert wird, weil es ein Duplikat ist.
 
-Es gibt zwar keine direkte Übersetzung für diese Analytics-Daten-Feed-Spalte, aber die Funktion, Käufe zu deduplizieren, ist noch vorhanden. Bei Verwendung der Feldergruppe [[!UICONTROL Commerce-]](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/commerce-details)Details&#39; können Sie [Metrik-Deduplizierung - Komponenteneinstellungen](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-dataviews/component-settings/metric-deduplication) festlegen, bei die **[!UICONTROL Deduplizierungs-ID]** `xdm.commerce.purchases.id` ist.
+Es gibt zwar keine direkte Übersetzung für diese Analytics-Daten-Feed-Spalte, aber die Funktion, Käufe zu deduplizieren, ist noch vorhanden. Bei Verwendung der Feldergruppe [[!UICONTROL Commerce-Details]](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/commerce-details) können Sie [Komponenteneinstellungen für die Metrik-Deduplizierung](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-dataviews/component-settings/metric-deduplication) festlegen, wobei die **[!UICONTROL Deduplizierungs-ID]** `xdm.commerce.purchases.id` ist.
 
-Wenn eine direkte Übersetzung erforderlich ist, wenn Sie eine Markierung für doppelte Käufe benötigen, können Sie ein [Abgeleitetes Feld](/help/data-views/derived-fields/derived-fields.md) mithilfe der Funktion **Deduplizieren** im Regelsatz verwenden.
+Wenn eine direkte Übersetzung erforderlich ist, wenn Sie eine Markierung für doppelte Käufe benötigen, können Sie ein [abgeleitetes Feld](/help/data-views/derived-fields/derived-fields.md) verwenden, indem Sie die Funktion **Deduplizieren** im Regelsatz verwenden.
 
 +++
 
@@ -441,36 +441,36 @@ Kommagetrennte Liste numerischer IDs, die die durch den Treffer ausgelösten Ere
 
 Diese Spalte wird je nach Ihrer Implementierung wahrscheinlich Dutzenden von separaten Metriken zugeordnet. Adobe empfiehlt den folgenden Prozess, um jede entsprechende Metrik in Customer Journey Analytics ihrem numerischen Wert zuzuordnen, der in dieser Analytics-Daten-Feed-Spalte dargestellt wird:
 
-1. Verwenden Sie die `event.tsv` Suche, um jeden numerischen Wert seinem Metriknamen zuzuordnen.
+1. Verwenden Sie die `event.tsv`-Suche, um jeden numerischen Wert seinem Metriknamen zuzuordnen.
 1. Verwenden Sie Ihr Lösungsentwurfsdokument, um jeden Analytics-Ereignisnamen dem entsprechenden Metriknamen in Customer Journey Analytics zuzuordnen.
-1. Wählen Sie die zugeordnete Komponente in der Datenansichts-Benutzeroberfläche aus und notieren Sie sich die Komponenten-ID. Wenn die Komponenten-ID zu umfangreich ist, können Sie das Feld für die Daten-Feed-Alias-ID ausfüllen und stattdessen diese verwenden.
+1. Select stellt die zugeordnete Komponente in der Datenansichts-Benutzeroberfläche bereit und notiert ihre Komponenten-ID. Wenn die Komponenten-ID zu umfangreich ist, können Sie das Feld für die Daten-Feed-Alias-ID ausfüllen und stattdessen diese verwenden.
 1. Wiederholen Sie den Vorgang für jede Metrik, die Ihr Unternehmen verwendet.
 
 {{cja-df-post}}
 
-Wenn Ihr Schema die [[!UICONTROL Commerce Details]](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/commerce-details)-Feldergruppe verwendet, sind einige Metriken möglicherweise direkt den folgenden XDM-Feldern zugeordnet:
+Wenn Ihr Schema die [[!UICONTROL Commerce-Details]](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/commerce-details)-Feldergruppe verwendet, sind einige Metriken möglicherweise direkt den folgenden XDM-Feldern zugeordnet:
 
 * **Checkouts**: `xdm.commerce.checkouts.value`
 * **Hinzufügungen zum Warenkorb**: `xdm.commerce.productListAdds.value`
 * **Öffnung des Warenkorbs**: `xdm.commerce.productListOpens.value`
-* **Entnahmen aus dem Warenkorb**: `xdm.commerce.productListRemovals.value`
+* **Entnahmen aus Warenkorb**: `xdm.commerce.productListRemovals.value`
 * **Warenkorbansichten**: `xdm.commerce.productListViews.value`
 * **Produktansichten**: `xdm.commerce.productViews.value`
 * **Bestellungen**: `xdm.commerce.purchases.value`
 
-Einige Metriken verwenden möglicherweise die Ereignis-Serialisierung, wodurch Adobe Analytics die volle Kontrolle über die Deduplizierung ermöglicht. Sie können die Komponenteneinstellung [Metrik-Deduplizierung](/help/data-views/component-settings/metric-deduplication.md) verwenden, um eine Deduplizierungsparität zu erzielen.
+Einige Metriken verwenden möglicherweise die Ereignis-Serialisierung, wodurch Adobe Analytics die volle Kontrolle über die Deduplizierung ermöglicht. Sie können die Komponenteneinstellung für die [Metrik-Deduplizierung](/help/data-views/component-settings/metric-deduplication.md) verwenden, um eine Deduplizierungsparität zu erzielen.
 
 * Wenn Ihre Metrik nach Besuch in Adobe Analytics dedupliziert wird, können Sie in den Komponenteneinstellungen dieser Metrik den Deduplizierungsbereich auf Sitzung festlegen.
-* Wenn Ihre Metrik nach Ereignis-ID in Adobe Analytics dedupliziert wird, enthält das XDM-Objekt für diese Metrik wahrscheinlich sowohl ein `value`- als auch ein `id`. Wenn Ihr Schema die Feldergruppe [[!UICONTROL Commerce-Details]](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/commerce-details) verwendet, befinden sich diese Metriken wahrscheinlich in diesen XDM-Feldern, für die Sie in den Komponenteneinstellungen der **das Feld** Deduplizierungs-ID) festlegen können:
+* Wenn Ihre Metrik nach Ereignis-ID in Adobe Analytics dedupliziert wird, enthält das XDM-Objekt für diese Metrik wahrscheinlich sowohl ein `value`- als auch ein `id`-Feld. Wenn Ihr Schema die [[!UICONTROL Commerce-Details]](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/field-groups/event/commerce-details)-Feldergruppe verwendet, befinden sich diese Metriken wahrscheinlich in diesen XDM-Feldern, die Sie in den Komponenteneinstellungen der Metrik als **[!UICONTROL Deduplizierungs-ID]** festlegen können:
 
   * **Checkouts**: `xdm.commerce.checkouts.id`
   * **Hinzufügungen zum Warenkorb**: `xdm.commerce.productListAdds.id`
   * **Öffnung des Warenkorbs**: `xdm.commerce.productListOpens.id`
-  * **Entnahmen aus dem Warenkorb**: `xdm.commerce.productListRemovals.id`
+  * **Entnahmen aus Warenkorb**: `xdm.commerce.productListRemovals.id`
   * **Warenkorbansichten**: `xdm.commerce.productListViews.id`
   * **Produktansichten**: `xdm.commerce.productViews.id`
 
-Wenn Sie die Metrik Bestellungen deduplizieren möchten, lesen Sie den Abschnitt `duplicate_purchase`.
+Wenn Sie die Metrik Bestellungen deduplizieren möchten, lesen Sie `duplicate_purchase`.
 
 +++
 
@@ -480,10 +480,10 @@ Markierung, die bestimmt, ob der Treffer aus dem Reporting ausgeschlossen wird. 
 
 Customer Journey Analytics berücksichtigt „ausgeschlossene Treffer“ nicht standardmäßig. Sie können diese Funktion jedoch neu erstellen, wenn Sie über ein XDM-Feld verfügen, das bestimmte Treffer kennzeichnet, die ausgeschlossen werden sollen:
 
-1. Stellen Sie sicher, dass das XDM-Feld, das ausgeschlossene Treffer kennzeichnet, als Komponente enthalten ist (Dimension oder Metrik, je nachdem, wie Sie dieses Flag eingerichtet haben). Die Auswahl [Komponente in Berichten ausblenden](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-dataviews/component-settings/overview) ist wahrscheinlich für dieses Feld von Vorteil.
-1. Wählen [&#x200B; in den Einstellungen &#x200B;](/help/data-views/session-settings.md) Datenansicht das Dropdown-Menü **[!UICONTROL Segment hinzufügen]** und wählen Sie **[!UICONTROL Segment erstellen]**.
+1. Stellen Sie sicher, dass das XDM-Feld, das ausgeschlossene Treffer kennzeichnet, als Komponente enthalten ist (Dimension oder Metrik, je nachdem, wie Sie dieses Flag eingerichtet haben). Die Auswahl von [Komponente in Berichten ausblenden](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-dataviews/component-settings/overview) ist wahrscheinlich vorteilhaft für dieses Feld.
+1. Wählen Sie in den [Datenansichtseinstellungen](/help/data-views/session-settings.md) das Dropdown-Menü **[!UICONTROL Segment hinzufügen]** und dann **[!UICONTROL Segment erstellen]** aus.
 1. Erstellen Sie ein Segment, das alle Ereignisse ausschließt, bei denen die Ausschlusstrefferkomponente vorhanden ist oder Werte enthält, die ausgeschlossen werden sollen.
-1. Wählen **[!UICONTROL sowohl]** Segment als auch in der Datenansicht „Speichern“ aus.
+1. Select **[!UICONTROL Speichern]** sowohl für das Segment als auch für die Datenansicht.
 
 Ausgeschlossene Treffer sind jetzt nicht in Customer Journey Analytics-Berichten vorhanden, aber weiterhin in Daten-Feed-Exporten verfügbar.
 
@@ -571,7 +571,7 @@ Wird mit `hitid_high` zur Identifizierung eines Treffers verwendet.
 
 +++**`hit_source`**
 
-Quelle, aus der der Treffer stammt. Die Trefferquellen 1 und 2 werden in Rechnung gestellt. <br>1: Standardbildanforderung ohne Zeitstempel <br>2: Standardbildanforderung mit Zeitstempel <br>3: Live-Datenquellen-Upload mit Zeitstempeln <br>4: Nicht verwendet <br>5: Generischer Datenquellen-Upload <br>6: Nicht mehr verwendet; Full Processing Data Source Upload <br>7: TransactionID Data Source Upload <br>8: Nicht mehr verwendet; Frühere Versionen von Adobe Advertising Data Sources <br>9: Nicht mehr verwendet; Adobe Social-Zusammenfassungsmetriken <br>10: Server-seitige Weiterleitung von Audience Manager verwendet
+Quelle, aus der der Treffer stammt. Die Trefferquellen 1 und 2 werden in Rechnung gestellt. <br>1: Standardbildanforderung ohne Zeitstempel <br>2: Standardbildanforderung mit Zeitstempel <br>3: Live-Datenquellen-Upload mit Zeitstempeln <br>4: Nicht verwendet <br>5: Generischer Datenquellen-Upload <br>6: Nicht mehr verwendet; Upload von Full Processing Data Sources <br>7: Upload von TransactionID-Datenquellen <br>8: Nicht mehr verwendet; frühere Versionen von Adobe Advertising Data Sources <br>9: Nicht mehr verwendet; Zusammenfassungsmetriken von Adobe Social <br>10: Server-seitige Weiterleitung von Audience Manager verwendet
 
 +++
 
@@ -1006,7 +1006,7 @@ Eine numerische ID, die das Betriebssystem des Besuchers oder der Besucherin dar
 
 {{cja-df-lookup}}
 
-Beim [Konfigurieren eines Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/configure) können Sie die **[!UICONTROL Gerätesuche“]**. Aktivieren Sie das Kontrollkästchen **[!UICONTROL Betriebssystem]**, falls aktiviert. Dadurch werden automatisch die folgenden XDM-Felder ausgefüllt, wenn Sie diese Felder in Ihr Schema aufgenommen haben:
+Beim [Konfigurieren eines Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/configure) können Sie die **[!UICONTROL Gerätesuche]** aktivieren. Aktivieren Sie bei Aktivierung das Kontrollkästchen **[!UICONTROL Betriebssystem]**. Dadurch werden automatisch die folgenden XDM-Felder ausgefüllt, wenn Sie diese Felder in Ihr Schema aufgenommen haben:
 
 * **Betriebssystemanbieter**: `xdm.environment.operatingSystemVendor`
 * **Betriebssystemname**: `xdm.environment.operatingSystem`
@@ -1068,7 +1068,7 @@ Die Dimension Seiten nicht gefunden , die normalerweise für 404 Seiten verwende
 
 +++**`page_url`**
 
-**`page_url`**: Die URL des Treffers. Verwendet einen Datentyp von text.<br>**`post_page_url`**: für Bildanforderungen zum Linktracking (`tl()`) entfernt.
+**`page_url`**: Die URL des Treffers. Verwendet einen Datentyp von Text.<br>**`post_page_url`**: Für Bildanforderungen zum Linktracking entfernt (`tl()`).
 
 {{cja-df-post}}
 
@@ -1153,7 +1153,7 @@ Die Dimension Referrer Domain . Basierend auf der Spalte `referrer`.
 +++**`ref_type`**
 
 
-Numerische ID, die den Referenztyp für den Treffer darstellt. Wird in der Dimension „Referrer-Typ“ verwendet.<br>1: Innerhalb der Website<br>2: Andere Websites<br>3: Suchmaschinen<br>4: Festplatte<br>5: USENET<br>6: Eingegeben/Mit Lesezeichen versehen (kein Referrer)<br>7: E-Mail<br>8: Keine JavaScript<br>9: Soziale Netzwerke<br>10: Konversative KI-Tools
+Numerische ID, die den Referenztyp für den Treffer darstellt. Wird in der Dimension „Referrer-Typ“ verwendet.<br>1: Innerhalb Ihrer Site<br>2: Andere Websites<br>3: Suchmaschinen<br>4: Festplatte<br>5: USENET<br>6: Eingegeben/Mit Lesezeichen versehen (kein Referrer)<br>7: E-Mail<br>8: Keine JavaScript<br>9: Soziale Netzwerke<br>10: Konversative KI-Tools
 
 +++
 
@@ -1689,7 +1689,7 @@ Wenn eine Besucher-ID neu generiert wird, wird der Zeitstempel in UNIX®-Zeit an
 
 +++**`visid_type`**
 
-Nicht zur externen Verwendung; intern von Adobe für Verarbeitungsoptimierungen verwendet. Eine numerische ID, die die Methode zur Identifizierung des Besuchers darstellt.<br>`0`: Benutzerspezifische Besucher-ID oder unbekannt/nicht anwendbar<br>`1`: IP- und Benutzeragenten-Fallback-<br>`2`: HTTP-Kopfzeile mobiler Teilnehmer <br>`3`: Legacy-Cookie-Wert (`s_vi`) <br>`4`: Fallback-Cookie-Wert (`s_fid`) <br>`5`: Identity Service
+Nicht zur externen Verwendung; intern von Adobe für Verarbeitungsoptimierungen verwendet. Eine numerische ID, die die Methode zur Identifizierung des Besuchers darstellt.<br>`0`: Benutzerspezifische Besucher-ID oder unbekannt/nicht anwendbar<br>`1`: IP- und Benutzeragenten-Fallback <br>`2`: HTTP-Kopfzeile mobiler Teilnehmer <br>`3`: Alter Cookie-Wert (`s_vi`) <br>`4`: Fallback-Cookie-Wert (`s_fid`) <br>`5`: Identity Service
 
 {{cja-df-post}}
 
