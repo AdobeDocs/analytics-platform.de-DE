@@ -1,6 +1,6 @@
 ---
 title: Hinzufügen des Analytics-Quell-Connector-Datensatzes zur Verbindung
-description: Erfahren Sie, wie Sie den Datensatz des Analytics-Quell-Connectors zur Verbindung hinzufügen
+description: Erfahren Sie, wie Sie das Analytics-Quell-Connector-Dataset zu der Verbindung hinzufügen
 role: Admin
 solution: Customer Journey Analytics
 feature: Basics
@@ -56,7 +56,7 @@ Sie können den Analytics-Quell-Connector verwenden, um Adobe Analytics Report S
 
 Bei diesem Prozess wird davon ausgegangen, dass Sie [beim Upgrade auf Customer Journey Analytics ein XDM-Schema erstellen](/help/getting-started/cja-upgrade/cja-upgrade-schema-create.md), da Sie sich ein optimiertes Schema wünschen, das auf die Anforderungen Ihrer Organisation und die von Ihnen verwendeten spezifischen Platform-Anwendungen zugeschnitten ist.
 
-Um mit dem Analytics-Quell-Connector historische Daten in Customer Journey Analytics zu importieren, ist Folgendes erforderlich:
+Um mit dem Analytics-Quell-Connector historische Daten in Customer Journey Analytics zu importieren, müssen Sie Folgendes tun:
 
 1. [Erstellen eines XDM-Schemas für den Analytics-Quell-Connector](/help/getting-started/cja-upgrade/cja-upgrade-source-connector-schema.md)
 
@@ -76,7 +76,7 @@ Sie müssen diesen automatisch erstellten Datensatz zu derselben Verbindung hinz
 
 So fügen Sie den automatisch erstellten Datensatz zu derselben Verbindung hinzu, die Sie für Ihre Web-SDK-Implementierung erstellt haben:
 
-1. Wählen Sie in Customer Journey Analytics **[!UICONTROL Verbindungen]**, optional unter **[!UICONTROL Datenverwaltung]** im oberen Menü aus.
+1. Wählen Sie in Customer Journey Analytics im oberen Menü **[!UICONTROL Verbindungen]**, optional unter **[!UICONTROL Daten-Management]**.
 
 1. Wählen Sie die Verbindung aus, die Sie [für Ihre Web-SDK-Implementierung erstellt haben](/help/getting-started/cja-upgrade/cja-upgrade-connection.md).
 
@@ -102,8 +102,8 @@ So fügen Sie den automatisch erstellten Datensatz zu derselben Verbindung hinzu
 
    | Einstellung | Beschreibung |
    | --- | --- |
-   | **[!UICONTROL Personen-ID]** | Nur für Ereignis- und Profildatensätze verfügbar. Wählen Sie eine Personen-ID aus dem Dropdown-Menü der verfügbaren Identitäten aus. Diese Identitäten wurden im Datensatzschema in Experience Platform definiert. Weitere Informationen zur Verwendung von Identity Map als Personen-ID finden Sie weiter unten.<p>Wenn keine Personen-IDs zur Auswahl stehen, bedeutet das, dass eine oder mehrere Personen-IDs im Schema nicht definiert wurden. Weitere Informationen finden Sie unter [Definieren von Identitätsfeldern in der Benutzeroberfläche](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/ui/fields/identity). <p>Beim Wert für die ausgewählte Personen-ID wird zwischen Groß- und Kleinschreibung unterschieden. Beispielsweise sind `abc123` und `ABC123` zwei verschiedene Werte. |
-   | **[!UICONTROL Zeitstempel]** | Nur für Ereignis- und Zusammenfassungsdatensätze wird diese Einstellung automatisch auf das standardmäßige Zeitstempelfeld von ereignisbasierten Schemata in Experience Platform gesetzt. |
+   | **[!UICONTROL Personen-ID]** | Nur für Ereignis- und Profildatensätze verfügbar. Wählen Sie eine Personen-ID aus dem Dropdown-Menü der verfügbaren Identitäten aus. Diese Identitäten wurden im Datensatzschema in Adobe Experience Platform definiert. Weitere Informationen zur Verwendung der Identitätszuordnung als Personen-ID finden Sie weiter unten.<p>Wenn keine Personen-IDs zur Auswahl stehen, bedeutet das, dass eine oder mehrere Personen-IDs im Schema nicht definiert wurden. Weitere Informationen finden Sie unter [Definieren von Identitätsfeldern in der Benutzeroberfläche](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/ui/fields/identity). <p>Beim Wert für die ausgewählte Personen-ID wird zwischen Groß- und Kleinschreibung unterschieden. Beispielsweise sind `abc123` und `ABC123` zwei verschiedene Werte. |
+   | **[!UICONTROL Zeitstempel]** | Nur für Ereignis- und Zusammenfassungsdatensätze wird diese Einstellung automatisch auf das Standard-Zeitstempelfeld aus ereignisbasierten Schemata in Adobe Experience Platform festgelegt. |
    | **[!UICONTROL Zeitzone]** | Nur für Zusammenfassungsdaten verfügbar. Wählen Sie die entsprechende Zeitzone für die Zeitreihen-Zusammenfassungsdaten aus. |
    | **[!UICONTROL Datenquellentyp]** | Wählen Sie einen Datenquellentyp aus. <br/>Hierzu gehören: <ul><li>[!UICONTROL Web-Daten]</li><li>[!UICONTROL App-Daten]</li><li>[!UICONTROL PoS-Daten]</li><li>[!UICONTROL CRM-Daten]</li><li>[!UICONTROL Umfragedaten]</li><li>[!UICONTROL Callcenter-Daten]</li><li>[!UICONTROL Produktdaten]</li><li> [!UICONTROL Kontodaten]</li><li> [!UICONTROL Transaktionsdaten]</li><li>[!UICONTROL Kunden-Feedback-Daten]</li><li> [!UICONTROL Sonstige]</li></ul>Dieses Feld wird verwendet, um sich einen Überblick über die verwendeten Datenquellen zu verschaffen. |
 
@@ -115,9 +115,9 @@ So fügen Sie den automatisch erstellten Datensatz zu derselben Verbindung hinzu
 
 1. Wählen Sie im Abschnitt **[!UICONTROL Aufstockung des Datensatzes]** die Option **[!UICONTROL Aufstockung anfordern]** aus.
 
-1. Definieren Sie den Zeitraum, den die Aufstockung der Verbindung in Customer Journey Analytics einschließen soll, indem Sie das Start- und Enddatum eingeben oder das Kalendersymbol (![) &#x200B;](/help/assets/icons/Calendar.svg).
+1. Definieren Sie den Zeitraum, den die Aufstockung der Verbindung mit Customer Journey Analytics einschließen soll, indem Sie das Start- und Enddatum eingeben oder das Kalendersymbol ![Kalender](/help/assets/icons/Calendar.svg) auswählen.
 
-   Seien Sie explizit beim Angeben der Daten, die Sie für die Aufstockung amfragen. Abhängig von verschiedenen Faktoren können Sie einen der folgenden Schritte ausführen:
+   Geben Sie die Daten, die Sie für die Aufstockung anfordern, genau an. Abhängig von verschiedenen Faktoren können Sie einen der folgenden Schritte ausführen:
 
    * Wählen Sie ein Enddatum aus, das dem Datum entspricht, an dem Sie mit der Datenerfassung mit Ihrer Web-SDK-Implementierung begonnen haben.
 
