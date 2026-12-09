@@ -55,10 +55,10 @@ topic_v2:
     internal-label: Administration
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 35c542234e621cd340f47015b1055d0729c963f2
+source-git-commit: e182afd27c3541b9cf06170e75d63b6b3082c724
 workflow-type: tm+mt
-source-wordcount: '7541'
-ht-degree: 91%
+source-wordcount: '7581'
+ht-degree: 90%
 ---
 
 # Customer Journey Analytics – Aktualisierungen der Dokumentation
@@ -70,6 +70,7 @@ Die folgenden Aktualisierungen wurden seit der ersten Erstellung der Customer Jo
 | Funktion | Beschreibung |
 |---|---|
 | **Dezember 2026** | |
+| Leitplanken für die Zuordnung von B2B-Personen zu Konten | Es wurden [Leitplanken](/help/technotes/guardrails.md) für berichtspflichtige Zeilen pro Konto und für die B2B-Person zum Kontozuordnungs-Lookback-Fenster und zur Wiederholungshäufigkeit hinzugefügt. Entfernte auch doppelte Zeilen und präzisierte die Namen der Datenansichts-Leitplanken. |
 | Leitplanken für Zeilen pro Verbindung pro Jahr | Die [Leitplanke für Zeilen pro Verbindung pro Jahr](/help/technotes/guardrails.md#data-transfer-limits) mit höheren Grenzwerten für einige Rechenzentren wurde aktualisiert. |
 | **November 2026** | |
 | Bei der Aktualisierung auf Customer Journey Analytics Kollegen verwenden | Das [Upgrade von Adobe Analytics auf Customer Journey Analytics](/help/getting-started/cja-upgrade/cja-upgrade-recommendations.md) wurde mit Links zu neuen Adobe CX Enterprise Coworker-Funktionen aktualisiert, z. B. zum Generieren von Upgrade-Schritten und zum Überprüfen Ihrer Daten. |
