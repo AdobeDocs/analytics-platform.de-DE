@@ -41,10 +41,10 @@ topic_v2:
     internal-label: Insights
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 35c542234e621cd340f47015b1055d0729c963f2
+source-git-commit: c793e65dbd291209fa2c5382f32ae58c40aae6db
 workflow-type: tm+mt
-source-wordcount: '2441'
-ht-degree: 12%
+source-wordcount: '2491'
+ht-degree: 11%
 ---
 # Customer Journey Analytics-Leitplanken
 
@@ -88,13 +88,9 @@ Einige der Funktionen und ihr zugehöriger Wert für das Limit hängen vom Custo
 | Visualisierungen pro Bedienfeld | 25 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Visualisierungen](../analysis-workspace/home.md#visualizations) pro Bedienfeld. |
 | Abgeleitete Felder pro Freiformtabelle | 5 | Vom System erzwungene Leitplanken | Maximale Anzahl verschiedener abgeleiteter Felder in einer einzelnen Freiformtabelle. |
 | Kommentare pro Projekt | 1.000 | Vom System erzwungene Leitplanken | Maximale Anzahl an Kommentaren pro Projekt. |
-| Kommentare pro Projekt | 1.000 | Vom System erzwungene Leitplanken | Maximale Anzahl an Kommentaren pro Projekt. |
 | Antworten pro Kommentar | 100 | Vom System erzwungene Leitplanken | Maximale Anzahl von Antworten pro Kommentar. |
 | Bilder pro Kommentar | 5 | Vom System erzwungene Leitplanken | Maximale Anzahl von Bildern pro Kommentar. |
 | Bildgröße | 2 | Vom System erzwungene Leitplanken | Maximale Upload-Größe pro Bild in MB. |
-| Antworten pro Kommentar | 100 | Vom System erzwungene Leitplanken | Maximale Anzahl von Antworten pro Kommentar. |
-| Bilder pro Kommentar | 5 | Vom System erzwungene Leitplanken | Maximale Anzahl von Bildern pro Kommentar. |
-| Bildgröße | 2 | Vom System erzwungene Leitplanken | Maximale Upload-Größe pro Bild in MB |
 
 {style="table-layout:auto"}
 
@@ -126,7 +122,7 @@ Einige der Funktionen und ihr zugehöriger Wert für das Limit hängen vom Custo
 
 {style="table-layout:auto"}
 
-Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platform](https://experienceleague.adobe.com/de/docs/experience-platform/rtcdp/guardrails/overview).
+Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platform](https://experienceleague.adobe.com/en/docs/experience-platform/rtcdp/guardrails/overview).
 
 
 ## Automatisierte Datensatzgültigkeit
@@ -144,8 +140,8 @@ Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platfor
 | Name | Wert | Art von Limit | Beschreibung |
 |---|--:|---|---|
 | Projekte | 50.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Projekten für eine Organisation. |
-| Datenansichten | 5.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Datenansichten](../data-views/data-views.md) für eine Organisation. |
-| Datenansichten | 500-1000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Datenansichten für eine Verbindung. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
+| Datenansichten pro Organisation | 5.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Datenansichten](../data-views/data-views.md) für eine Organisation. |
+| Datenansichten pro Verbindung | 500-1000 | Vom System erzwungene Leitplanken | Maximale Anzahl von Datenansichten für eine Verbindung. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
 | Datensätze | 100 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Datensätzen](https://experienceleague.adobe.com/docs/experience-platform/catalog/datasets/overview.html?lang=de) pro Verbindung. |
 | Verbindungen | 1.000 | Vom System erzwungene Leitplanken | Maximale Anzahl von [Verbindungen](../connections/overview.md) für eine Organisation. |
 | Connection Title | 500 | Vom System erzwungene Leitplanken | Maximale Zeichenanzahl für einen Verbindungstitel. |
@@ -173,7 +169,7 @@ Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platfor
 
 {style="table-layout:auto"}
 
-Siehe auch Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html?lang=de).
+Siehe auch Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html).
 
 
 ## Zieldatenexport
@@ -185,7 +181,7 @@ Siehe auch Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://
 
 {style="table-layout:auto"}
 
-Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279;](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/guardrails#dataset-exports)
+Siehe auch Leitplanken für den Datensatzexport in Experience Platform [](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/guardrails#dataset-exports)
 
 
 ## Data Landing Zone
@@ -204,7 +200,7 @@ Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279
 |---|--:|---|---|
 | Zusammengefügte Datensätze | 5 - 50 | Vom System erzwungene Leitplanken | Maximale Anzahl an zugeordneten Datensätzen pro Kunde. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
 | Aufstockungslänge | 6 - 25 | Vom System erzwungene Leitplanken | Maximale Anzahl von Monaten für die Aufstockung von Daten. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
-| Lookback-Fenster/Wiederholungshäufigkeit | 1/1 - 30/7 | Vom System erzwungene Leitplanken | Maximales Lookback-Fenster in Tagen/Wiederholungshäufigkeit. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
+| Wiederholungsfenster/Wiederholungshäufigkeit | 1/1 - 30/7 | Vom System erzwungene Leitplanken | Maximales Lookback-Fenster in Tagen/Wiederholungshäufigkeit. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
 
 {style="table-layout:auto"}
 
@@ -215,7 +211,17 @@ Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279
 |---|--:|---|---|
 | Zusammengefügte Datensätze | 15 - 50 | Vom System erzwungene Leitplanken | Maximale Anzahl an zugeordneten Datensätzen pro Kunde. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
 | Aufstockungslänge | 6 - 25 | Vom System erzwungene Leitplanken | Maximale Anzahl von Monaten für die Aufstockung von Daten. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
-| Lookback-Fenster/Wiederholungshäufigkeit | 1/1 - 30/7 | Vom System erzwungene Leitplanken | Maximales Lookback-Fenster in Tagen/Wiederholungshäufigkeit. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
+| Wiederholungsfenster/Wiederholungshäufigkeit | 1/1 - 30/7 | Vom System erzwungene Leitplanken | Maximales Lookback-Fenster in Tagen/Wiederholungshäufigkeit. Der Wert variiert je nach Customer Journey Analytics-Paket (siehe Produktbeschreibung). |
+
+
+## B2B-Person mit Kontenzuordnung
+
+| Name | Wert | Art von Limit | Beschreibung |
+|---|--:|---|---|
+| Kurzfristiges Lookback-Fenster/Wiederholungshäufigkeit | 7/7 | Vom System erzwungene Leitplanken | Lookback-Fenster in Tagen / Wiederholungshäufigkeit in Tagen. Jede Woche aktualisiert die [B2B-Person für die Kontozuordnung](../stitching/b2b/b2b-person-to-account-stitching.md#data-update-schedule) die Daten der letzten 7 Tage. |
+| Langfristiges Wiederholungsfenster/Wiederholungshäufigkeit | 3 - 6 Monate/Monat | Vom System erzwungene Leitplanken | Monatlich aktualisiert die B2B-Person an die Kontozuordnung die Daten der letzten 3 Monate (Prime) oder 6 Monate (Ultimate). |
+
+{style="table-layout:auto"}
 
 
 ## Segmente und berechnete Metriken
@@ -295,15 +301,14 @@ Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279
 | Name | Wert | Art von Limit | Beschreibung |
 |---|--:|---|---|
 | Berichterstellbare BPP-Zeilen (BusinessPerson Profile) | 1 Million | Leistungs-Schutzmaßnahme | Durchschnittliche berichtspflichtige Zeilen pro 1000 berichtspflichtige Geschäftspersonenprofile. |
-
-
+| Berichterstellbare Zeilen pro Konto | 1 Million - 3 Millionen | Leistungs-Schutzmaßnahme | Maximale Anzahl an berichtspflichtigen Zeilen pro Konto in einem bestimmten Monat (weiches Limit). |
 
 
 ## Latenzen
 
 >[!NOTE]
 >
->Die folgenden Verarbeitungszeiten sind Leitplanken, keine vertraglichen Service Level Agreements (SLAs). Die Latenz variiert je nach Kundenkonfiguration, Datenvolumen und Kundenanwendungen. Häufig sind die tatsächlichen Verarbeitungszeiten schneller. Die spezifischen Vertragsbedingungen und SLAs finden Sie in Ihrem Customer Journey Analytics-Vertrag. Weitere Informationen finden Sie unter Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html?lang=de).
+>Die folgenden Verarbeitungszeiten sind Leitplanken, keine vertraglichen Service Level Agreements (SLAs). Die Latenz variiert je nach Kundenkonfiguration, Datenvolumen und Kundenanwendungen. Häufig sind die tatsächlichen Verarbeitungszeiten schneller. Die spezifischen Vertragsbedingungen und SLAs finden Sie in Ihrem Customer Journey Analytics-Vertrag. Weitere Informationen finden Sie unter Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html).
 
 | Datenfluss | Erwartete Latenz |
 |---|---|
