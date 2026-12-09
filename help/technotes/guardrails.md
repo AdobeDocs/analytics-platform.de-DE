@@ -41,7 +41,7 @@ topic_v2:
     internal-label: Insights
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: c793e65dbd291209fa2c5382f32ae58c40aae6db
+source-git-commit: ce4c06290385493708dee973ee69de87209ddd8e
 workflow-type: tm+mt
 source-wordcount: '2491'
 ht-degree: 11%
@@ -122,7 +122,7 @@ Einige der Funktionen und ihr zugehöriger Wert für das Limit hängen vom Custo
 
 {style="table-layout:auto"}
 
-Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platform](https://experienceleague.adobe.com/de/docs/experience-platform/rtcdp/guardrails/overview).
+Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platform](https://experienceleague.adobe.com/en/docs/experience-platform/rtcdp/guardrails/overview).
 
 
 ## Automatisierte Datensatzgültigkeit
@@ -169,7 +169,7 @@ Siehe auch Experience Platform [Leitplanken für Real-time Customer Data Platfor
 
 {style="table-layout:auto"}
 
-Siehe auch Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html?lang=de).
+Siehe auch Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html).
 
 
 ## Zieldatenexport
@@ -181,7 +181,7 @@ Siehe auch Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://
 
 {style="table-layout:auto"}
 
-Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279;](https://experienceleague.adobe.com/de/docs/experience-platform/destinations/guardrails#dataset-exports)
+Siehe auch Leitplanken für den Datensatzexport in Experience Platform [](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/guardrails#dataset-exports)
 
 
 ## Data Landing Zone
@@ -218,7 +218,7 @@ Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279
 
 | Name | Wert | Art von Limit | Beschreibung |
 |---|--:|---|---|
-| Kurzfristiges Lookback-Fenster/Wiederholungshäufigkeit | 7/7 | Vom System erzwungene Leitplanken | Lookback-Fenster in Tagen / Wiederholungshäufigkeit in Tagen. Jede Woche aktualisiert die [B2B-Person für die Kontozuordnung](../stitching/b2b/b2b-person-to-account-stitching.md#data-update-schedule) die Daten der letzten 7 Tage. |
+| Kurzfristiges Wiederholungsfenster/Wiederholungshäufigkeit | 7/7 | Vom System erzwungene Leitplanken | Lookback-Fenster in Tagen / Wiederholungshäufigkeit in Tagen. Jede Woche aktualisiert die [B2B-Person für die Kontozuordnung](../stitching/b2b/b2b-person-to-account-stitching.md#data-update-schedule) die Daten der letzten 7 Tage. |
 | Langfristiges Wiederholungsfenster/Wiederholungshäufigkeit | 3 - 6 Monate/Monat | Vom System erzwungene Leitplanken | Monatlich aktualisiert die B2B-Person an die Kontozuordnung die Daten der letzten 3 Monate (Prime) oder 6 Monate (Ultimate). |
 
 {style="table-layout:auto"}
@@ -308,7 +308,7 @@ Siehe auch Leitplanken für den Datensatzexport in Experience Platform [&#128279
 
 >[!NOTE]
 >
->Die folgenden Verarbeitungszeiten sind Leitplanken, keine vertraglichen Service Level Agreements (SLAs). Die Latenz variiert je nach Kundenkonfiguration, Datenvolumen und Kundenanwendungen. Häufig sind die tatsächlichen Verarbeitungszeiten schneller. Die spezifischen Vertragsbedingungen und SLAs finden Sie in Ihrem Customer Journey Analytics-Vertrag. Weitere Informationen finden Sie unter Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html?lang=de).
+>Die folgenden Verarbeitungszeiten sind Leitplanken, keine vertraglichen Service Level Agreements (SLAs). Die Latenz variiert je nach Kundenkonfiguration, Datenvolumen und Kundenanwendungen. Häufig sind die tatsächlichen Verarbeitungszeiten schneller. Die spezifischen Vertragsbedingungen und SLAs finden Sie in Ihrem Customer Journey Analytics-Vertrag. Weitere Informationen finden Sie unter Experience Platform [Schutzmaßnahmen bei der Datenaufnahme](https://experienceleague.adobe.com/docs/experience-platform/ingestion/guardrails.html).
 
 | Datenfluss | Erwartete Latenz |
 |---|---|
