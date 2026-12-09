@@ -34,27 +34,25 @@ topic_v2:
     internal-label: Governance
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: 0b6dc1d738b5f1a8aa430c990f8eb24df5d95653
+source-git-commit: 9e21b24fa4eb64ff084b406f2f780789e28591c4
 workflow-type: tm+mt
-source-wordcount: 770
-ht-degree: 65%
-
+source-wordcount: '780'
+ht-degree: 64%
 ---
-
 # Bezeichnungen, Richtlinien und Marketing-Aktionen
 
-Wenn Sie einen Datensatz in Experience Platform erstellen, können Sie [Label zur Datennutzung](https://experienceleague.adobe.com/de/docs/experience-platform/data-governance/labels/reference) für einige oder alle Elemente im Datensatz erstellen. Sie können diese Beschriftungen und Richtlinien in Customer Journey Analytics anzeigen.
+Wenn Sie einen Datensatz in Experience Platform erstellen, können Sie [Label zur Datennutzung](https://experienceleague.adobe.com/de/docs/experience-platform/data-governance/labels/reference) für einige oder alle Elemente im Datensatz erstellen. Sie können diese Labels und Richtlinien in Customer Journey Analytics anzeigen.
 
 Die folgenden Kennzeichnungen und Marketing-Aktionen sind für Customer Journey Analytics von besonderem Interesse:
 
 
 | Beschriftung | Marketing-Aktion | Definition |
 |---------|----------|---------|
-| `C2` | [!UICONTROL Export an Dritte] | Die Kennzeichnung und die zugehörige Marketing-Aktion bedeuten, dass Daten nicht an einen Drittanbieter exportiert werden können, wenn die entsprechende DULE-Richtlinie aktiviert ist. |
-| `C3` | [!UICONTROL Kombinieren mit direkt identifizierbaren Daten] | Die Kennzeichnung und die zugehörige Marketing-Aktion bedeuten, dass Daten nicht mit direkt identifizierbaren Informationen kombiniert oder anderweitig verwendet werden können, wenn die entsprechende DULE-Richtlinie aktiviert ist. |
-| `C8` | [!UICONTROL Analytics] | Die Kennzeichnung und die zugehörige Marketing-Aktion bedeuten, dass Daten nicht für Analysen auf den Websites oder in Programmen Ihres Unternehmens verwendet werden können, wenn die entsprechende DULE-Richtlinie aktiviert ist. |
-| `C9` | [!UICONTROL Datenwissenschaft] | Die Kennzeichnung und die zugehörige Marketing-Aktion bedeuten, dass Daten nicht in datenwissenschaftlichen Workflows verwendet werden können, wenn die entsprechende DULE-Richtlinie aktiviert ist. |
-| `C12` | [!UICONTROL Datenexport] | Die Bezeichnung und die zugehörige Marketing-Aktion geben an, dass auf diese Weise gekennzeichnete Schemafelder nicht aus Customer Journey Analytics exportiert oder heruntergeladen werden können (über Reporting, Export, API usw.), wenn die entsprechende DULE-Richtlinie aktiviert ist. |
+| `C2` | [!UICONTROL Export an Dritte] | Die Kennzeichnung und die zugehörige Marketing-Aktion geben an, dass Daten nicht an einen Drittanbieter exportiert werden können, wenn die entsprechende Datennutzungskennzeichnungsrichtlinie aktiviert ist. |
+| `C3` | [!UICONTROL Kombinieren mit direkt identifizierbaren Daten] | Die Kennzeichnung und die zugehörige Marketing-Aktion bedeuten, dass Daten nicht mit direkt identifizierbaren Informationen kombiniert oder anderweitig verwendet werden können, wenn die entsprechende Datennutzungskennzeichnungsrichtlinie aktiviert ist. |
+| `C8` | [!UICONTROL Analytics] | Die Kennzeichnung und die zugehörige Marketing-Aktion bedeuten, dass Daten nicht für Analysen auf den Websites oder in Programmen Ihres Unternehmens verwendet werden können, wenn die entsprechende Richtlinie für Datennutzungskennzeichnungen aktiviert ist. |
+| `C9` | [!UICONTROL Datenwissenschaft] | Die Kennzeichnung und die zugehörige Marketing-Aktion bedeuten, dass Daten nicht in datenwissenschaftlichen Workflows verwendet werden können, wenn die entsprechende Richtlinie für Datennutzungskennzeichnungen aktiviert ist. |
+| `C12` | [!UICONTROL Datenexport] | Die Kennzeichnung und die zugehörige Marketing-Aktion geben an, dass auf diese Weise gekennzeichnete Schemafelder nicht aus Customer Journey Analytics exportiert oder heruntergeladen werden können (über Reporting, Export, API usw.), wenn die entsprechende Datennutzungskennzeichnungsrichtlinie aktiviert ist. |
 
 >[!NOTE]
 >
@@ -67,26 +65,26 @@ In Experience Platform sind fünf von Adobe definierte Richtlinien verfügbar, d
 
 | Richtlinie | Beschriftung |
 |---------|----------|
-| [!UICONTROL Beschränken des Datenexports von Drittanbietern] | `C2` |
+| [!UICONTROL Datenexport von Drittanbietern einschränken] | `C2` |
 | [!UICONTROL Direkt identifizierbare Datenkombination einschränken] | `C3` |
 | [!UICONTROL Nutzungsanalysen und benutzerbasierte Messung einschränken] | `C8` |
-| [!UICONTROL Datenwissenschaft beschränken] | `C9` |
+| [!UICONTROL Datenwissenschaft einschränken] | `C9` |
 | [!UICONTROL Datenexport einschränken] | `C12` |
 
 
-## Anzeigen von Daten-Labeln in Datenansichten von Customer Journey Analytics
+## Anzeigen von Datenlabels in Datenansichten von Customer Journey Analytics
 
-Daten-Label, die von Ihnen oder anderen Benutzenden in Experience Platform erstellt wurden, werden an drei Stellen in der Benutzeroberfläche der Datenansichten angezeigt:
+Datenlabels, die von Ihnen oder anderen Benutzenden in Experience Platform erstellt wurden, werden an drei Stellen in der Benutzeroberfläche der Datenansichten angezeigt:
 
 | Standort | Beschreibung |
 | --- | --- |
-| Informationsschaltfläche in einem Schemafeld | Durch Klicken auf diese Schaltfläche wird angegeben, welche [!UICONTROL Datennutzungsbezeichnungen] derzeit auf ein Feld angewendet werden:<p>![](assets/data-label-left.png) |
+| Info-Schaltfläche für ein Schemafeld | Durch Klicken auf diese Schaltfläche wird angegeben, welche [!UICONTROL Datennutzungsbezeichnungen] derzeit auf ein Feld angewendet werden:<p>![](assets/data-label-left.png) |
 | Rechte Leiste unter [Komponenteneinstellungen](/help/data-views/component-settings/overview.md) | Alle [!UICONTROL Datennutzungsbezeichnungen] sind hier aufgeführt:<p>![](assets/data-label-right.png) |
-| Hinzufügen von Datenbeschriftungen als Spalte | Sie können [!UICONTROL Datennutzungsbezeichnungen] als Spalte zu den [!UICONTROL Enthaltene Komponenten] Spalten in Datenansichten hinzufügen. Klicken Sie einfach auf das Symbol für die Spaltenauswahl und wählen Sie **[!UICONTROL Labels zur Datennutzung]** aus:<p>![](assets/data-label-column.png) |
+| Hinzufügen von Datenlabels als Spalte | Sie können [!UICONTROL Datennutzungsbezeichnungen] als Spalte zu den [!UICONTROL Enthaltene Komponenten] Spalten in Datenansichten hinzufügen. Klicken Sie einfach auf das Symbol für die Spaltenauswahl und wählen Sie **[!UICONTROL Labels zur Datennutzung]** aus:<p>![](assets/data-label-column.png) |
 
 {style="table-layout:auto"}
 
-## Filtern nach Data-Governance-Labels in Datenansichten
+## Filtern nach Data-Governance-Labeln in Datenansichten
 
 Wählen Sie im Editor für Datenansichten das Symbol [!UICONTROL Filter] in der linken Spur aus und filtern Sie die Komponenten der Datenansichten nach **[!UICONTROL Data Governance]** und dem Typ der **[!UICONTROL Label]**:
 
@@ -96,7 +94,7 @@ Klicken **[!UICONTROL Anwenden]**, um zu sehen, an welche Komponenten Beschriftu
 
 ## Filtern nach Data Governance-Richtlinien in Datenansichten
 
-Sie können überprüfen, ob eine Richtlinie (z. B. eine von Ihnen erstellte Richtlinie mit dem Namen **[!UICONTROL Analytics erzwingen]**) aktiviert ist. Außerdem können Sie überprüfen, ob diese Richtlinie die Verwendung bestimmter Datenansichtselemente von Customer Journey Analytics für Analysen oder Datenexporte blockiert.
+Sie können überprüfen, ob eine Richtlinie (z. B. eine von Ihnen erstellte Richtlinie mit dem Namen **[!UICONTROL Analytics erzwingen]**) aktiviert ist. Außerdem können Sie überprüfen, ob diese Richtlinie die Verwendung bestimmter Datenansichtselemente in Customer Journey Analytics für Analytics oder Datenexport blockiert.
 
 Wählen Sie erneut das [!UICONTROL Filtersymbol] in der linken Leiste aus und klicken Sie unter **[!UICONTROL Data Governance]** auf **[!UICONTROL Richtlinien]**:
 
@@ -108,13 +106,13 @@ Klicken Sie auf **[!UICONTROL Anwenden]**, um zu sehen, welche Richtlinien aktiv
 
 Wenn eine oder mehrere Richtlinien mit C3 oder C8 aktiviert sind, können die Schemakomponenten, auf die bestimmte Datenbeschriftungen angewendet werden, nicht zu Datenansichten hinzugefügt werden.
 
-Wenn eine oder mehrere Richtlinien mit C9 aktiviert sind, sind keine mit C9 gekennzeichneten Schemakomponenten für die Verwendung mit [Analytics MCP-Servern](https://developer.adobe.com/analytics-mcp/docs/) verfügbar.
+Wenn eine oder mehrere Richtlinien mit C9 aktiviert sind, sind mit C9 gekennzeichnete Schemakomponenten nicht für die Verwendung mit [Analytics MCP-Servern](https://developer.adobe.com/analytics-mcp/docs/) verfügbar.
 
 Diese Komponenten sind in der Liste [!UICONTROL Schemafelder] in der linken Leiste ausgegraut:
 
 ![Ausgegraute Komponenten und die Richtlinienmeldung, dass Richtlinien auf dieses Feld angewendet wurden, um die Verwendung der Daten zu beschränken](assets/component-greyed.png)
 
-Sie können auch keine Datensicht speichern, die gesperrte Felder enthält.
+Sie können auch keine Datenansicht speichern, die gesperrte Felder enthält.
 
 Seien Sie vorsichtig, wenn Sie versuchen, Zugriffs- und-Data Governance-Labels (über Richtlinien) in Experience Platform auf Felder oder Feldergruppen anzuwenden, für die Sie in Ihrer Datenansicht bereits Komponenten definiert haben. Möglicherweise wird dieses Dialogfeld angezeigt.
 

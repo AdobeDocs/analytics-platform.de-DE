@@ -41,13 +41,11 @@ topic_v2:
     internal-label: Machine learning
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: e3936b74ba4b4cf23e1b7235e545091a8cb546ed
+source-git-commit: 9e21b24fa4eb64ff084b406f2f780789e28591c4
 workflow-type: tm+mt
-source-wordcount: 1019
+source-wordcount: '1020'
 ht-degree: 43%
-
 ---
-
 
 # Überblick über Content Analytics
 
@@ -55,7 +53,7 @@ Mit Content Analytics können Marketing-Fachleute nachvollziehen, wie sich Inhal
 
 Content Analytics verwendet eine auf KI und maschinellem Lernen basierende **Featurisierungs-Services**, um Inhalte in Komponenten und Attribute aufzuschlüsseln. Durch die Erstellung eines strukturierten Metadatenprofils für alle Ihre Inhalte können Sie analysieren, welche Inhalte und welche Attribute dieser Inhalte Geschäftsergebnisse fördern.
 
-Zusätzlich zur Erstellung dieses strukturierten Metadatenprofils bietet Content Analytics einen **Identity Service** der Assets und Erlebnisse mithilfe einer einzigen Kennung identifiziert. Der Identity Service kann erkennen, wenn dasselbe Asset an mehr als einer Stelle angezeigt wird. In diesem Fall werden die Instanzen dieses Assets als das gleiche Asset behandelt, was eine ganzheitlichere Ansicht der Nutzung und des Konsums der Inhalte ermöglicht.
+Zusätzlich zur Erstellung dieses strukturierten Metadatenprofils bietet Content Analytics einen **Identity Service** der Assets und Erlebnisse mithilfe einer einzigen Kennung identifiziert. Der Identity Service kann erkennen, wenn dasselbe Asset an mehr als einer Stelle angezeigt wird. In diesem Fall werden die Instanzen dieses Assets als dasselbe Asset behandelt, was eine ganzheitlichere Ansicht der Nutzung und des Verbrauchs von Content ermöglicht.
 
 ## Wert
 
@@ -63,8 +61,8 @@ Content Analytics bietet zunehmend Mehrwert:
 
 1. **Inhaltsnutzung**: Mit Content Analytics erhalten Sie Erkenntnisse dazu, welche Assets Impressions erhalten und wo Assets Impressions erhalten. Diese Einblicke helfen Ihnen zu erkennen, ob Assets in Ihren Web- und Mobile-Eigenschaften nicht oder übermäßig verwendet werden.
 1. **Interaktionen mit Inhalten**: Content Analytics kann Erkenntnisse zu Interaktionen bieten, z. B. die durchschnittliche Clickthrough-Rate für Assets mit bestimmten Attributen. Diese Einblicke helfen Ihnen, festzustellen, ob bestimmte Arten von Erlebnissen weiterhin effektiv sind.
-1. Inhalt **Journey**: Darüber hinaus können Sie in Kombination mit allen anderen in Experience Platform verfügbaren Daten zusätzliche Einblicke in Ihre Inhalts-Journey erhalten. So können Sie beispielsweise prüfen, ob bestimmte Inhalte zusätzlich zur Interaktion zu Konversionen führen. Zum Beispiel, ob bestimmte Inhalte zusätzlich zur Interaktion zu Konversionen führen. Und mit diesem Wissen können Sie den ROI für verschiedene Inhaltstypen bestimmen.
-1. **Inhaltspersonalisierung**: Mit der Content Analytics können Sie letztendlich anhand Ihrer Erkenntnisse handeln und diese Erkenntnisse verwenden, um zu bestimmen, wie Sie Geld für Inhalte ausgeben. Sollte ich beispielsweise bestimmte Inhaltstypen an bestimmte Zielgruppen senden? Welche Inhalte bieten mir Möglichkeiten zur gezielten Personalisierung?
+1. Inhalt **Journey**: Darüber hinaus können Sie in Kombination mit allen anderen in Experience Platform verfügbaren Daten zusätzliche Einblicke in Ihre Inhalts-Journey erhalten. So können Sie beispielsweise prüfen, ob bestimmte Inhalte zusätzlich zur Interaktion zu Konversionen führen. Zum Beispiel, ob bestimmte Inhalte zusätzlich zur Interaktion zu Konversionen führen. Und mit diesem Wissen können Sie den ROI für verschiedene Content-Typen bestimmen.
+1. **Inhaltspersonalisierung**: Mit der Content Analytics können Sie letztendlich anhand Ihrer Erkenntnisse handeln und diese Erkenntnisse verwenden, um zu bestimmen, wie Sie Geld für Inhalte ausgeben. Sollte ich beispielsweise bestimmte Content-Typen an bestimmte Zielgruppen senden? Welcher Content bietet mir Möglichkeiten zur gezielten Personalisierung?
 
 ## Terminologie
 
@@ -72,13 +70,13 @@ Content Analytics verwendet die folgenden Schlüsselbegriffe:
 
 ![Assets und Erlebnisse](/help/content-analytics/assets/content-analytics-experience-asset.png)
 
-* **Erlebnis**: Ein Erlebnis ist der gesamte Text auf einer Web-Seite, der anhand der URL reproduzierbar ist, die der ursprüngliche Benutzer für den Besuch der Web-Seite verwendet hat. Oder die Kombination aus Text, Assets und Klick auf Aktionen in einer Mobile App. Jedes Erlebnis erhält eine eindeutige Kennung.
+* **Erlebnis**: Bei einem Erlebnis handelt es sich um sämtlichen Text auf einer Web-Seite, der anhand der URL reproduzierbar ist, die der ursprüngliche Benutzer für den Besuch der Web-Seite verwendet hat. Oder die Kombination aus Text, Assets und Klick auf Aktionen in einer Mobile App. Jedes Erlebnis erhält eine eindeutige Kennung.
 * **Asset**: Ein Asset ist ein individuelles und einzigartiges Inhaltselement, z. B. ein Bild. Jedes Asset erhält außerdem eine eindeutige Kennung und eine Wahrnehmungs-ID. Eine Wahrnehmungs-ID ist eine Kennung, die für visuell identische Assets freigegeben wird. Perzeptive IDs helfen, Assets zu deduplizieren, die eine andere Asset-URL und daher eine andere Asset-ID haben können, aber wahrnehmbar identisch sind.
 * **Attribut**: Ein Attribut ist ein beschreibendes Metadatenelement, das mit einem Erlebnis oder Asset verknüpft ist. Beispiele für ein Attribut sind: Stil der Fotografie, Lesbarkeit, Überzeugungsstrategie, Objektfarbe und Hintergrundfarbe.
 
 ## Funktionsweise
 
-Content Analytics verwendet Web- und mobile Bildansichtsdaten und Paid-Media-Daten aus Experience Platform-Ereignisdatensätzen, um [Inhaltsereignisdaten zu erfassen](config/datacollection.md). Für diese Inhaltserlebnisereignisse müssen die Daten mit Experience Platform Edge Network (Web SDK, Mobile SDK, Server API) oder über Experience Platform-Quell-Connectoren erfasst werden.
+Content Analytics verwendet Web- und mobile Bildansichtsdaten sowie Paid-Media-Daten aus Experience Platform-Ereignisdatensätzen, um [Inhaltsereignisdaten zu erfassen](config/datacollection.md). Für diese Inhaltserlebnisereignisse müssen die Daten mit Experience Platform Edge Network (Web SDK, Mobile SDK, Server API) oder über Experience Platform-Quell-Connectoren erfasst werden.
 
 * Verhaltensdaten können mit dem Web SDK, Mobile SDK oder dem Analytics Source Connector erfasst werden.
 * Für bezahlte Medien werden Erlebnisdaten aus den Paid-Media-Ereignisdatenquellen rekonstruiert, die in Experience Platform über verfügbare Paid-Media-Quell-Connectoren erfasst werden.
@@ -86,14 +84,14 @@ Content Analytics verwendet Web- und mobile Bildansichtsdaten und Paid-Media-Dat
 ![Content Analytics – Funktionsweise](assets/aca-overview-new-paid-media.gif)
 
 
-1. Wenn ein(e) Benutzende(r) eine Website oder [&#x200B; App besucht (für Content Analytics konfiguriert](config/configuration.md) zeichnet der Experience Platform Web- oder mobile SDK Impressionen und Interaktionen mit dem Inhalt auf.
-Paid-Media-Daten werden täglich in Datensätzen von Quell-Connectoren erfasst (z. B. in Google und Meta). Content Analytics überwacht die [konfigurierten Paid-Media-Datensätze](config/configuration.md) auf neue, nicht funktionsbezogene Assets und Erlebnisse und verwendet Anzeigendatensatz-Metadaten, um Experience HTML zu erstellen. Dieses HTML-Erlebnis wird mit den Asset-Details als Paid-Media-Erlebnis kombiniert.
+1. Wenn ein(e) Benutzende(r) eine Website oder App besucht ([konfiguriert für Content Analytics](config/configuration.md)), zeichnet der Experience Platform Web- oder mobile SDK Impressionen und Interaktionen mit dem Inhalt auf.
+Paid-Media-Daten werden täglich in Datensätzen von Quell-Connectoren erfasst (z. B. in Google und Meta). Content Analytics überwacht die [konfigurierten Paid-Media-Datensätze](config/configuration.md) auf neue, nicht vorgestellte Assets und Erlebnisse und verwendet Anzeigendatensatz-Metadaten, um Experience HTML zu erstellen. Dieses HTML-Erlebnis wird mit den Asset-Details als Paid-Media-Erlebnis kombiniert.
 
 1. Der Identity and Feature Service verarbeitet diese Interaktionen (aus dem Web und über Mobilgeräte) und Erlebnisse (aus bezahlten Medien). Dieser Prozess besteht aus einem Abrufdienst, der die öffentlich zugänglichen Versionen der konfigurierten URLs, die die Interaktionen definieren, und die HTML, die das Erlebnis definiert, erneut aufruft. Für alle abgerufenen URLs und HTML identifiziert der Identity Service die Erlebnisse und Assets eindeutig. Der Feature Service wendet KI-/ML-Services an, um Erlebnis- und Asset-Metadaten und -Attribute zu ermitteln.
 
-1. Die Ergebnisse der Identitäts- und Feature-Services [Komponenten, Attribute und Identitäten](/help/content-analytics/report/components.md) werden verwendet, um die relevanten spezifischen Content Analytics-Datensätze in Experience Platform zu aktualisieren.
+1. Die Ergebnisse der Identitäts- und Feature-Services ([Komponenten, Attribute und Identitäten](/help/content-analytics/report/components.md)) werden verwendet, um die relevanten spezifischen Content Analytics-Datensätze in Experience Platform zu aktualisieren.
 
-1. Sie können die Content Analytics-Daten zusammen mit Verhaltensdaten und anderen Lookup-Daten in einer Customer Journey Analytics-Einrichtung ([Connection](/help/connections/overview.md), [Data view](/help/data-views/data-views.md) und [Workspace](/help/analysis-workspace/home.md)) verwenden. Dieses Setup bildet die Grundlage für die einzigartigen Einblicke auf Makroebene in Ihren Inhalt. <br/>Mit der [Content Analytics-Vorlage können Sie Ihre Content Analytics-Berichte und -Analysen schnell &#x200B;](/help/content-analytics/report/report.md#template).
+1. Sie können die Content Analytics-Daten zusammen mit Verhaltensdaten und anderen Suchdaten in einer Customer Journey Analytics-Einrichtung ([Verbindung](/help/connections/overview.md), [Datenansicht](/help/data-views/data-views.md) und [Workspace](/help/analysis-workspace/home.md)) verwenden. Dieses Setup bildet die Grundlage für die einzigartigen Einblicke auf Makroebene in Ihren Inhalt. <br/>Mit der [Content Analytics-Vorlage](/help/content-analytics/report/report.md#template) können Sie Ihre Content Analytics-Berichte und -Analysen schnell beginnen.
 
 
 >[!NOTE]
@@ -105,7 +103,7 @@ Paid-Media-Daten werden täglich in Datensätzen von Quell-Connectoren erfasst (
 
 >[!NOTE]
 >
->Wenn Sie das Privacy and Security Shield-Add-on lizenziert haben, beachten Sie, dass die DULE-Kennzeichnung oder kundenverwaltete Schlüssel keine Erlebnisse und Assets abdecken, die Content Analytics unterliegen. Außerdem ist Content Analytics kein HIPAA-fähiger Dienst.
+>Wenn Sie das Privacy and Security Shield-Add-on lizenziert haben, beachten Sie, dass Datennutzungskennzeichnungen oder kundenverwaltete Schlüssel keine Erlebnisse und Assets abdecken, die Content Analytics unterliegen. Außerdem ist Content Analytics kein HIPAA-fähiger Dienst.
 >
 
 >[!IMPORTANT]
@@ -118,6 +116,6 @@ Paid-Media-Daten werden täglich in Datensätzen von Quell-Connectoren erfasst (
 >
 >[Content Analytics-Berichte](report/report.md)
 >[Konfigurieren von Content Analytics](config/configuration.md)
->[Berechnen von Bounces und Bounce-Raten in Customer Journey Analytics](https://experienceleaguecommunities.adobe.com/adobe-analytics-3/calculating-bounces-bounce-rate-in-adobe-customer-journey-analytics-options-and-implications-12722?profile.language=de&lang=de)
+>[Berechnen von Bounces und Bounce-Raten in Customer Journey Analytics](https://experienceleaguecommunities.adobe.com/adobe-analytics-3/calculating-bounces-bounce-rate-in-adobe-customer-journey-analytics-options-and-implications-12722?lang=de)
 >
 

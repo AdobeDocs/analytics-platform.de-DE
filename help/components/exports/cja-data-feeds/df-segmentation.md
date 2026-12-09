@@ -1,6 +1,6 @@
 ---
 title: Segmentierung in Daten-Feeds
-description: Erfahren Sie, wie Sie Segmente auf Customer Journey Analytics-Daten-Feeds anwenden und verstehen, wie Datumsbereichssegmente mit dem Berichtsfenster des Feeds interagieren.
+description: Erfahren Sie, wie Sie Segmente auf Customer Journey Analytics-Daten-Feeds anwenden und wie sich Datumsbereiche und das 30-tägige Verarbeitungsfenster auf die Segmentqualifikation auswirken.
 keywords: Clickstream;Daten-Feed;Daten-Feed;Segmentierung;Segmente;Datumsbereich
 feature: Components
 hide: true
@@ -23,13 +23,11 @@ topic_v2:
     internal-label: Reporting
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: c7fc5df2a0fd7393b48bfe6bdfa7dccdfffde46c
+source-git-commit: 3ac48685b2139425c9954b4edc4b911296ee7cb9
 workflow-type: tm+mt
-source-wordcount: 357
+source-wordcount: '364'
 ht-degree: 0%
-
 ---
-
 
 # Segmentierung in Daten-Feeds
 
@@ -41,24 +39,26 @@ Daten-Feeds in Customer Journey Analytics unterstützen die Segmentierung, sodas
 
 Segmente können an zwei Stellen auf einen Daten-Feed angewendet werden:
 
-- **Datenansicht**: Ein in der Datenansicht konfiguriertes Segment, das für alle Feeds gilt, die diese Datenansicht verwenden.
-- **Datenfeed**: Ein Segment, das zusätzlich zu einem Datenansichtssegment direkt auf einen einzelnen Feed angewendet wird.
+- **Datenansicht**: Ein Segment, das in der Datenansicht konfiguriert wurde und für alle Feeds gilt, die diese Datenansicht verwenden.
+- **Daten-Feed**: Ein Segment, das zusätzlich zu einem Datenansichtssegment direkt auf einen einzelnen Feed angewendet wird.
 
 Wenn beide konfiguriert sind, kombiniert Customer Journey Analytics sie - nur Zeilen, die beide Segmente erfüllen, werden in die Feed-Ausgabe aufgenommen.
 
 ## Segmente, die einen Datumsbereich enthalten
 
-Sie können Segmente verwenden, die Datumsbereiche in einem Daten-Feed enthalten. Das Reporting-Fenster wird jedoch immer durch den geplanten Versand des Feeds definiert (stündlich oder täglich). Wenn ein Segment einen Datumsbereich enthält, filtert es Zeilen innerhalb des Daten-Feed-Fensters, ohne das Fenster selbst zu verschieben oder zu erweitern.
+Sie können Segmente verwenden, die Datumsbereiche in einem Daten-Feed enthalten. Jeder Versand enthält jedoch immer die Ereignisse im Häufigkeitsfenster des Feeds (eine einzelne Stunde oder ein einzelner Tag). Wenn ein Segment einen Datumsbereich enthält, filtert es Zeilen innerhalb des Häufigkeitsfensters, ohne das Fenster selbst zu verschieben oder zu erweitern.
 
 Dies unterscheidet sich von Analysis Workspace, wo die Anwendung eines Segments, das einen Datumsbereich enthält, das aktive Reporting-Fenster so ändert, dass es mit dem Datumsbereich des Segments übereinstimmt.
 
-## Segmentqualifikation und der Lookback-Datumsbereich
+## Segmentqualifikation und das Verarbeitungsfenster
 
-Für Segmente, die einen Personen- oder Sitzungs-Container verwenden, wird die Qualifizierung durch die Einstellung **Lookback-**) bestimmt, nicht nur durch das Versandfenster. Wenn sich eine Person für den Lookback-Datumsbereich qualifiziert, werden alle Ereignisse dieser Person im Versandfenster einbezogen. Die Container-Einstellung bestimmt den Umfang:
+Für Segmente, die einen Personen- oder Sitzungs-Container verwenden, wird die Qualifizierung durch die Ereignisse im Verarbeitungsfenster bestimmt, nicht nur durch das Häufigkeitsfenster. Das Verarbeitungsfenster ist ein rollierender Zeitraum von 30 Tagen bis einschließlich zum Häufigkeitsfenster. Es kann nicht geändert werden. Ereignisse vor dem Verarbeitungsfenster werden nicht berücksichtigt.
 
-- **Ereignis-Container**: Nur Ereignisse, die den Segmentkriterien im Versandfenster entsprechen, werden einbezogen.
-- **Sitzungs-Container**: Alle Ereignisse in qualifizierten Sitzungen im Versandfenster sind enthalten, wobei die Sitzungsqualifizierung über den Lookback-Datumsbereich ausgewertet wird.
-- **Personen-Container**: Alle Ereignisse im Versandfenster sind für jede Person enthalten, die sich während des Lookback-Datumsbereichs qualifiziert.
+Die Container-Einstellung bestimmt den Umfang:
 
-Weitere Informationen zum Lookback-Datumsbereich und dessen Auswirkungen auf die Segmentqualifikation finden Sie unter [Erstellen eines Daten-Feeds](/help/components/exports/cja-data-feeds/create-feed.md).
+- **Ereignis-Container**: Nur Ereignisse, die den Segmentkriterien im Häufigkeitsfenster entsprechen, werden eingeschlossen.
+- **Sitzungs-Container**: Alle Ereignisse in qualifizierten Sitzungen innerhalb des Häufigkeitsfensters sind enthalten, wobei die Sitzungsqualifizierung über das Verarbeitungsfenster ausgewertet wird.
+- **Personen-Container**: Alle Ereignisse innerhalb des Häufigkeitsfensters sind für jede Person enthalten, die sich für das Verarbeitungsfenster qualifiziert.
+
+Weitere Informationen zum Verarbeitungsfenster und dessen Auswirkungen auf die Segmentqualifikation finden Sie unter [Verarbeitungsfenster verstehen](/help/components/exports/cja-data-feeds/create-feed.md#data-feed-processing-window).
 
