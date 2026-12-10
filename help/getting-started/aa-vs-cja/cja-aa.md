@@ -81,10 +81,10 @@ topic_v2:
     internal-label: Administration
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 86424aaa6a40c7d3fb4f8ae6559f9ec2dfa4c6dd
+source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
 workflow-type: tm+mt
-source-wordcount: '3089'
-ht-degree: 97%
+source-wordcount: '3125'
+ht-degree: 96%
 ---
 # Unterstützung der Customer Journey Analytics-Funktionen
 
@@ -130,7 +130,7 @@ In der folgenden Tabelle sind Funktionen aufgeführt, die in Customer Journey An
 | **Anomalieerkennung** | Vollständige Unterstützung |
 | **Asset-Übertragung** | Vollständige Unterstützung |
 | **Attributionsfunktionen** | Vollständige Unterstützung |
-| **Bot-Erkennung** | [Vollständige Unterstützung](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) |
+| **Bot-Erkennung** | Vollständige Unterstützung. [Datenstrom-Bot-Erkennung](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) fügt jedem Ereignis im Feld `botDetection.score` einen Bot-Score hinzu, mit dem Sie Segmente erstellen können, um Bot-Daten ein- oder auszuschließen. Sie können auch die abgeleitete Feldvorlage [Einfache Bot-Erkennung](/help/data-views/derived-fields/derived-fields.md#botdetection) verwenden. |
 | **Berechnete Metriken** | Vollständige Unterstützung. Vorhandene berechnete Metriken im herkömmlichen Analysis Workspace werden nicht nach Customer Journey Analytics portiert. |
 | **Kalenderereignisse** | Vollständige Unterstützung. Kalenderereignisse wurden bisher als [Anmerkungen](/help/components/annotations/overview.md) in Workspace implementiert. |
 | **CSV-Download** | Vollständige Unterstützung |

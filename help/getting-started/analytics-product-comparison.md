@@ -23,9 +23,9 @@ topic_v2:
     internal-label: Reporting
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: 86424aaa6a40c7d3fb4f8ae6559f9ec2dfa4c6dd
+source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
 workflow-type: tm+mt
-source-wordcount: '461'
+source-wordcount: '399'
 ht-degree: 43%
 ---
 
@@ -33,14 +33,14 @@ ht-degree: 43%
 
 Auf dieser Seite können Sie die Berichts- und Exportwerkzeuge von Customer Journey Analytics in Bezug auf wichtige Attribute vergleichen, um das richtige Tool für Ihre Analyse- oder Datenexportanforderungen auszuwählen.
 
-| Produktname und Hilfe-Link | [Analysis Workspace](/help/analysis-workspace/home.md) | [Report Builder](/help/report-builder/rb-overview.md) | [Vollständiger Tabellenexport](/help/analysis-workspace/export/export-cloud.md) | [Daten-Feeds](/help/components/exports/cja-data-feeds/data-feed-overview.md) | [APIs](https://developer.adobe.com/cja-apis/docs/) | MCP | BI-Erweiterung | Kollegin |
+| Produktname und Hilfe-Link | [Analysis Workspace](/help/analysis-workspace/home.md) | [Report Builder](/help/report-builder/rb-overview.md) | [Vollständiger Tabellenexport](/help/analysis-workspace/export/export-cloud.md) | [Daten-Feeds](/help/components/exports/cja-data-feeds/data-feed-overview.md) | [APIs](https://developer.adobe.com/cja-apis/docs/) | MCP | BI-Erweiterung | Coworker |
 |---|---|---|---|---|---|---|---|---|
 | **Zugriffsmethode** | Browser | Microsoft Excel | Browser | Über Browser einrichten | RESTful-API-Tools | MCP-kompatible Tools | BI-Tools | MCP-kompatible Tools |
 | **Datengranularität** | Aggregiert | Aggregiert | Aggregiert | Ereignis | Aggregiert | Aggregiert | Aggregiert | Aggregiert |
 | **ECID verfügbar** | Nein | Nein | Nein | Ja | Nein | Nein | Nein | Nein |
 | **Zeitstempel verfügbar** | Nein | Nein | Nein | Ja | Nein | Nein | Nein | Nein |
 | **Verarbeitungsstufe** | Vollständig verarbeitet | Vollständig verarbeitet, mit separatem Echtzeitbericht | Vollständig verarbeitet | Vollständig verarbeitet | Vollständig verarbeitet | Vollständig verarbeitet | Vollständig verarbeitet | Vollständig verarbeitet |
-| **Wo Bot-Filterung angewendet wird** | Innerhalb des [Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) und/oder innerhalb von [CJA](/help/data-views/derived-fields/derived-fields.md#simple-bot-detection) | Innerhalb des [Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) und/oder innerhalb von [CJA](/help/data-views/derived-fields/derived-fields.md#simple-bot-detection) | Innerhalb des [Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) und/oder innerhalb von [CJA](/help/data-views/derived-fields/derived-fields.md#simple-bot-detection) | Innerhalb des [Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) und/oder innerhalb von [CJA](/help/data-views/derived-fields/derived-fields.md#simple-bot-detection) |  |  | Innerhalb des [Datenstroms](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) und/oder innerhalb von [CJA](/help/data-views/derived-fields/derived-fields.md#simple-bot-detection) | |
+| **Wo die Bot-Filterung angewendet wird** <br> [Weitere Informationen](/help/data-views/create-dataview.md#segment-settings) | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht |
 | **Begrenzung der sichtbaren Zeilen (vor der Paginierung)** | 400 | 50,000 | Je nach Stufe ein Limit von 3 Millionen, 30 Millionen, 150 Millionen oder 300 Millionen | Abhängig von Stufe | 50,000 | 50,000 | 50,000 | 50,000 |
 | **Mehrere Datenansichten** | Ja, ein Projekt kann Daten aus mehreren Datenansichten enthalten | Ja, ein Projekt kann Daten aus mehreren Datenansichten enthalten | Nein, ein Export kann nur Daten aus einer Datenansicht enthalten | Nein, ein Export kann nur Daten aus einer Datenansicht enthalten | Nein, jede Abfrage kann nur auf eine Datenansicht verweisen | Nein, jede Abfrage kann nur auf eine Datenansicht verweisen | Nein, jede Abfrage kann nur auf eine Datenansicht verweisen | Ja, wenn vom Benutzer dazu aufgefordert |
 | **Anzahl der Dimensionsspalten** | Bis zu 5 | ? | Bis zu 10 | Unbegrenzt | Bis zu 5 | ? | ? | ? |

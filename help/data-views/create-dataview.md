@@ -41,10 +41,10 @@ topic_v2:
     internal-label: Governance
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: 06501e010875aa3838948e7b977f85b508f66299
+source-git-commit: bee7d50a93c222e945f8a5f9a30e50a410d3f1f2
 workflow-type: tm+mt
-source-wordcount: '3192'
-ht-degree: 76%
+source-wordcount: '3274'
+ht-degree: 74%
 ---
 # Erstellen oder Bearbeiten einer Datenansicht
 
@@ -53,7 +53,7 @@ Das Erstellen einer Datenansicht beinhaltet entweder das Erstellen von Metriken 
 
 >[!BEGINSHADEBOX]
 
-Unter ![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [Erstellen oder Bearbeiten einer Datenansicht](https://experienceleague.adobe.com/de/docs/customer-journey-analytics-learn/tutorials/data-views/overview-of-configuring-data-views-for-cja){target="_blank"} finden Sie ein Demovideo.
+Unter ![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [Erstellen oder Bearbeiten einer Datenansicht](https://experienceleague.adobe.com/en/docs/customer-journey-analytics-learn/tutorials/data-views/overview-of-configuring-data-views-for-cja){target="_blank"} finden Sie ein Demovideo.
 
 >[!ENDSHADEBOX]
 
@@ -68,12 +68,12 @@ So erstellen oder bearbeiten Sie eine Datenansicht:
 
 So konfigurieren Sie eine neue oder vorhandene Datenansicht:
 
-![Datenansicht mit separater Registerkarte „Container“ konfigurieren](assets/data-view-configure-containers.png)
+![Datenansicht mit separater Registerkarte für Container konfigurieren](assets/data-view-configure-containers.png)
 
 
 
 1. Wählen Sie die Registerkarte **[!UICONTROL Konfigurieren]** aus (sofern noch nicht aktiv).
-1. Geben Sie **[!UICONTROL Einstellungen]**, **[!UICONTROL Kompatibilität]**, **[!UICONTROL KI-]** und **[!UICONTROL Kalender]** Details an (siehe unten).
+1. Geben Sie Details für **[!UICONTROL Einstellungen]**, **[!UICONTROL Kompatibilität]**, **[!UICONTROL KI-Einstellungen]** und **[!UICONTROL Kalender]** an (siehe unten).
 1. Wählen Sie **[!UICONTROL Speichern und fortfahren]** aus, um mit der Konfiguration der neuen oder vorhandenen Datenansicht fortzufahren. Wählen Sie **[!UICONTROL Speichern]** aus, um die Konfiguration für die vorhandene Datenansicht zu speichern.
 
 
@@ -130,7 +130,7 @@ Dieser Abschnitt ist nur für Administratrierende sichtbar, denen Journey Optimi
 
 <!-- markdownlint-enable MD034 -->
 
-Wählen Sie **[!UICONTROL Für Data Insights Agent aktivieren]** aus, um die Datenansicht für die Data Insights Agent zu aktivieren. Data Insights Agent ist ein Agent für generative KI-Konversationen, mit dem Sie Ihre Daten schnell mit Textanfragen analysieren können. Der Agent erstellt relevante Visualisierungen in Analysis Workspace mithilfe von Komponenten aus Ihrer Datenansicht und unter Verwendung Ihrer tatsächlichen Daten.
+Select **[!UICONTROL Für Data Insights Agent aktivieren]**, um die Datenansicht für Data Insights Agent zu aktivieren. Data Insights Agent ist ein Agent für generative KI-Konversationen, mit dem Sie Ihre Daten schnell mit Textanfragen analysieren können. Der Agent erstellt relevante Visualisierungen in Analysis Workspace mithilfe von Komponenten aus Ihrer Datenansicht und unter Verwendung Ihrer tatsächlichen Daten.
 
 
 ### Kalender
@@ -140,10 +140,10 @@ Gibt das Kalenderformat an, dem die Datenansicht folgen soll. Sie können mehrer
 | Einstellung | Beschreibung |
 | --- | --- |
 | [!UICONTROL **Zeitzone**] | Wählen Sie die Zeitzone aus, in der Ihre Daten angezeigt werden sollen. Wenn Sie eine Zeitzone auswählen, die mit der Sommerzeit arbeitet, werden die Daten automatisch entsprechend angepasst. Im Frühling, wenn die Uhren eine Stunde vor gestellt werden, besteht eine Lücke von einer Stunde. Im Herbst, wenn die Uhren um eine Stunde zurückgestellt werden, wird während der Sommerzeitumstellung eine Stunde wiederholt. |
-| [!UICONTROL **Kalendertyp**] | Bestimmen Sie, wie die Wochen des Monats gruppiert werden <br>**gregorianisch:** Standardkalenderformat. Die Quartale sind nach Monat gruppiert.<br>**4-5-4 Einzelhandel:** Ein standardisierter 4-5-4 Einzelhandelskalender. Der erste und der letzte Monat des Quartals enthalten 4 Wochen, während der zweite Monat des Quartals 5 Wochen umfasst.<br>**Benutzerspezifisch (4-5-4):** Ähnlich wie der 4-5-4-Kalender, mit dem Unterschied, dass Sie den ersten Tag des Jahres und das Jahr auswählen können, in dem die „zusätzliche“ Woche liegt.<br>**Benutzerspezifisch (4-4-5):** Der erste und zweite Monat jedes Quartals enthalten 4 Wochen, während die letzte Woche jedes Quartals 5 Wochen umfasst.<br>**Benutzerspezifisch (5-4-4):** Der erste Monat jedes Quartals umfasst 5 Wochen, während der zweite und dritte Monat jedes Quartals 4 Wochen umfassen. |
+| [!UICONTROL **Kalendertyp**] | Bestimmen Sie, wie die Wochen des Monats gruppiert werden.<br>**Gregorianisch:** Standardkalenderformat. Die Quartale werden nach Monat gruppiert.<br>**4-5-4 Einzelhandel:** Ein standardisierter 4-5-4 Einzelhandelskalender. Der erste und der letzte Monat des Quartals enthalten 4 Wochen, während der zweite Monat des Quartals 5 Wochen umfasst.<br>**Benutzerspezifisch (4-5-4):** Ähnlich wie der 4-5-4-Kalender, mit dem Unterschied, dass Sie den ersten Tag des Jahres und das Jahr auswählen können, in dem die „zusätzliche“ Woche liegt.<br>**Benutzerspezifisch (4-4-5):** Der erste und zweite Monat jedes Quartals enthalten 4 Wochen, während die letzte Woche jedes Quartals 5 Wochen umfasst.<br>**Benutzerspezifisch (5-4-4):** Der erste Monat jedes Quartals umfasst 5 Wochen, während der zweite und dritte Monat jedes Quartals 4 Wochen umfassen. |
 | [!UICONTROL **Erster Monat des Jahres**] und [!UICONTROL **Erster Wochentag**] | Sichtbar für den gregorianischen Kalender. Geben Sie an, mit welchem Monat das Kalenderjahr beginnen soll und mit welchem Tag jede Woche beginnen soll. |
 | [!UICONTROL **Erster Tag des aktuellen Jahres**] | Für benutzerdefinierte Kalendertypen sichtbar. Geben Sie an, an welchem Tag des Jahres das aktuelle Jahr beginnen soll. Der Kalender formatiert automatisch den ersten Wochentag auf Grundlage dieses Werts. |
-| [!UICONTROL **Jahr mit „zusätzlicher“ Woche**] | Bei den meisten 364-tägigen Kalendern (52 Wochen mit jeweils 7 Tagen) sammeln sich jedes Jahr verbleibende Tage, bis sie eine zusätzliche Woche ausmachen. Diese zusätzliche Woche wird dann zum letzten Monat des Jahres hinzugefügt. Geben Sie an, zu welchem Jahr die zusätzliche Woche hinzugefügt werden soll.<br><br/>**Zusätzliche Wochen und Schaltjahre**<br/> Wenn Sie einen benutzerdefinierten **[!UICONTROL Kalendertyp]** (**[!UICONTROL Benutzerdefiniert (4-5-4)]**, **[!UICONTROL Benutzerdefiniert (4-4-5)]** oder **[!UICONTROL Benutzerdefiniert (5-4-4)]**) auswählen, werden jedes Jahr verbleibende Tage gesammelt, bis sich die Tage zu einer ganzen zusätzlichen Woche (7 Tage) addieren. Diese zusätzliche Woche wird zu dem Jahr hinzugefügt, das Sie unter **[!UICONTROL Jahr mit „zusätzlicher“ Woche]** auswählen.<br/><br/>Schaltjahre werden absichtlich nicht in **[!UICONTROL Jahr mit „zusätzlicher“ Woche]** angezeigt. Dennoch kann ein Schaltjahr 53 Wochen umfassen. Um zu erzwingen, dass ein Schaltjahr 53 Wochen umfasst, wählen Sie unter **[!UICONTROL Jahr mit „zusätzlicher“ Woche]** ein Nicht-Schaltjahr aus, um sicherzustellen, dass die kumulative Datumsverschiebung bis zu 7 Tage für Ihr Ziel-Schaltjahr ergibt. Beispiel: Um im Jahr 2024 53 Wochen zu haben, wählen Sie **[!UICONTROL 2019]** aus. Von 2019 bis 2024 beträgt die Datumsverschiebung insgesamt 7 Tage (2020 (+2), 2021 (+1), 2022 (+1), 2023 (+1) und 2024 (+2)), was 2024 zu einer 53. Woche führt.<br/><br/>Die Auswahl für **[!UICONTROL Erster Tag des laufenden Jahres]** wirkt sich darauf aus, wo die zusätzliche Woche landet. Bestätigen Sie Ihre Konfiguration mithilfe der Kalendervorschau. |
+| [!UICONTROL **Jahr mit „zusätzlicher“ Woche**] | Bei den meisten 364-tägigen Kalendern (52 Wochen mit jeweils 7 Tagen) sammeln sich jedes Jahr verbleibende Tage, bis sie eine zusätzliche Woche ausmachen. Diese zusätzliche Woche wird dann zum letzten Monat des Jahres hinzugefügt. Geben Sie an, zu welchem Jahr die zusätzliche Woche hinzugefügt werden soll.<br><br/>**Zusätzliche Wochen und Schaltjahre**<br/> Wenn Sie einen benutzerdefinierten **[!UICONTROL Kalendertyp]** (**[!UICONTROL Benutzerdefiniert (4-5-4)]**, **[!UICONTROL Benutzerdefiniert (4-4-5)]** oder **[!UICONTROL Benutzerdefiniert (5-4-4)]**) auswählen, werden jedes Jahr verbleibende Tage gesammelt, bis sich die Tage zu einer ganzen zusätzlichen Woche (7 Tage) addieren. Diese zusätzliche Woche wird zu dem Jahr hinzugefügt, das Sie unter **[!UICONTROL Jahr mit „zusätzlicher“ Woche]** auswählen.<br/><br/>Schaltjahre werden absichtlich nicht in **[!UICONTROL Jahr mit „zusätzlicher“ Woche]** angezeigt. Dennoch kann ein Schaltjahr 53 Wochen umfassen. Um zu erzwingen, dass ein Schaltjahr 53 Wochen umfasst, wählen Sie unter **[!UICONTROL Jahr mit „zusätzlicher“ Woche]** ein Nicht-Schaltjahr aus, um sicherzustellen, dass die kumulative Datumsverschiebung bis zu 7 Tage für Ihr Ziel-Schaltjahr ergibt. Beispiel: Um im Jahr 2024 53 Wochen zu haben, wählen Sie **[!UICONTROL 2019]** aus. Von 2019 bis 2024 beträgt die Datumsverschiebung insgesamt 7 Tage (2020 (+2), 2021 (+1), 2022 (+1), 2023 (+1) und 2024 (+2)), was 2024 zu einer 53. Woche führt.<br/><br/>Die Auswahl für **[!UICONTROL Erster Tag des aktuellen Jahres]** wirkt sich darauf aus, wo die zusätzliche Woche landet. Bestätigen Sie Ihre Konfiguration mithilfe der Kalendervorschau. |
 
 {style="table-layout:auto"}
 
@@ -172,50 +172,50 @@ Gibt den Namen der Container für die Datenansicht an. Container-Namen werden h�
 
 | Container-Name | Anzeigename (Standard) | Beschreibung |
 | --- | --- | --- |
-| globalAccount | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Global-Konto &#x200B;]** | Der [!UICONTROL Globales Konto]-Container enthält alle Sitzungen und Ereignisse für globale Konten innerhalb des angegebenen Zeitraums. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
+| globalAccount | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Globales Konto ]** | Der Container [!UICONTROL Globales Konto] enthält alle Sitzungen und Ereignisse für globale Konten innerhalb des angegebenen Zeitraums. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
 | Person | **[!UICONTROL Person]** | Der Container [!UICONTROL Person] enthält sämtliche Sitzungen und Ereignisse für Personen innerhalb des angegebenen Zeitrahmens. Wenn Ihr Unternehmen einen anderen Begriff verwendet (z. B. „Besucher“ oder „Benutzer“), können Sie den Container hier umbenennen. |
 | Sitzung | **[!UICONTROL Sitzung]** | Mit dem Sitzungs-Container können Seiteninteraktionen, Kampagnen oder Konversionen für eine bestimmte [!UICONTROL Sitzung] identifiziert werden. Sie können diesen Container in „Besuch“ oder einen anderen von Ihrem Unternehmen bevorzugten Begriff umbenennen. |
-| Opportunity | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Opportunity &#x200B;]** | Der Container [!UICONTROL Opportunity] enthält sämtliche Sitzungen und Ereignisse für Opportunitys innerhalb des angegebenen Zeitrahmens. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
-| Einkaufsgruppe | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Buying-Gruppe &#x200B;]** | Der Container [!UICONTROL Käufergruppe] enthält sämtliche Sitzungen und Ereignisse für Käufergruppen innerhalb des angegebenen Zeitrahmens. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
+| Opportunity | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Opportunity ]** | Der Container [!UICONTROL Opportunity] enthält sämtliche Sitzungen und Ereignisse für Opportunitys innerhalb des angegebenen Zeitrahmens. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
+| Einkaufsgruppe | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Einkaufsgruppe ]** | Der Container [!UICONTROL Käufergruppe] enthält sämtliche Sitzungen und Ereignisse für Käufergruppen innerhalb des angegebenen Zeitrahmens. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
 | event | **[!UICONTROL Ereignis]** | Der Container [!UICONTROL Ereignis] definiert einzelne Ereignisse in einem Datensatz. Wenn Ihr Unternehmen einen anderen Begriff verwendet (z. B. „Treffer“ oder „Seitenansichten“), können Sie den Container hier umbenennen. |
-| account | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Account &#x200B;]** | Der Container [!UICONTROL Konto] enthält sämtliche Sitzungen und Ereignisse für Konten innerhalb des angegebenen Zeitrahmens. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
+| account | [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}<br/>**[!UICONTROL Konto ]** | Der Container [!UICONTROL Konto] enthält sämtliche Sitzungen und Ereignisse für Konten innerhalb des angegebenen Zeitrahmens. Falls Ihre Organisation einen anderen Begriff verwendet, können Sie den Container hier umbenennen. |
 
 So benennen Sie System-Container um:
 
-1. Wählen Sie ![Bearbeiten](/help/assets/icons/Edit.svg) aus, um den **[!UICONTROL Anzeigenamen]** des Containers zu bearbeiten.
+1. Select ![Bearbeiten](/help/assets/icons/Edit.svg), um den **[!UICONTROL Anzeigenamen]** des Containers zu bearbeiten.
 1. Definieren Sie einen neuen Namen für den Container.
 1. Wählen Sie **[!UICONTROL Speichern]** aus.
 
 
 ### Benutzerdefinierte Container
 
-Sie fügen Ihrer Datenansicht benutzerdefinierte Container hinzu, damit Sie diese Container für die [&#x200B; von Unterereignissen &#x200B;](/help/components/segments/sub-event.md) können. Benutzerdefinierte Container können wie folgt definiert werden:
+Sie fügen Ihrer Datenansicht benutzerdefinierte Container hinzu, damit Sie diese Container für die [Analyse von Unterereignissen](/help/components/segments/sub-event.md) verwenden können. Benutzerdefinierte Container können wie folgt definiert werden:
 
-* Objekte oder Arrays, die in den Datensätzen verfügbar sind, die Teil der Verbindung sind. Zum Beispiel **[!UICONTROL productListItems]**, **[!UICONTROL content_assets]** oder **[!UICONTROL placeContext.activePOIs]**.
-* abgeleitete Felder, die mithilfe der Funktion [Aufspaltung“ ein &#x200B;](/help/data-views/derived-fields/derived-fields.md#split) zurückgeben
-* Datenansichtskomponenten, die so konfiguriert sind, dass sie ein Array unter Verwendung der Komponenteneinstellungen [Teilzeichenfolge](/help/data-views/component-settings/substring.md) mit der Option [Trennzeichen](/help/data-views/component-settings/substring.md#delimiter) zurückgeben.
+* Objekte oder Arrays, die in den Datensätzen verfügbar sind, die Teil der Verbindung sind. Beispiel: **[!UICONTROL productListItems]**, **[!UICONTROL content_assets]** oder **[!UICONTROL placeContext.activePOIs]**.
+* Abgeleitete Felder, die mithilfe der Funktion [Aufspaltung](/help/data-views/derived-fields/derived-fields.md#split) ein Array zurückgeben.
+* Datenansichtskomponenten, die so konfiguriert sind, dass sie ein Array unter Verwendung der Komponenteneinstellungen der [Teilzeichenfolge](/help/data-views/component-settings/substring.md) mit der Option [Trennzeichen](/help/data-views/component-settings/substring.md#delimiter) zurückgeben.
 
 Hinzufügen eines benutzerdefinierten Containers:
 
-1. Wählen Sie **[!UICONTROL Benutzerdefinierten Container hinzufügen]** aus.
+1. Select **[!UICONTROL Benutzerdefinierten Container hinzufügen]**.
 1. Im Dialogfeld **[!UICONTROL Container hinzufügen]**:
-   1. Wählen Sie einen Container aus dem Dropdown **[!UICONTROL Menü]** Container“ aus. Beispiel: **[!UICONTROL productListItems.productCategories]**. Nach der Auswahl werden aktualisierte Werte für **[!UICONTROL Schemapfad]** und **[!UICONTROL Schematyp]** angezeigt.
+   1. Select einen Container aus dem Dropdown-Menü **[!UICONTROL Container]**. Beispiel: **[!UICONTROL productListItems.productCategories]**. Nach der Auswahl werden aktualisierte Werte für den **[!UICONTROL Schemapfad]** und den **[!UICONTROL Schematyp]** angezeigt.
 
    1. Geben Sie einen **[!UICONTROL Anzeigenamen]** für den Container ein. Beispiel: `Product Categories`.
    1. Wählen Sie **[!UICONTROL Speichern]** aus.
 
 So bearbeiten Sie einen benutzerdefinierten Container:
 
-1. Wählen Sie ![Mehr](/help/assets/icons/More.svg) für den benutzerdefinierten Container in der Spalte **[!UICONTROL Anzeigename]** aus.
+1. Select ![Mehr](/help/assets/icons/More.svg) für den benutzerdefinierten Container in der Spalte **[!UICONTROL Anzeigename]**.
 1. Wählen Sie im Kontextmenü die Option ![Edit](/help/assets/icons/Edit.svg) **[!UICONTROL Bearbeiten]** aus.
 1. Im Dialogfeld **[!UICONTROL Container bearbeiten]**:
-   1. Ändern Sie **[!UICONTROL Container]** oder **[!UICONTROL Anzeigename]** oder beides.
+   1. **[!UICONTROL Container]** oder **[!UICONTROL Anzeigename]** oder beides ändern.
    1. Wählen Sie **[!UICONTROL Speichern]** aus.
 
 So löschen Sie einen benutzerdefinierten Container:
 
-1. Wählen Sie ![Mehr](/help/assets/icons/More.svg) für den benutzerdefinierten Container in der Spalte Anzeigename aus.
-1. Wählen Sie ![&#x200B; Kontextmenü &#x200B;](/help/assets/icons/Delete.svg)Löschen **[!UICONTROL Löschen]** aus.
+1. Select ![Mehr](/help/assets/icons/More.svg) für den benutzerdefinierten Container in der Spalte Anzeigename .
+1. Select ![Löschen](/help/assets/icons/Delete.svg) **[!UICONTROL Löschen]** aus dem Kontextmenü.
 
    >[!NOTE]
    >
@@ -224,9 +224,9 @@ So löschen Sie einen benutzerdefinierten Container:
 
 So ändern Sie die Liste der benutzerdefinierten Container:
 
-1. Wählen Sie ![ColumnSetting](/help/assets/icons/ColumnSetting.svg) aus.
+1. Select ![ColumnSetting](/help/assets/icons/ColumnSetting.svg).
 1. In **[!UICONTROL Tabelle anpassen]**:
-   1. Auswahl der anzuzeigenden Spalten.
+   1. Select : Die anzuzeigenden Spalten.
    1. Wählen Sie **[!UICONTROL Speichern]** aus.
 
 
@@ -242,12 +242,12 @@ Als Nächstes können Sie die Komponenten einer Datenansicht festlegen, d. h., 
 
    ![Registerkarte „Komponenten“](assets/dataview-components.png)
 
-   Links oben sehen Sie die [!UICONTROL Verbindung], die die Datensätze enthält, und unten ihre [!UICONTROL Schemafelder].  Alle Datenansichten enthalten Standardkomponenten wie Ereignisse, Personen, Sitzungsmetriken und Zeitdimensionen.<ul><li>Wenn Sie [benutzerdefinierte Container](#containers-1) definieren, werden Metriken automatisch als ![ShowAllLayer](/help/assets/icons/ShowAllLayer.svg) **[!UICONTROL _benutzerdefinierter Container-Name _Vorfälle]**&#x200B;hinzugefügt.</li><li>Das System wendet standardmäßig den Filter **[!UICONTROL wird nicht]**) an, sodass nur nicht veraltete Schemafelder angezeigt werden.</li></ul>
+   Links oben sehen Sie die [!UICONTROL Verbindung], die die Datensätze enthält, und unten ihre [!UICONTROL Schemafelder].  Alle Datenansichten enthalten Standardkomponenten wie Ereignisse, Personen, Sitzungsmetriken und Zeitdimensionen.<ul><li>Beim Definieren von [benutzerdefinierten Containern](#containers-1) werden Metriken automatisch als ![ShowAllLayer](/help/assets/icons/ShowAllLayer.svg) **[!UICONTROL _benutzerdefinierte Container-Namen _Vorfälle]**hinzugefügt.</li><li>Das System wendet den Filter **[!UICONTROL ist nicht veraltet]** standardmäßig an, sodass nur nicht veraltete Schemafelder angezeigt werden.</li></ul>
 
-1. Suchen Sie nach einem Schemafeld mit ![Suchsymbol](/help/assets/icons/Search.svg) **[!UICONTROL Suchschemafeldern]** oder suchen Sie ein Feld, indem Sie in eine der Datensatzsammlungen wechseln, z. B. ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL Ereignisdatensätze]** oder ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL Lookup-Datensätze]**. Für Ereignis-Datensätze sind separate Sammlungen für ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL XDM-]** und ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL Adhoc- und relationale Felder]** verfügbar.<br/>Alternativ können Sie ein abgeleitetes Feld mit ![Datensymbol](/help/assets/icons/Data.svg)**Abgeleitetes Feld erstellen**. Weitere Informationen finden Sie unter [Abgeleitete Felder](./derived-fields/derived-fields.md).
+1. Suchen Sie nach einem Schemafeld mit ![Suchsymbol](/help/assets/icons/Search.svg) **[!UICONTROL Suchschemafeldern]** oder suchen Sie ein Feld, indem Sie in eine der Datensatzsammlungen wechseln, z. B. ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL Ereignisdatensätze]** oder ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL Lookup-Datensätze]**. Für Ereignis-Datensätze sind separate Sammlungen für ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL XDM-Felder]** und ![Ordner](/help/assets/icons/Folder.svg) **[!UICONTROL Ad-hoc- und relationale Felder]** verfügbar.<br/>Alternativ können Sie ein abgeleitetes Feld mit dem ![Datensymbol](/help/assets/icons/Data.svg) **Abgeleitetes Feld erstellen**. Weitere Informationen finden Sie unter [Abgeleitete Felder](./derived-fields/derived-fields.md).
 
-1. Wenn Sie Ihr spezifisches Schemafeld gefunden oder Ihr abgeleitetes Feld definiert haben, ziehen Sie dieses Feld, z. B. ![Griffsymbol](/help/assets/icons/DragHandle.svg) **[!UICONTROL Seitenname]**, aus der linken Leiste in den Abschnitt **[!UICONTROL Metriken]** oder **[!UICONTROL Dimensionen]** unter **[!UICONTROL Eingeschlossene Komponenten]**.
-Sie können dasselbe Schemafeld mehrmals in die Bereiche „Dimensionen“ oder „Metriken“ ziehen und dieselbe Dimension bzw. Metrik auf unterschiedliche Weise konfigurieren. Erstellen Sie beispielsweise im Feld pageName `Product Pages` und `Error pages` Sie Dimensionen mithilfe verschiedener [Komponenteneinstellungen](component-settings/overview.md) auf der rechten Seite.
+1. Wenn Sie Ihr spezifisches Schemafeld gefunden oder Ihr abgeleitetes Feld definiert haben, ziehen Sie dieses Feld, z. B. das Symbol ![Bearbeiten](/help/assets/icons/DragHandle.svg) **[!UICONTROL Seitenname]**, aus der linken Leiste in den Abschnitt **[!UICONTROL Metriken]** oder **[!UICONTROL Dimensionen]** unter **[!UICONTROL Eingeschlossene Komponenten]**.
+Sie können dasselbe Schemafeld mehrmals in die Bereiche „Dimensionen“ oder „Metriken“ ziehen und dieselbe Dimension bzw. Metrik auf unterschiedliche Weise konfigurieren. Erstellen Sie beispielsweise im Feld pageName `Product Pages` und `Error pages` Dimensionen mit unterschiedlichen [Komponenteneinstellungen](component-settings/overview.md) auf der rechten Seite.
 Wenn Sie einen Ordner mit Schemafeldern aus der linken Leiste ziehen, werden die Felder in diesem Ordner automatisch in die passenden Abschnitte einsortiert. Zeichenfolgenfelder landen im Abschnitt [!UICONTROL Dimensionen] und numerische Schematypen landen im Abschnitt [!UICONTROL Metriken]. Sie können auch auf **[!UICONTROL Alle hinzufügen]** klicken. Dann werden alle Schemafelder in ihren jeweiligen Abschnitt eingefügt.
 
 1. Nachdem Sie eine Komponente ausgewählt haben, werden die Einstellungen auf der rechten Seite angezeigt.
@@ -269,7 +269,7 @@ Wenn Sie einen Ordner mit Schemafeldern aus der linken Leiste ziehen, werden die
 
 ### Duplizieren von Metriken oder Dimensionen
 
-Das Duplizieren von Metriken oder Dimensionen und das anschließende Ändern spezifischer Einstellungen ist eine effiziente Möglichkeit, mehrere Metriken oder Dimensionen aus einem einzelnen Schemafeld zu erstellen. Wählen Sie die Einstellung [!UICONTROL Duplizieren] unter dem Namen der Metrik oder Dimension oben rechts aus. Ändern Sie dann die neue Dimension oder Metrik und speichern Sie sie unter einem beschreibenderen Namen.
+Das Duplizieren von Metriken oder Dimensionen und das anschließende Ändern spezifischer Einstellungen ist eine effiziente Möglichkeit, mehrere Metriken oder Dimensionen aus einem einzelnen Schemafeld zu erstellen. Select : Die Einstellung [!UICONTROL Duplizieren] unter dem Namen der Metrik oder Dimension oben rechts. Ändern Sie dann die neue Dimension oder Metrik und speichern Sie sie unter einem beschreibenderen Namen.
 
 ### Filtern von Schemafeldern oder Datensätzen
 
@@ -279,7 +279,7 @@ Sie können ![Filtersymbol](/help/assets/icons/Filter.svg) Schemafelder in der l
 
 >[!TIP]
 >
->Wenn die Komponenten nicht ordnungsgemäß in Ihre Datenansicht geladen werden und eine Fehlermeldung angezeigt wird, finden Sie unter [&#x200B; von Berechtigungen &#x200B;](../troubleshooting/lack-of-permissions.md) eine Lösung.
+>Wenn die Komponenten nicht ordnungsgemäß in Ihre Datenansicht geladen werden und eine Fehlermeldung angezeigt wird, finden Sie unter [Fehlende Berechtigungen](../troubleshooting/lack-of-permissions.md) eine Lösung.
 
 
 ### Eingeschlossene Komponenten {#included-components}
@@ -329,7 +329,7 @@ Sie können ![Filtersymbol](/help/assets/icons/Filter.svg) Schemafelder in der l
 >additional-url="https://experienceleague.adobe.com/de/docs/experience-platform/data-governance/labels/overview" text="Überblick über Datennutzungs-Labels"
 
 
-Der Abschnitt **[!UICONTROL Enthaltene Komponenten]** enthält die Liste der **[!UICONTROL Metriken]** und **[!UICONTROL Dimensionen]** die Sie für die Datenansicht konfigurieren.
+Der Abschnitt **[!UICONTROL Enthaltene Komponenten]** enthält die Liste der **[!UICONTROL Metriken]** und **[!UICONTROL Dimensionen]**, die Sie für die Datenansicht konfigurieren.
 
 * Um nach Komponenten zu suchen, verwenden Sie ![Suche](/help/assets/icons/Search.svg) **[!UICONTROL _Komponenten suchen_]**.
 * Um die aufgelisteten enthaltenen Komponenten zu filtern, wählen Sie ![Filtern](/help/assets/icons/Filter.svg) aus.
@@ -340,8 +340,8 @@ Der Abschnitt **[!UICONTROL Enthaltene Komponenten]** enthält die Liste der **[
 
   * **[!UICONTROL Datentyp]** – Sie können einen oder mehrere der folgenden Datentypen auswählen: [!UICONTROL String], [!UICONTROL Integer], [!UICONTROL Short], [!UICONTROL Boolean], [!UICONTROL Double], [!UICONTROL Byte], [!UICONTROL Long], [!UICONTROL Date] oder [!UICONTROL Date-Time].
   * **[!UICONTROL Datensätze]** – Wählen Sie einen oder mehrere Datensätze aus.
-  * **[!UICONTROL Data Governance]**: Wählen Sie eine oder mehrere Kennzeichnungen aus den Unterkategorien [!UICONTROL Benutzerdefinierte Kennzeichnungen], [!UICONTROL Vertragskennzeichnungen], [!UICONTROL Identitätskennzeichnungen], [!UICONTROL Sensitivitätskennzeichnungen], [!UICONTROL Partner-Ökosystem] oder [!UICONTROL Richtlinien] aus.
-  * **[!UICONTROL Sonstige]** - Wählen Sie eine oder mehrere der folgenden Optionen aus:
+  * **[!UICONTROL Data Governance]**: Select verwendet mindestens eine Kennzeichnung aus den [!UICONTROL benutzerdefinierten Kennzeichnungen], [!UICONTROL Vertrags-Kennzeichnungen], [!UICONTROL Identitäts-Kennzeichnungen], [!UICONTROL Vertraulichkeitskennzeichnungen], [!UICONTROL Partner-Ökosystem] oder [!UICONTROL Richtlinien]-Unterkategorien.
+  * **[!UICONTROL Sonstige]** - Select Eine oder mehrere der folgenden Optionen:
 
     * [!UICONTROL Enthält Daten]
 
@@ -351,7 +351,7 @@ Der Abschnitt **[!UICONTROL Enthaltene Komponenten]** enthält die Liste der **[
 
     * [!UICONTROL Fehlende Beschreibung]
 
-      Verwenden Sie diese Option, um nur Komponenten anzuzeigen, die noch keine Beschreibung haben, z. B. bevor Sie [Beschreibungen generieren](/help/data-views/component-settings/overview.md) für mehrere Komponenten gleichzeitig verwenden.
+      Verwenden Sie diese Option, um nur Komponenten anzuzeigen, die noch keine Beschreibung haben, z. B. bevor Sie [Beschreibungen](/help/data-views/component-settings/overview.md) für mehrere Komponenten gleichzeitig generieren.
 
   Wählen Sie **[!UICONTROL Übernehmen]** aus, um die Filter anzuwenden.
 
@@ -363,7 +363,7 @@ Der Abschnitt **[!UICONTROL Enthaltene Komponenten]** enthält die Liste der **[
 
    ![Datenansichtseinstellungen](assets/dataview-settings.png)
 
-1. Konfigurieren Sie Segmente, die auf die gesamte Datenansicht angewendet werden sollen. Siehe [Einstellungen (Segmente)](#settings-filters) unten.
+1. Konfigurieren Sie Segmente, die auf die gesamte Datenansicht angewendet werden sollen. Siehe [Einstellungen (Segmente)](#segment-settings) unten.
 1. Konfigurieren Sie Sitzungs-Timeout und Metriken. Siehe [Sitzungseinstellungen](#session-settings) unten.
 
 1. Wählen Sie **[!UICONTROL Speichern und fortfahren]** aus, um mit der Konfiguration der neuen oder vorhandenen Datenansicht fortzufahren. Wählen Sie **[!UICONTROL Speichern]** aus, um die Konfiguration für die vorhandene Datenansicht zu speichern.
@@ -371,6 +371,8 @@ Der Abschnitt **[!UICONTROL Enthaltene Komponenten]** enthält die Liste der **[
 ### Einstellungen (Segmente) {#segment-settings}
 
 Sie können Segmente hinzufügen, die für eine gesamte Datenansicht gelten. Dieses Segment wird auf alle Berichte angewendet, die Sie in Workspace ausführen. Ziehen Sie ein Segment aus der Liste in das Feld **[!UICONTROL Segmente hinzufügen]** in der linken Leiste.
+
+Wenn Sie beispielsweise Daten über die Edge Network erfassen, wenn [Datenstrom-Bot-Erkennung](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) aktiviert ist, enthält jedes Ereignis einen Bot-Score von `0` bis `1` im Feld `botDetection.score`. Fügen Sie dieses Feld als Metrik zu Ihrer Datenansicht hinzu und erstellen Sie dann ein Segment, das Ereignisse ausschließt, bei denen diese Metrik größer oder gleich einem von Ihnen gewählten Schwellenwert ist. Fügen Sie dieses Segment hier hinzu, um Bot-Traffic aus jedem Bericht auszuschließen, der diese Datenansicht verwendet.
 
 ### Sitzungseinstellungen
 

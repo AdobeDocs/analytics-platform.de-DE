@@ -28,10 +28,10 @@ topic_v2:
     internal-label: Customer journeys
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: ff8dd2ce69882beaf23249929b0a3803dbec3550
+source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
 workflow-type: tm+mt
-source-wordcount: '1377'
-ht-degree: 95%
+source-wordcount: '1412'
+ht-degree: 90%
 ---
 # Hinzufügen von XDM-Datenerfassungslogik zum Tag {#upgrade-tag-xdm}
 
@@ -40,7 +40,7 @@ ht-degree: 95%
 >[!CONTEXTUALHELP]
 >id="cja-upgrade-tag-xdm"
 >title="Hinzufügen von XDM-Datenerfassungslogik zum Tag"
->abstract="Wenn das Loader-Tag auf Ihrer Site installiert ist, können Sie Regeln und Datenelemente hinzufügen, um ein XDM-Objekt zu füllen, das an Adobe gesendet werden soll. Adobe empfiehlt ein Lösungs-Design-Dokument, um die Konfiguration Ihrer Tags zu verfolgen.<br><br>Dieser Schritt ist sehr aufwändig, da er die Einrichtung der gesamten Analytics-Logik für Ihre Eigenschaft umfasst. Gehen Sie davon aus, dass es mindestens einen Monat dauern wird, die richtigen Tag-Regeln festzulegen, zu testen und auf Ihrer Site bereitzustellen."
+>abstract="Wenn das Loader-Tag auf Ihrer Site installiert ist, können Sie Regeln und Datenelemente hinzufügen, um ein XDM-Objekt zu füllen, das an Adobe gesendet werden soll. Adobe empfiehlt, ein Solution Design-Dokument zu pflegen, um nachzuverfolgen, wie Ihre Tags konfiguriert sind.<br><br>Dieser Schritt ist sehr aufwändig, da er die Einrichtung der gesamten Analytics-Logik für Ihre Eigenschaft umfasst. Gehen Sie davon aus, dass es mindestens einen Monat dauern wird, die richtigen Tag-Regeln festzulegen, zu testen und auf Ihrer Site bereitzustellen."
 
 <!-- markdownlint-enable MD034 -->
 
@@ -50,7 +50,7 @@ Nachdem Sie [das Tag erstellt und die Web SDK-Erweiterung hinzugefügt haben](/
 
 ## Konfigurieren von Datenelementen
 
-Datenelemente sind die Bausteine Ihres Datenwörterbuchs (oder Ihrer Data Map). Verwenden Sie Datenelemente zum Erfassen, Organisieren und Bereitstellen von Daten in Marketing- und Werbe-Tools. Datenelemente richten Sie in Ihren Tags ein, die aus Ihrer Datenschicht lesen und zur Bereitstellung von Daten in Adobe Experience Platform verwendet werden können. (Weitere Informationen zu Datenelementen finden Sie in der Tags-Dokumentation unter [Datenelemente](https://experienceleague.adobe.com/de/docs/experience-platform/tags/ui/data-elements).)
+Datenelemente sind die Bausteine Ihres Datenwörterbuchs (oder Ihrer Data Map). Verwenden Sie Datenelemente zum Erfassen, Organisieren und Bereitstellen von Daten in Marketing- und Werbe-Tools. Sie richten in Ihrem Tag Datenelemente ein, die aus Ihrer Datenschicht lesen und zur Bereitstellung von Daten in Adobe Experience Platform verwendet werden können. (Weitere Informationen zu Datenelementen finden Sie in der Tags-Dokumentation unter [Datenelemente](https://experienceleague.adobe.com/de/docs/experience-platform/tags/ui/data-elements).)
 
 In den folgenden Abschnitten werden empfohlene Datenelemente und andere gängige Datenelemente beschrieben, die Sie konfigurieren können.
 
@@ -58,7 +58,7 @@ Es gibt verschiedene Arten von Datenelementen. Ein häufig verwendetes Datenelem
 
 Nachdem Sie das Datenelement „Seitenname“ konfiguriert haben, können Sie zusätzliche Datenelemente für die spezifischen Daten konfigurieren, die Sie erfassen möchten.
 
-Wenn Sie alle gewünschten Datenelemente definiert haben, müssen Sie schließlich die Datenelemente dem zuvor erstellten [Schema](/help/getting-started/cja-upgrade/cja-upgrade-schema-create.md) zuweisen. Definieren Sie hierzu ein weiteres Datenelement, das Ihrem XDM-Schema entspricht.
+Wenn Sie alle gewünschten Datenelemente definiert haben, müssen Sie schließlich die Datenelemente dem zuvor erstellten [Schema](/help/getting-started/cja-upgrade/cja-upgrade-schema-create.md) zuweisen. Definieren Sie hierzu ein XDM-Datenelement, das eine Darstellung Ihres XDM-Schemas bereitstellt.
 
 <!-- Assigning data elements to an XDM object. All of the available XDM objects are based on the schema -->
 
@@ -72,7 +72,7 @@ Ein gängiges Datenelement, das für die meisten Organisationen verwendet werden
 
 So erstellen Sie ein Datenelement „Seitenname“:
 
-1. Melden Sie sich mit Ihren Adobe ID-Anmeldeinformationen bei experiencecloud.adobe.com an.
+1. Melden Sie sich mit Ihren Adobe ID-Anmeldedaten bei experience.adobe.com an.
 
 1. Navigieren Sie in Adobe Experience Platform zu **[!UICONTROL Datenerfassung]** > **[!UICONTROL Tags]**.
 
@@ -94,9 +94,7 @@ So erstellen Sie ein Datenelement „Seitenname“:
 
      ![Erstellen eines Datumselements mithilfe von Seiteninformationen](assets/create-dataelement-1.png)
 
-     Alternativ hätten Sie zum Definieren des Datenelements auch den Wert einer Variablen Ihrer Datenschicht, z. B. `pageName`, und ein Datenelement vom Typ [!UICONTROL JavaScript-Variable] verwenden können.
-
-     ![Erstellen eines Datenelements mit einer JavaScript-Variablen](assets/create-dataelement-2.png)
+     Wenn Ihre Site alternativ die [Adobe-Client-Datenschicht](https://experienceleague.adobe.com/en/docs/experience-platform/collection/acdl/overview) verwendet, hätten Sie stattdessen einen Wert aus der Datenschicht verwenden können. Installieren Sie die Adobe Client-Datenschichterweiterung und verwenden Sie dann das Datenelement [berechneter Status der Datenschicht](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/client-data-layer/data-element-types#computed-state) mit einem Pfad wie `page.name`.
 
 1. Wählen Sie **[!UICONTROL Speichern]** aus.
 
@@ -104,7 +102,7 @@ So erstellen Sie ein Datenelement „Seitenname“:
 
 ### Erstellen zusätzlicher Datenelemente
 
-Erstellen Sie ein Datenelement für jeden Datentyp, der erfasst werden soll. Verwenden Sie denselben Prozess, der unter [Datenelement „Seitenname“ beschrieben wird](#page-name-data-element) um jedes zusätzliche Datenelement zu erstellen.
+Erstellen Sie ein Datenelement für jeden Datentyp, der erfasst werden soll. Verwenden Sie denselben Prozess, der im Datenelement [Seitenname](#page-name-data-element) beschrieben ist, um jedes zusätzliche Datenelement zu erstellen.
 
 Die Datenelemente, die Sie erstellen, sollten ein entsprechendes Feld in Ihrem Schema aufweisen.
 
@@ -138,11 +136,11 @@ Nachdem Sie alle für die Implementierung Ihrer Organisation erforderlichen Date
 
 ### Datenelement „XDM-Objekt“
 
-Abschließend sollten Sie etwaige erstellte Datenelemente dem zuvor [definierten Schema](/help/getting-started/cja-upgrade/cja-upgrade-schema-create.md) zuordnen. Definieren Sie dazu ein Datenelement vom Typ „XDM-Objekt“, das Ihrem XDM-Schema entspricht.
+Abschließend sollten Sie etwaige erstellte Datenelemente dem zuvor [definierten Schema](/help/getting-started/cja-upgrade/cja-upgrade-schema-create.md) zuordnen. Definieren Sie dazu ein Datenelement vom Typ „XDM-Objekt“, das eine Darstellung Ihres XDM-Schemas bereitstellt.
 
 Gehen Sie folgendermaßen vor, um ein XDM-Objekt-Datenelement zu definieren:
 
-1. Melden Sie sich mit Ihren Adobe ID-Anmeldeinformationen bei experiencecloud.adobe.com an.
+1. Melden Sie sich mit Ihren Adobe ID-Anmeldedaten bei experience.adobe.com an.
 
 1. Navigieren Sie in Adobe Experience Platform zu **[!UICONTROL Datenerfassung]** > **[!UICONTROL Tags]**.
 
@@ -174,7 +172,7 @@ Gehen Sie folgendermaßen vor, um ein XDM-Objekt-Datenelement zu definieren:
 
 ## **Konfigurieren von Regeln**
 
-Tags in Adobe Experience Platform folgen einem regelbasierten System. Sie suchen nach Benutzerinteraktionen und zugehörigen Daten. Wenn die in Ihren Regeln formulierten Kriterien erfüllt sind, löst die Regel die jeweils definierte Erweiterung, das Skript oder den Client-seitigen Code aus. Sie können mithilfe von Regeln Daten (wie ein XDM-Objekt) unter Verwendung der der Adobe Experience Platform Web SDK-Erweiterung an Adobe Experience Platform senden.
+Tags in Adobe Experience Platform folgen einem regelbasierten System. Sie suchen nach Benutzerinteraktionen und zugehörigen Daten. Wenn die in Ihren Regeln formulierten Kriterien erfüllt sind, löst die Regel die jeweils definierte Erweiterung, das Skript oder den Client-seitigen Code aus. Sie können mithilfe von Regeln Daten (wie ein XDM-Objekt) mithilfe der Adobe Experience Platform Web SDK-Erweiterung an Adobe Experience Platform senden.
 
 Gehen Sie folgendermaßen vor, um eine Regel zu definieren:
 
@@ -186,7 +184,7 @@ Gehen Sie folgendermaßen vor, um eine Regel zu definieren:
 >
 >Weitere Informationen finden Sie unter [Regeln](https://experienceleague.adobe.com/docs/experience-platform/tags/ui/rules.html?lang=de).
 
-1. Melden Sie sich mit Ihren Adobe ID-Anmeldeinformationen bei experiencecloud.adobe.com an.
+1. Melden Sie sich mit Ihren Adobe ID-Anmeldedaten bei experience.adobe.com an.
 
 1. Navigieren Sie in Adobe Experience Platform zu **[!UICONTROL Datenerfassung]** > **[!UICONTROL Tags]**.
 
@@ -238,9 +236,9 @@ Nachdem Sie Datenelemente und Regeln definiert haben, müssen Sie Ihr Tag erstel
 
 Adobe Experience Platform-Tags unterstützen einfache bis komplexe Veröffentlichungs-Workflows, die auch Ihre Bereitstellung des Adobe Experience Platform Web SDK umfassen. Weitere Informationen finden Sie unter [Veröffentlichung – Überblick](https://experienceleague.adobe.com/docs/experience-platform/tags/publish/overview.html?lang=de).
 
-Gehen Sie folgendermaßen vor, um Ihr Tag zu erstellen und zu veröffentlichen:
+So erstellen und veröffentlichen Sie Ihr Tag:
 
-1. Melden Sie sich mit Ihren Adobe ID-Anmeldeinformationen bei experiencecloud.adobe.com an.
+1. Melden Sie sich mit Ihren Adobe ID-Anmeldedaten bei experience.adobe.com an.
 
 1. Navigieren Sie in Adobe Experience Platform zu **[!UICONTROL Datenerfassung]** > **[!UICONTROL Tags]**.
 
@@ -262,7 +260,7 @@ Gehen Sie folgendermaßen vor, um Ihr Tag zu erstellen und zu veröffentlichen:
 
 1. Wählen Sie **[!UICONTROL Speichern und in Entwicklung erstellen]** aus.
 
-   Ihr Tag wird gespeichert und für Ihre Entwicklungsumgebung erstellt. Ein grüner Punkt kennzeichnet eine erfolgreiche Erstellung Ihres Tags in Ihrer Entwicklungsumgebung.
+   Ihr Tag wird gespeichert und für Ihre Entwicklungsumgebung erstellt. Ein grüner Punkt kennzeichnet ein erfolgreiches Build Ihres Tags in Ihrer Entwicklungsumgebung.
 
 1. Sie können **[!UICONTROL ...]** auswählen, um die Bibliothek neu zu erstellen oder in eine Staging- oder Produktionsumgebung zu verschieben.
 
