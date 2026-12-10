@@ -506,7 +506,7 @@ Unten finden Sie ein Beispiel für die Verwendung der Feldergruppe „Konversati
 }
 ```
 
->Beispiel für ein [!TAB Antwortereignis]
+>[!TAB Beispiel für ein  Antwortereignis]
 
 ```json
 {
@@ -547,7 +547,7 @@ Unten finden Sie ein Beispiel für die Verwendung der Feldergruppe „Konversati
 }
 ```
 
->Beispiel für ein [!TAB Feedback-Ereignis]
+>[!TAB Beispiel für ein  Feedback-Ereignis]
 
 ```json
 {
