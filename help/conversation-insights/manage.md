@@ -13,7 +13,7 @@ feature_v2:
   - id: ae3aff40-b2f6-4df1-8c01-0b0720d1510f
     internal-label: AI Tools
   - id: d7a261eb-f9ac-4dd6-bd60-1637efcd3d36
-    internal-label: Conversation Insights (CJA)
+    internal-label: Conversation Insights
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
@@ -26,7 +26,7 @@ topic_v2:
     internal-label: Insights
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: 113a215e26092c65d6eaf2c321f60d3f3a5015b8
+source-git-commit: 90c5f500d78fb7a9ff92f33d6e5e7f7c1f1e5043
 workflow-type: tm+mt
 source-wordcount: '366'
 ht-degree: 6%
@@ -35,27 +35,27 @@ ht-degree: 6%
 
 {{release-limited-testing}}
 
-Nachdem Sie [Conversation Insights-Konfigurationen erstellt haben](/help/conversation-insights/configure.md) können Sie diese Konfigurationen anzeigen, bearbeiten oder löschen.
+Nachdem Sie [Conversation Insights-Konfigurationen erstellt haben](/help/conversation-insights/configure.md), können Sie diese Konfigurationen anzeigen, bearbeiten oder löschen.
 
 Nur Systemadministratoren können Conversation Insights-Konfigurationen verwalten.
 
-Weitere Informationen zu Conversation Insights finden Sie unter [Conversation Insights - Übersicht](/help/conversation-insights/overview.md).
+Weitere Informationen zu Konversationseinblicken finden Sie unter [Konversationseinblicke - Übersicht](/help/conversation-insights/overview.md).
 
 
 ## Anzeigen und Filtern vorhandener Konfigurationen
 
 So zeigen Sie Ihre vorhandenen Conversation Insights-Konfigurationen an:
 
-1. Wählen Sie in Customer Journey Analytics **[!UICONTROL Daten-Management]** > **[!UICONTROL Konversationseinblicke-Konfiguration]** aus.
+1. Wählen Sie in Customer Journey Analytics die Konfiguration **[!UICONTROL Daten-Management]** > **[!UICONTROL Konversationserkenntnisse]** aus.
 
-   ![Übersicht über Conversation Insights-Konfigurationen](assets/conversation-insights-configurations.png)
+   ![Übersicht über die Conversation Insights-Konfigurationen](assets/conversation-insights-configurations.png)
 
    Die folgenden Informationsspalten sind zu jeder Konfiguration verfügbar:
 
    * **[!UICONTROL Name]**: Der Name der Conversation Insights-Konfiguration.
    * **[!UICONTROL Erstellt von]**: Der Benutzer, der die Konfiguration erstellt hat.
 
-   * **[!UICONTROL Sandbox]**: Die Experience Platform-Sandbox mit dem Profildatensatz, den Sie Ihrer Verbindung hinzugefügt haben.
+   * **[!UICONTROL Sandbox]**: Die Experience Platform-Sandbox, die den Profildatensatz enthält, den Sie Ihrer Verbindung hinzugefügt haben.
 
    * **[!UICONTROL Verbindung]**: Die Verbindung, die Sie Ihrer Konfiguration hinzugefügt haben.
 
@@ -64,11 +64,11 @@ So zeigen Sie Ihre vorhandenen Conversation Insights-Konfigurationen an:
    * **[!UICONTROL Zuletzt geändert]**: Das Datum, an dem die Konfiguration zuletzt geändert wurde.
 
    * **[!UICONTROL Status]**: Der Status der Konfiguration. Mögliche Werte sind:
-     ![StatusGreen](/help/assets/icons/StatusGreen.svg) **[!UICONTROL Complete]**, ![StatusBlue](/help/assets/icons/StatusBlue.svg) **[!UICONTROL Pending]** oder ![](/help/assets/icons/StatusRed.svg) StatusRed **[!UICONTROL Failed]**.
+     ![StatusGreen](/help/assets/icons/StatusGreen.svg) **[!UICONTROL Abgeschlossen]**, ![StatusBlue](/help/assets/icons/StatusBlue.svg) **[!UICONTROL Ausstehend]**, oder ![StatusRed](/help/assets/icons/StatusRed.svg) **[!UICONTROL Fehlgeschlagen]**.
 
-   Um zu konfigurieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![ColumnSetting](/help/assets/icons/ColumnSetting.svg) aus. Wählen **[!UICONTROL Dialogfeld „Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Übernehmen]** aus.
+   Um zu konfigurieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![ColumnSetting](/help/assets/icons/ColumnSetting.svg) aus. Wählen Sie im Dialogfeld **[!UICONTROL Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Anwenden]**.
 
-1. (Optional) Um die Liste der Konfigurationen zu filtern, wählen ![Filtern](/help/assets/icons/Filter.svg) und dann nach einem der folgenden Kriterien filtern:
+1. (Optional) Um die Liste der Konfigurationen zu filtern, wählen Sie ![Filtern](/help/assets/icons/Filter.svg) und filtern Sie dann nach einem der folgenden Kriterien:
 
    * **[!UICONTROL Verbindung]**
 
@@ -91,11 +91,11 @@ So bearbeiten Sie eine vorhandene Conversation Insights-Konfiguration:
 
 1. Führen Sie einen der folgenden Schritte aus:
 
-   * Wählen Sie den Namen der Konfiguration aus, die Sie bearbeiten möchten.
-   * Aktivieren Sie das Kontrollkästchen neben der Konfiguration, die Sie bearbeiten möchten, und wählen Sie dann ![&#x200B; blaue Aktionsleiste &#x200B;](/help/assets/icons/Edit.svg)Bearbeiten **[!UICONTROL Bearbeiten]** aus.
-   * Wählen Sie ![Mehr](/help/assets/icons/More.svg) für die Konfiguration aus, die Sie bearbeiten möchten. Wählen Sie im Kontextmenü die Option ![Bearbeiten](/help/assets/icons/Edit.svg) **[!UICONTROL Bearbeiten]** aus.
+   * Select : Der Name der Konfiguration, die Sie bearbeiten möchten.
+   * Aktivieren Sie das Kontrollkästchen neben der Konfiguration, die Sie bearbeiten möchten, und wählen Sie dann ![Bearbeiten](/help/assets/icons/Edit.svg) **[!UICONTROL Bearbeiten]** in der blauen Aktionsleiste aus.
+   * Select ![More](/help/assets/icons/More.svg) für die Konfiguration, die Sie bearbeiten möchten. Wählen Sie im Kontextmenü ![Bearbeiten](/help/assets/icons/Edit.svg) **[!UICONTROL Bearbeiten]** aus.
 
-1. Verwenden Sie das [**[!UICONTROL Konfiguration / _Name der Konfiguration_]**](./configure.md), um Konversationseinblicke zu verwalten.
+1. Verwenden Sie das Dialogfeld [**[!UICONTROL Konfiguration / _Name der Konfiguration_]**](./configure.md), um Konversationseinblicke zu verwalten.
 
 ## Löschen einer Konfiguration
 
@@ -103,7 +103,7 @@ So löschen Sie eine vorhandene Conversation Insights-Konfiguration:
 
 1. Führen Sie einen der folgenden Schritte aus:
 
-   * Aktivieren Sie das Kontrollkästchen neben der Konfiguration, die Sie löschen möchten, und wählen Sie dann ![&#x200B; blaue Aktionsleiste &#x200B;](/help/assets/icons/Delete.svg)Löschen **&#x200B;**&#x200B;aus.
-   * Wählen Sie ![Mehr](/help/assets/icons/More.svg) für die Konfiguration aus, die Sie bearbeiten möchten. Wählen Sie im Kontextmenü die Option ![Löschen](/help/assets/icons/Delete.svg) **[!UICONTROL Löschen]** aus.
+   * Aktivieren Sie das Kontrollkästchen neben der Konfiguration, die Sie löschen möchten, und wählen Sie dann ![Löschen](/help/assets/icons/Delete.svg) **[!UICONTROL Löschen]** in der blauen Aktionsleiste aus.
+   * Select ![More](/help/assets/icons/More.svg) für die Konfiguration, die Sie bearbeiten möchten. Wählen Sie im Kontextmenü die Option ![Löschen](/help/assets/icons/Delete.svg) **[!UICONTROL Löschen]**.
 
-1. Wählen Sie im Dialogfeld **[!UICONTROL Konfiguration löschen]** die Option **[!UICONTROL Löschen]** aus, um die Konfiguration zu löschen. Wählen Sie zum Abbrechen **[!UICONTROL Abbrechen]** aus.
+1. Wählen Sie im Dialogfeld **[!UICONTROL Konfiguration löschen]** die Option **[!UICONTROL Löschen]**, um die Konfiguration zu löschen. Wählen Sie zum Abbrechen **[!UICONTROL Abbrechen]** aus.
