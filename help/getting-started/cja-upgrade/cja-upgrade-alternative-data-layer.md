@@ -96,7 +96,7 @@ Die wichtigsten Schritte zum Senden Ihrer gesamten Datenschicht an Customer Jour
 
 1. Konfigurieren Sie die Implementierung so, dass Daten zum gewünschten Zeitpunkt an Adobe gesendet werden, und konfigurieren Sie die JSON-Payload so, dass sie Ihre vollständige Datenschicht ist.
 
-   Wenn Ihre Website die Adobe-Client-Datenschicht verwendet, senden Sie den berechneten Status in das Objekt `data`. Siehe [Datenschicht für Zuordnung im Datenstrom senden](https://experienceleague.adobe.com/en/docs/experience-platform/collection/acdl/web-sdk#data).
+   Wenn Ihre Website die Adobe-Client-Datenschicht verwendet, senden Sie den berechneten Status in das Objekt `data`. Siehe [Datenschicht für Zuordnung im Datenstrom senden](https://experienceleague.adobe.com/de/docs/experience-platform/collection/acdl/web-sdk#data).
 
 1. Ordnen Sie jedes Datenschichtelement dem gewünschten XDM-Feld zu.
 

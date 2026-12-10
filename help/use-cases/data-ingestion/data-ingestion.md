@@ -55,7 +55,7 @@ Dieser Workflow nutzt den Analytics-Quell-Connector und variiert je nachdem, ob 
 
 ### Über Tags in Adobe Experience Platform (früher [!UICONTROL Launch] genannt)
 
-1. [Erstellen Sie eine Datenschicht](https://experienceleague.adobe.com/en/docs/analytics/implementation/prepare/data-layer), falls noch nicht geschehen. Eine Datenschicht ist eine JavaScript-Struktur auf Ihrer Site, die die in Ihrer Implementierung verwendeten Daten verfügbar macht. Sie ermöglicht eine bessere Kontrolle und einfachere Wartung Ihrer Implementierung. Adobe empfiehlt die [Adobe-Client-Datenschicht](https://experienceleague.adobe.com/en/docs/experience-platform/collection/acdl/overview).
+1. [Erstellen Sie eine Datenschicht](https://experienceleague.adobe.com/de/docs/analytics/implementation/prepare/data-layer), falls noch nicht geschehen. Eine Datenschicht ist eine JavaScript-Struktur auf Ihrer Site, die die in Ihrer Implementierung verwendeten Daten verfügbar macht. Sie ermöglicht eine bessere Kontrolle und einfachere Wartung Ihrer Implementierung. Adobe empfiehlt die [Adobe-Client-Datenschicht](https://experienceleague.adobe.com/de/docs/experience-platform/collection/acdl/overview).
 1. Verwenden Sie [Adobe Experience Platform-Tags](https://experienceleague.adobe.com/docs/analytics/implementation/launch/overview.html?lang=de), um Code für die Datenerfassung auf Ihrer Website zu implementieren, falls Sie das noch nicht getan haben. Mit dieser Tag-Management-Lösung können Sie Analytics-Code zusammen mit anderen Tagging-Anforderungen bereitstellen. Tags bieten Integrationen mit anderen Lösungen und Produkten und ermöglichen die Bereitstellung von benutzerdefiniertem Code. Alle diese Aufgaben können ausgeführt werden, ohne dass Entwicklerteams in Ihrer Organisation Code auf Ihrer Website aktualisieren müssen.
 1. Erstellen Sie einen [Adobe Analytics-Quellen-Connector](https://experienceleague.adobe.com/docs/experience-platform/sources/ui-tutorials/create/adobe-applications/analytics.html?lang=de) in Adobe Experience Platform. Dieser Quellen-Connector nimmt Ihre Analytics-Daten in Experience Platform in einem standardisierten Framework mit dem Namen [Experience-Datenmodell (XDM)-System](https://experienceleague.adobe.com/docs/experience-platform/xdm/home.html?lang=de) auf. Siehe auch [Verwenden von Report-Suite-Daten von Adobe Analytics in Customer Journey Analytics](/help/getting-started/aa-vs-cja/aa-data-in-cja.md).
 1. Verwenden Sie [Customer Journey Analytics](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-overview/cja-getting-started.html?lang=de), um eine oder mehrere Verbindungen und Datenansichten zu erstellen, die in Ihr kanalübergreifendes Reporting einfließen werden.
@@ -83,7 +83,7 @@ Adobe Experience Platform bringt Daten aus mehreren Quellen zusammen, um Markete
 
 ## Einbringen von Google Analytics-Daten zur Analyse in Customer Journey Analytics
 
-In diesem Tutorial finden Sie detaillierte Schritte, wie Sie [Daten von Google Analytics mit Customer Journey Analytics analysieren](https://experienceleague.adobe.com/docs/platform-learn/comprehensive-technical-tutorial-v22/module12/ex5.html).
+In diesem Tutorial finden Sie detaillierte Schritte, wie Sie [Daten von Google Analytics mit Customer Journey Analytics analysieren](https://experienceleague.adobe.com/docs/platform-learn/comprehensive-technical-tutorial-v22/module12/ex5.html?lang=de).
 
 ## Verwenden Sie die Bulk Data Insertion-API, um Daten in Analytics zu übertragen und dann über den Analytics-Quell-Connector in Experience Platform aufzunehmen
 

@@ -343,7 +343,7 @@ Gehen Sie folgendermaßen vor, um ein Datenelement für den Seitennamen zu defin
 
      ![Erstellen eines Datumselements mithilfe von Seiteninformationen](./assets/create-dataelement-1.png)
 
-     Wenn Ihre Site alternativ die [Adobe-Client-Datenschicht](https://experienceleague.adobe.com/en/docs/experience-platform/collection/acdl/overview) verwendet, hätten Sie stattdessen einen Wert aus der Datenschicht verwenden können. Installieren Sie die Adobe Client-Datenschichterweiterung und verwenden Sie dann das Datenelement [berechneter Status der Datenschicht](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/client-data-layer/data-element-types#computed-state) mit einem Pfad wie `page.name`.
+     Wenn Ihre Site alternativ die [Adobe-Client-Datenschicht](https://experienceleague.adobe.com/de/docs/experience-platform/collection/acdl/overview) verwendet, hätten Sie stattdessen einen Wert aus der Datenschicht verwenden können. Installieren Sie die Adobe Client-Datenschichterweiterung und verwenden Sie dann das Datenelement [berechneter Status der Datenschicht](https://experienceleague.adobe.com/de/docs/experience-platform/tags/extensions/client/client-data-layer/data-element-types#computed-state) mit einem Pfad wie `page.name`.
 
    - Wählen Sie **[!UICONTROL Speichern]** aus.
 
