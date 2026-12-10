@@ -13,7 +13,7 @@ feature_v2:
   - id: ae3aff40-b2f6-4df1-8c01-0b0720d1510f
     internal-label: AI Tools
   - id: d7a261eb-f9ac-4dd6-bd60-1637efcd3d36
-    internal-label: Conversation Insights (CJA)
+    internal-label: Conversation Insights
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
@@ -30,7 +30,7 @@ topic_v2:
     internal-label: Data collection
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 113a215e26092c65d6eaf2c321f60d3f3a5015b8
+source-git-commit: 90c5f500d78fb7a9ff92f33d6e5e7f7c1f1e5043
 workflow-type: tm+mt
 source-wordcount: '2563'
 ht-degree: 5%
@@ -51,13 +51,13 @@ Dieser Artikel dokumentiert die erforderlichen Implementierungsschritte.
 
 ## Schema und Datensätze
 
-Konfigurieren Sie Datensätze für die primären Konversationsereignisse: Aufforderung, Antwort, Feedback. Die Eingabeaufforderungen-, Antwort- und Feedback-Datensätze müssen das XDM-Erlebnisereignis-Basisschema mit der [Konversationsereignis-Feldergruppe](#conversation-event-field-group) erweitern und können optional die [Agenteninformations-Feldergruppe](#agentic-information-field-group) und andere [zusätzliche Feldergruppen](#additional-field-groups) enthalten.
+Konfigurieren Sie Datensätze für die primären Konversationsereignisse: Aufforderung, Antwort, Feedback. Die Eingabeaufforderungen-, Antwort- und Feedback-Datensätze müssen das XDM-Erlebnisereignis-Basisschema mit der [Feldergruppe „Konversationsereignis“](#conversation-event-field-group) erweitern und können optional die [Feldergruppe für Agenteninformationen](#agentic-information-field-group) und andere [zusätzliche Feldergruppen](#additional-field-groups) enthalten.
 
 Sie können separate Datensätze für Eingabeaufforderungen, Antworten und Feedback definieren oder Daten zu Datensätzen kombinieren. Verwenden Sie beispielsweise einen Datensatz für Eingabeaufforderungen und Antworten und einen anderen Datensatz für Feedback. Oder verwenden Sie einen separaten Datensatz für jeden Konversationsereignistyp, wie in [Funktionsweise](/help/conversation-insights/overview.md#how-it-works) dargestellt.
 
 Verwenden Sie zur Veranschaulichung Folgendes:
 
-* **Implementierung separater Datensätze**. Trennen Sie Datensätze für Eingabeaufforderung, Antwort und Feedback-Ereignisse. Folgen Sie diesem Implementierungsansatz, wenn Sie:
+* **Diskrete Datensatzimplementierung**. Trennen Sie Datensätze für Eingabeaufforderung, Antwort und Feedback-Ereignisse. Folgen Sie diesem Implementierungsansatz, wenn Sie:
 
   * Sie möchten einen geringeren Status bei Ihrer Client-Implementierung beibehalten.
   * Senden Sie sofortige Daten, unabhängig von einer verzögerten oder nicht vorhandenen Antwort.
@@ -77,15 +77,15 @@ Das Datensatzlayout und die Bereitstellung von Konversationsereignissen in diese
 
 ### Feldergruppe „Konversationsereignis“
 
-Die **[!UICONTROL Konversationsereignis]**-Feldergruppe ist eine erforderliche Feldergruppe und verwendet das `conversation`.
+Die Feldergruppe **[!UICONTROL Konversationsereignis]** ist eine erforderliche Feldergruppe und verwendet das Objekt `conversation`.
 
 Das Konversationsobjekt erfasst Daten für:
 
 #### Konversation
 
-Eine eindeutige `conversationID` identifiziert eine Konversation. Beispiel: `conversationID = "conv-001"`. Die `conversationID` ermöglicht es, alle verwandten Turns-Ereignisse in demselben Konversationserlebnis zu gruppieren.
+Eine eindeutige `conversationID` identifiziert eine Konversation. Beispiel: `conversationID = "conv-001"`. Mit `conversationID` können alle verwandten Turns-Ereignisse in dasselbe Konversationserlebnis gruppiert werden.
 
-Das Schema unterstützt auch `conversationName`. Ein für Menschen lesbarer Name, der den Gesamtkontext der Konversation beschreibt, z. B.: `France Geography Q&A`. Der Name der Konversation wird automatisch generiert, Sie können den generierten Namen jedoch aktualisieren. Der Name der Konversation wird auch mit `signals[].name` ausgefüllt. Adobe füllt die `conversationName` mit demselben Wert wie das Signal `signals[].name` = „title“. Sie können die `conversation.conversationName` für jeden Datensatz festlegen, den Sie ausfüllen, und den von Adobe bereitgestellten Wert überschreiben.
+Das Schema unterstützt auch `conversationName`. Ein für Menschen lesbarer Name, der den Gesamtkontext der Konversation beschreibt, z. B.: `France Geography Q&A`. Der Name der Konversation wird automatisch generiert, Sie können den generierten Namen jedoch aktualisieren. Der Name der Konversation wird ebenfalls mit `signals[].name` ausgefüllt. Adobe füllt `conversationName` mit demselben Wert wie das Signal `signals[].name` = „title“. Sie können `conversation.conversationName` für jeden Datensatz festlegen, den Sie ausfüllen, und den von Adobe bereitgestellten Wert überschreiben.
 
 #### abbiegen
 
@@ -96,14 +96,14 @@ Ein Zug ist ein Interaktionszyklus innerhalb eines Gesprächs.
 `conversationID = "conv-001"`
 `turnID = "turn-001"`
 
-Dieselben `conversationID` und `turnID` werden verwendet, um die Eingabeaufforderung, die Antwort und das Feedback zu korrelieren, die mit diesem Zug verbunden sind. Diese Korrelation funktioniert über Datensätze hinweg, die separat bereitgestellt werden oder in verschiedenen Datensätzen enden. Eine `turnId` muss nur innerhalb derselben Konversation eindeutig sein, kann jedoch in allen Konversationen wiederverwendet werden. Beispielsweise können Sie beide `turn-001` als `turnID` in Gesprächen mit `conversationID` `conv-001` und `conv-002` haben.
+Dieselben `conversationID` und `turnID` werden verwendet, um die Aufforderung, die Antwort und das Feedback zu korrelieren, die mit diesem Zug verbunden sind. Diese Korrelation funktioniert über Datensätze hinweg, die separat bereitgestellt werden oder in verschiedenen Datensätzen enden. Eine `turnId` muss nur innerhalb derselben Konversation eindeutig sein, kann aber in allen Konversationen wiederverwendet werden. Beispielsweise können Sie `turn-001` als `turnID` in Gesprächen mit `conversationID` `conv-001` und `conv-002` haben.
 
 
 #### Eingabeaufforderung
 
 Eine Eingabeaufforderung ist die Eingabe, die an den Agenten gesendet wird. In den meisten Kundenszenarien ist diese Eingabe die Frage, Anfrage, Anweisung oder Nachricht des Benutzers.
 
-In der Eingabeaufforderung wird die folgende Darstellung verwendet: `conversation.prompt`
+Die Eingabeaufforderung verwendet die folgende Darstellung: `conversation.prompt`
 
 Wichtige Eingabeaufforderungsfelder sind:
 
@@ -125,7 +125,7 @@ Eine Eingabeaufforderung kann mehrere Rohsegmente enthalten. Beispiel: Ein Benut
 
 Eine Antwort ist der Inhalt, der vom Agenten oder einer anderen antwortenden Partei zurückgegeben wird.
 
-`conversation.response` Ein eindeutiges `responseID` stellt die Antwort dar.
+`conversation.response` Eine eindeutige `responseID` stellt die Antwort dar.
 
 Wichtige Antwortfelder sind:
 
@@ -160,16 +160,16 @@ Beispiele:
 * `feedback.rating.classification`: `"Thumbs Up"`
 * `feedback.rating.reasons[]: ["Accurate", "Quick response"]`
 
-Der dokumentierte Bewertungsbereich reicht von `-1.0` bis `1.0`.
+Der dokumentierte Bewertungsbereich liegt zwischen `-1.0` und `1.0`.
 
-Ein Feedback-Ereignis kann als reines Feedback-Ereignis dargestellt werden, indem Folgendes verwendet wird: `eventType = "conversation.feedback"`.
+Ein Feedback-Ereignis kann als reines Feedback-Ereignis dargestellt werden, indem `eventType = "conversation.feedback"` verwendet wird.
 
-Wenn das Feedback für eine bestimmte Drehung gilt, bewahren Sie die entsprechenden `conversationID` und `turnID` auf, damit der Konversationsmischer das Feedback mit der relevanten Interaktion verknüpfen kann.
+Wenn das Feedback für einen bestimmten Zug gilt, bewahren Sie die entsprechenden `conversationID` und `turnID` auf, damit der Konversationsmischer das Feedback mit der relevanten Interaktion verknüpfen kann.
 
 
 #### Signal
 
-Ein Signal ist eine strukturierte analytische Beobachtung über Konversationsinhalte. Der [Signalextraktionsdienst](#signal-extraction) stellt vorkonfigurierte Signale bereit. Es ist keine Aktion erforderlich, um Signale bereitzustellen. Sie können jedoch Signale als Teil der Integration hinzufügen.
+Ein Signal ist eine strukturierte analytische Beobachtung über Konversationsinhalte. Der [Signalextraktions-Service](#signal-extraction) bietet vorkonfigurierte Signale. Es ist keine Aktion erforderlich, um Signale bereitzustellen. Sie können jedoch Signale als Teil der Integration hinzufügen.
 
 Ein Signal weist die folgenden Felder auf.
 
@@ -187,13 +187,13 @@ Ein Signal weist die folgenden Felder auf.
 | `metadata[]` | Optionale, vom Produzenten definierte Schlüssel/Wert-Metadaten. |
 
 
-Der Signalextraktions-Service füllt das `signals` für den Signaldatensatz.
+Der Signalextraktions-Service füllt das Objekt `signals` für den Signaldatensatz.
 
-Der vorherige `signals[].attributes.{subjects,intents,tones,sentiment}`-Container wird nicht mehr unterstützt.
+Der vorherige Container `signals[].attributes.{subjects,intents,tones,sentiment}` wird nicht mehr unterstützt.
 
 #### Typ der Quelle
 
-Sie müssen einen Wert für `source` für jedes `prompt`, `response` oder `feedback` Objekt in einem Ereignis festlegen. Jeder Wert ist zulässig. Verwenden Sie Werte, die Ihnen dabei helfen zu verstehen, woher Daten stammen. Beispiel:
+Sie müssen einen Wert für `source` für jedes `prompt`-, `response`- oder `feedback`-Objekt in einem Ereignis festlegen. Jeder Wert ist zulässig. Verwenden Sie Werte, die Ihnen dabei helfen zu verstehen, woher Daten stammen. Beispiel:
 
 | Wert | Beschreibung |
 |---|---|
@@ -205,7 +205,7 @@ Sie müssen einen Wert für `source` für jedes `prompt`, `response` oder `feedb
 
 #### Art des Zwecks (Rohtext)
 
-Sie müssen einen Wert für das `purpose`-Attribut für ein beliebiges Element des `raw`-Objekts in einem `prompt`-, `response`- oder `feedback`-Objekt festlegen. Jeder Zeichenfolgenwert ist zulässig. In diesem Feld wird unterschieden, was im Rohtext gespeichert wird. Die nützlichen Werte sind unten aufgeführt, andere Werte sind gleichermaßen gültig:
+Für jedes Element des `raw`-Objekts in einem `prompt`-, `response`- oder `feedback`-Objekt muss ein Wert für das `purpose`-Attribut festgelegt werden. Jeder Zeichenfolgenwert ist zulässig. In diesem Feld wird unterschieden, was im Rohtext gespeichert wird. Die nützlichen Werte sind unten aufgeführt, andere Werte sind gleichermaßen gültig:
 
 | Wert | Beschreibung |
 |---|---|
@@ -246,8 +246,8 @@ Unten finden Sie die vollständigen Details eines Konversationsobjekts.
 | `feedback.rating.score` | number | `1` | Numerischer Bewertungswert von `-1.0` bis `1.0`. |
 | `feedback.rating.classification` | string | `"Thumbs Up"` | Klassifizierung der Bewertung. |
 | `feedback.rating.reasons[]` | array | `["Accurate", "Quick response"]` | Array von Bewertungsgründen. |
-| `signals[]` | array | Siehe Signalobjekt unten | Abgeleitete Signale, die auf diesem Ereignis und der bisherigen Konversation basieren. Jeder Eintrag ist ein einzelnes benanntes Signal mit eigenem Umfang. |
-| `signals[].scope` | string | `"turn"` | Umfang der Eingänge, aus denen dieser Signalsatz abgeleitet wird (Kurve, Konversation bis dato, letzte n-Umdrehungen, Feedback). |
+| `signals[]` | array | Siehe Signalobjekt unten | Abgeleitete Signale, die auf diesem Ereignis und der bisherigen Konversation basieren. Jeder Eintrag ist ein einzelnes benanntes Signal mit einem eigenen Umfang. |
+| `signals[].scope` | string | `"turn"` | Umfang der Eingänge, aus denen dieser Signalsatz abgeleitet wird (Kurve, Konversation bis dato, letzte n-Windungen, Feedback). |
 | `signals[].attributes` | Objekt | Siehe Attribute unten | **Veraltet.** Container für Signalattribute. Jedes Attribut ist ein Objekt mit Werten darin. Damit soll der erwarteten Notwendigkeit Rechnung getragen werden, eine Population von ML/Agent-Informationen zu unterstützen, die zur Erzeugung des Signals verwendet werden. |
 | `signals[].attributes.subjects` | Objekt | Siehe Themen unten | **Veraltet.** Betreff-Container. |
 | `signals[].attributes.subjects.values[]` | array | Siehe Betreffwerte unten | **Veraltet.** Array von Betreffwerten. |
@@ -258,14 +258,14 @@ Unten finden Sie die vollständigen Details eines Konversationsobjekts.
 | `signals[].attributes.tones` | Objekt | Siehe Töne unten | **Veraltet.** Tonbehälter. |
 | `signals[].attributes.tones.values[]` | array | `["thrilled", "contemplative"]` | **Veraltet.** Aus der erfassten Eingabe abgeleitete Töne. |
 | `signals[].attributes.sentiment` | Objekt | Siehe Sentiment unten | **Veraltet.** Sentiment-Container |
-| `signals[].attributes.sentiment.value` | number | `0.71` | **Veraltet.** Score von `-1` (negativ) bis `1` (positiv) für Sentiment. |
+| `signals[].attributes.sentiment.value` | number | `0.71` | **Veraltet.** Wert von `-1` (negativ) bis `1` (positiv) für Sentiment. |
 | `signals[].name` | string | `"sentiment"` | **Neu** (ersetzt den veralteten `attributes`-Container). Kennung für dieses Signal, z. B. „Subjekte“, „Absichten“, „Töne“, &quot;Sentiment&quot; oder ein beliebiger Herstellername. Produzenten können neue Signaltypen ohne Schemaänderung hinzufügen. |
 | `signals[].type` | string | `"number"` | **Neu.** Datentyp der Werte dieses Signals (`string`, `number` oder `boolean`). Teilt Verbrauchern mit, welches eingegebene Wertfeld bei jedem Eintrag von `values[]` ausgefüllt wird. |
 | `signals[].values[]` | array | Siehe Objektwerte weiter unten | Ein oder mehrere Werte für dieses Signal. |
-| `signals[].values[].stringValue` | string | `"curious"` | Befüllt, wenn `type` Zeichenfolge ist. Kategorialer Wert wie Intent, Ton oder extrahierte Phrase/ |
-| `signals[].values[].numberValue` | number | `0.71` | Wird befüllt, wenn `type` Zahl ist. Zum Beispiel eine Sentiment-Bewertung von `-1` bis `1` oder eine Intensität/ |
-| `signals[].values[].booleanValue` | boolean | `true` | Befüllt, wenn `type` boolesch ist. Eine `true`/`false`-Markierung |
-| `signals[].values[].confidence` | number | `0.9` | **Neu.** Konfidenz, die der Hersteller diesem Wert von `0` bis `1` zuweist. |
+| `signals[].values[].stringValue` | string | `"curious"` | Ausgefüllt, wenn `type` eine Zeichenfolge ist. Kategorialer Wert wie Intent, Ton oder extrahierte Phrase/ |
+| `signals[].values[].numberValue` | number | `0.71` | Ausgefüllt, wenn `type` eine Zahl ist. Beispiel: eine Sentiment-Bewertung von `-1` bis `1` oder eine Intensität/ |
+| `signals[].values[].booleanValue` | boolean | `true` | Befüllt, wenn `type` boolesch ist. Eine `true`-/`false`-Markierung |
+| `signals[].values[].confidence` | number | `0.9` | **Neu.** Konfidenz, die der Hersteller diesem Wert zuweist, von `0` bis `1`. |
 | `signals[].values[].qualifiers[]` | array | `["important", "urgent"]` | Zusätzliche Deskriptoren für diesen Wert, ähnlich wie Keywords, aber aussagekräftiger/ |
 | `signals[].values[].metadata[]` | array | Siehe Parameter unten | **Neu.** Produzenten-definierte Metadaten für diesen Wert als Schlüssel/Wert-Paare, z. B. Kontext zu dem ML/Agent, der das Signal/die |
 
@@ -275,7 +275,7 @@ Unten finden Sie die vollständigen Details eines Konversationsobjekts.
 
 ### Agent-Informationsfeldgruppe
 
-Die Feldergruppe **[!UICONTROL Agenteninformationen]** ist eine optionale Feldergruppe und verwendet das `agenticExperience`. Erwägen Sie die Verwendung dieser Feldergruppe, wenn Sie agentische Informationen verfolgen möchten.
+Die Feldergruppe **[!UICONTROL Agenteninformationen]** ist eine optionale Feldergruppe und verwendet das Objekt `agenticExperience`. Erwägen Sie die Verwendung dieser Feldergruppe, wenn Sie agentische Informationen verfolgen möchten.
 
 +++ Details
 
@@ -287,31 +287,31 @@ Die Feldergruppe **[!UICONTROL Agenteninformationen]** ist eine optionale Felder
 | `environment` | string | `"prod"` | Umgebung, aus der dieses Ereignis stammt (dev, stage, prod) |
 | `mode` | string | `"release"` | Modus, in dem sich der Agent befindet (Test, Vorschau, Freigabe) |
 | `agents[]` | array | Siehe Agent-Objekt unten | Array der verwendeten Agenten |
-| `agents[].agentID` | string | `"agent-001"` | **Neu.** Eindeutige Kennung für den Agenten, referenziert durch `skills[].agentID` unten |
+| `agents[].agentID` | string | `"agent-001"` | **Neu.** Eindeutige Kennung für den Agenten, unten referenziert durch `skills[].agentID` |
 | `agents[].name` | string | `"Chatbot Assistant"` | Agent-Name |
 | `agents[].version` | string | `"2.1.3"` | Agent-Version |
 | `agents[].score` | number | `0.92` | Agent-Konfidenzwert in den zurückgegebenen Werten |
-| `agents[].skills[]` | array | Siehe Skill-Objekt unten | **Veraltet**. Verwenden Sie stattdessen das `skills[]`-Array der obersten Ebene unten, das die vollständige Liste der Qualifikationsaufrufe besitzt und jedes über `agentID` mit seinem Agenten verknüpft |
+| `agents[].skills[]` | array | Siehe Skill-Objekt unten | **Veraltet**. Verwenden Sie stattdessen das unten stehende `skills[]`-Array der obersten Ebene, das die vollständige Liste der Qualifikationsaufrufe besitzt und jedes über `agentID` mit seinem Agenten verknüpft. |
 | `agents[].skills[].name` | string | `"Intent Recognition"` | Qualifikationsname (veraltetes Array) |
 | `agents[].skills[].version` | string | `"1.0.0"` | SKILL version (veraltetes Array) |
 | `agents[].skills[].score` | number | `0.95` | SKILL Confidence Score (0-1) (veraltetes Array) |
 | `agents[].skills[].parameters[]` | array | Siehe Parameter unten | Parameter, die an die Qualifikation gesendet werden (Schlüssel-Wert-Paare) (veraltetes Array) |
 | `agents[].skills[].parameters[].key` | string | `"language"` | Parameterschlüssel |
 | `agents[].skills[].parameters[].value` | string | `"en-US"` | Parameterwert |
-| `skills[]` | array | Siehe SKILL Invocation-Objekt weiter unten | **Neu, experimentell.** Vollständige, sortierte Liste der Skill-Aufrufe für dieses Erlebnis für alle Agenten. Ersetzt das veraltete Array pro Agent `agents[].skills[]` |
+| `skills[]` | array | Siehe SKILL Invocation-Objekt weiter unten | **Neu, experimentell.** Vollständige, sortierte Liste der Skill-Aufrufe für dieses Erlebnis für alle Agenten. Ersetzt das veraltete pro Agent `agents[].skills[]`-Array. |
 | `skills[].skillID` | string | `"skill-intent-recognition"` | Kennung der Qualifikationsdefinition, die aufgerufen wurde |
 | `skills[].skillInvocationID` | string | `"inv-9f2a-001"` | Eindeutige Kennung für diesen individuellen SKILL-Aufruf, auch konsistent mit erneuten Sendungen. Deduplizierungsschlüssel beim Zusammenführen von Qualifikations-Arrays nachgelagert |
 | `skills[].name` | string | `"Intent Recognition"` | Name der aufgerufenen Kenntnisse |
 | `skills[].version` | string | `"1.0.0"` | Version der aufgerufenen Kenntnisse |
 | `skills[].agentID` | string | `"agent-001"` | Kennung des Agenten, der diese Qualifikation aufgerufen hat, korreliert mit `agents[].agentID`. Die Gruppierung wichtiger Konsumenten verwendet , um Fähigkeiten innerhalb eines Agenten zu sortieren, da Subagenten parallel ausgeführt werden |
-| `skills[].invocationSource` | string | `"main"` | Ob durch die Hauptagentenschleife (`main`) oder einen Subagenten (`subagent`) aufgerufen |
+| `skills[].invocationSource` | string | `"main"` | Ob durch die Hauptagentenschleife (`main`) oder durch einen Subagenten (`subagent`) aufgerufen |
 | `skills[].score` | number | `0.95` | Punktzahl, die sich aus dem Abgleichen der Qualifikation ergibt |
 | `skills[].failed` | boolean | `false` | Markierung, die angibt, dass die Ausführung der Qualifikation fehlgeschlagen ist |
-| `skills[].errorReason` | string | `"timeout"` | Grund für fehlgeschlagene Kenntnisse, wenn `failed` wahr ist |
-| `skills[].sequenceNumber` | Ganzzahl | `1` | Monoton steigender Index dieses Qualifikationsaufrufs innerhalb einer einzelnen Agentenausführung. Dieser Index ist nicht rundum global, da die Subagenten parallel laufen. Die Verbraucher bestellen nach `agentID`, dann `sequenceNumber`, dann `timestamp` als Tiebreak. Optional |
-| `skills[].timestamp` | Zeichenfolge (Datum-Uhrzeit) | `"2026-09-11T00:03:15Z"` | Zeitpunkt, zu dem die Qualifikation aufgerufen wurde, ISO 8601 UTC. Nach dem `sequenceNumber` verwendeter Bestellschlüssel. Die Hersteller sollten dies immer befüllen |
+| `skills[].errorReason` | string | `"timeout"` | Grund für fehlgeschlagene Kenntnisse, wenn `failed` „true“ ist |
+| `skills[].sequenceNumber` | Ganzzahl | `1` | Monoton steigender Index dieses Qualifikationsaufrufs innerhalb einer einzelnen Agentenausführung. Dieser Index ist nicht rundum global, da die Subagenten parallel laufen. Verbraucher bestellen nach `agentID`, dann `sequenceNumber`, dann `timestamp` als Tiebreak. Optional |
+| `skills[].timestamp` | Zeichenfolge (Datum-Uhrzeit) | `"2026-09-11T00:03:15Z"` | Zeitpunkt, zu dem die Kenntnis aufgerufen wurde, ISO 8601 UTC. Nach `sequenceNumber` verwendeter Bestellschlüssel. Die Hersteller sollten dies immer befüllen |
 | `skills[].skillSource` | string | `"inline"` | Wie die Qualifikationsdefinition an die Laufzeit übermittelt wurde: `inline` (inline in den Kontext geladen) oder `deferred` (bei Bedarf geladen) |
-| `skills[].executionContext` | string | `"inline"` | Wo die Qualifikation relativ zum aufrufenden Agenten ausgeführt wird: `inline` oder `forked` (läuft in einem gespaltenen Subagenten-Kontext) |
+| `skills[].executionContext` | string | `"inline"` | Die Ausführung der Kenntnis erfolgt relativ zum aufrufenden Agenten: `inline` oder `forked` (in einem abgespalteten Subagenten-Kontext) |
 | `skills[].reasoning.narration` | string | `"Recognized an intent to verify a geography fact"` | Eine natürliche Erklärung, warum diese Fähigkeit genannt wurde |
 | `skills[].parameters[]` | array | Siehe Parameter unten | An die Qualifikation übergebene Parameter |
 | `skills[].parameters[].key` | string | `"language"` | Parameterschlüssel |
@@ -325,15 +325,15 @@ Um Ereignisse zu implementieren, die die Feldgruppe Agenteninformationen mit Dat
 
   * Jeder Agent verfügt über eine eindeutige Kombination aus AgentID, Name und Version.
   * Agent-Scores werden zwischen `0.0` und `1.0` normalisiert.
-  * Verwenden Sie die `agentID`, um Agenten durch einen Aufruf der Kenntnisse zu referenzieren.
+  * Verwenden Sie die `agentID`, um Agenten durch Kompetenzaufruf zu referenzieren.
 
 * Aufruf von Skills
 
   * Geben Sie nur einen Eintrag pro Qualifikationsaufruf für alle Agenten aus, anstatt Kenntnisse unter jedem Agenten zu verschachteln.
   * Füllen Sie die skillInvocationID, damit nachgelagerte Zusammenfügungen doppelte erneut bereitgestellte Ereignisse entfernen können.
-  * Sorgfältige Bestellung der Verbraucher. Nach `agentID` gruppieren, dann nach `sequenceNumber` sortieren und dann auf `timestamp` zurückfallen. Die Sortierung ist erforderlich, da Subagenten parallel ausgeführt werden können
-  * Verwenden Sie `invocationSource` und `executionContext`, um zwischen Primär- und Subagenten-Fähigkeiten und Inline- und Gabelausführung zu unterscheiden.
-  * Verwenden Sie nicht das veraltete `agents[].skills[]`-Array. Wenn Sie das -Array in der Vergangenheit verwendet haben, behandeln Sie das -Array als schreibgeschütztes Objekt.
+  * Sorgfältige Bestellung der Verbraucher. Gruppieren nach `agentID`, dann Sortieren nach `sequenceNumber`, mit einem Fallback auf `timestamp`. Die Sortierung ist erforderlich, da Subagenten parallel ausgeführt werden können
+  * Verwenden Sie `invocationSource` und `executionContext`, um zwischen Primär- und Subagenten-Fertigkeiten sowie zwischen Inline- und Fork-Ausführung zu unterscheiden.
+  * Verwenden Sie nicht das veraltete Array `agents[].skills[]`. Wenn Sie das -Array in der Vergangenheit verwendet haben, behandeln Sie das -Array als schreibgeschütztes Objekt.
 
 * SKILL Parameters
 
@@ -442,14 +442,14 @@ Um Ereignisse zu implementieren, die die Feldgruppe Agenteninformationen mit Dat
 
 Sie können dem Schema, das Sie für Eingabeaufforderungen, Antworten und Feedback-Datensätze verwenden, optionale Feldergruppen hinzufügen. Beispiel:
 
-* **Web-**) Feldergruppe. Um Details der Web-Seite zu erfassen, in die die Konversation eingebettet wurde.
-* **Commerce-**: Feldergruppe. So erfassen Sie die Produktdetails des empfohlenen Produkts, das im Rahmen des Gesprächs erwähnt wird.
+* **Web-Details** Feldergruppe. Um Details der Web-Seite zu erfassen, in die die Konversation eingebettet wurde.
+* **Commerce-Details**-Feldergruppe. So erfassen Sie die Produktdetails des empfohlenen Produkts, das im Rahmen des Gesprächs erwähnt wird.
 
 Der Kunde ist für die Erstellung der Quell-Konversationsereignisse verantwortlich. Adobe führt eine Signalextraktion und Datenmischung durch. Der Kunde muss die Signalextraktions- oder Mischdienste nicht implementieren.
 
 ### Ereignistyp
 
-Für jedes Konversationsereignis müssen Sie einen der folgenden Werte für `eventType` (Zeichenfolge) festlegen:
+Für jedes Konversationsereignis muss einer der folgenden Werte für `eventType` (Zeichenfolge) festgelegt werden:
 
 | Wert | Erklärung |
 |---|---|
@@ -466,7 +466,7 @@ Unten finden Sie ein Beispiel für die Verwendung der Feldergruppe „Konversati
 
 >[!BEGINTABS]
 
->[!TAB Beispiel für ein Turn-Ereignis]
+>[!TAB Ereignisbeispiel drehen]
 
 ```json
 {
@@ -506,7 +506,7 @@ Unten finden Sie ein Beispiel für die Verwendung der Feldergruppe „Konversati
 }
 ```
 
->[!TAB Beispiel für ein Antwortereignis]
+>[!TAB Beispiel für ein  Antwortereignis]
 
 ```json
 {
@@ -547,7 +547,7 @@ Unten finden Sie ein Beispiel für die Verwendung der Feldergruppe „Konversati
 }
 ```
 
->[!TAB Beispiel für Feedback-]
+>[!TAB Beispiel für ein  Feedback-Ereignis]
 
 ```json
 {
@@ -580,7 +580,7 @@ Unten finden Sie ein Beispiel für die Verwendung der Feldergruppe „Konversati
 }
 ```
 
->[!TAB Beispiel für Produktempfehlungen]
+>[!TAB Ereignisbeispiel für Produktempfehlungen]
 
 ```json
 {
@@ -643,7 +643,7 @@ Ihr Agent-Programm oder Service sendet ein Ereignis so bald wie möglich. Stelle
 Diese Empfehlung impliziert Folgendes:
 
 * Eingabeaufforderungs-, Antwort- und Feedback-Objekte werden unabhängig voneinander ausgefüllt und sollten nicht gezwungen werden, Teil eines einzelnen Ereignisses zu sein.
-* Es werden mehrere Ereignisse mit demselben `conversationID` und denselben `turnID` über Datensätze hinweg erwartet.
+* Es werden mehrere Ereignisse mit demselben `conversationID` und `turnID` über Datensätze hinweg erwartet.
 
 ### Ereigniskorrelation
 
@@ -657,9 +657,9 @@ Die Agentenanwendung oder der Service muss stabile Kennungen für alle zugehöri
 | `timestamp` | Zeitpunkt, zu dem das Ereignis aufgetreten ist. |
 | `eventType` | Identifiziert den Typ des Konversationsereignisses. |
 
-* Für alle Ereignisse, die zur selben Konversation gehören, muss dieselbe `conversationID` verwendet werden.
+* Derselbe `conversationID` muss für alle Ereignisse verwendet werden, die zu derselben Konversation gehören.
 
-* Derselbe `turnID` muss für die Eingabeaufforderung, die Antwort und jedes Feedback verwendet werden, das mit derselben Runde verknüpft ist. In den Eingabeaufforderungen-, Antwort- und Feedback-Datensätzen können mehrere Ereignisse mit demselben `turnID` vorhanden sein.
+* Derselbe `turnID` muss für die Eingabeaufforderung, die Antwort und jedes Feedback verwendet werden, das mit derselben Runde verknüpft ist. In den Eingabeaufforderungen-, Antwort- und Feedback-Datensätzen können mehrere Ereignisse mit derselben `turnID` vorhanden sein.
 
 Die Agentanwendung oder der Service generiert IDs, die bei weiteren Zustellversuchen oder erneuten Sendungen stabil bleiben. Dies ermöglicht die nachgelagerte Verarbeitung, um Ereignisse korrekt zu verknüpfen und unbeabsichtigte doppelte Ereignisse zu vermeiden.
 
@@ -669,7 +669,7 @@ Die Signalextraktion erfolgt nach der Datenerfassung. Ihre Agentanwendung oder I
 
 ### Signalname
 
-Sie müssen einen Wert für `signals[].name` festlegen. Jeder Zeichenfolgenwert ist akzeptabel. Adobe füllt jedoch die folgenden Namen während des Signalextraktionsprozesses. Vermeiden Sie diese Werte für die `name` für alle Signale, die Sie senden, da diese Werte überschrieben werden.
+Sie müssen einen Wert für `signals[].name` festlegen. Jeder Zeichenfolgenwert ist akzeptabel. Adobe füllt jedoch die folgenden Namen während des Signalextraktionsprozesses. Diese Werte sollten für `name` nicht für von Ihnen gesendete Signale verwendet werden, da diese Werte überschrieben werden.
 
 * `intents`
 * `sentiment`
@@ -680,7 +680,7 @@ Sie müssen einen Wert für `signals[].name` festlegen. Jeder Zeichenfolgenwert 
 
 ### Signalumfang
 
-Jeder Zeichenfolgenwert ist akzeptabel. Adobe füllt jedoch während des Signalextraktionsprozesses die folgenden Bereiche. Vermeiden Sie diese Werte für die `scope` für alle Signale, die Sie senden, da diese Werte überschrieben werden.
+Jeder Zeichenfolgenwert ist akzeptabel. Adobe füllt jedoch während des Signalextraktionsprozesses die folgenden Bereiche. Diese Werte sollten für `scope` nicht für von Ihnen gesendete Signale verwendet werden, da diese Werte überschrieben werden.
 
 * `turn`
 * `feedback`
