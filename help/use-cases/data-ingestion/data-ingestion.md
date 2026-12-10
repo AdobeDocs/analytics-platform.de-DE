@@ -1,6 +1,6 @@
 ---
 title: Optionen zur Datenaufnahme für Customer Journey Analytics
-description: Hier erhalten Sie Informationen über die unterschiedlichen Arten der Datenaufnahme für Customer Journey Analytics
+description: Informieren Sie sich über die verschiedenen Möglichkeiten, Daten in Customer Journey Analytics aufzunehmen.
 exl-id: 4a47c587-f48e-4e29-b97f-00c7d7e6972c
 solution: Customer Journey Analytics
 feature: Use Cases
@@ -40,10 +40,10 @@ topic_v2:
     internal-label: Data management
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: cd12bd7f6943be6c58694af1374d32a1639d1578
+source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
 workflow-type: tm+mt
-source-wordcount: '827'
-ht-degree: 86%
+source-wordcount: '841'
+ht-degree: 80%
 ---
 # Optionen zur Datenaufnahme für Customer Journey Analytics
 
@@ -55,8 +55,8 @@ Dieser Workflow nutzt den Analytics-Quell-Connector und variiert je nachdem, ob 
 
 ### Über Tags in Adobe Experience Platform (früher [!UICONTROL Launch] genannt)
 
-1. [Erstellen Sie eine Datenschicht](https://experienceleague.adobe.com/docs/analytics/implementation/prepare/data-layer.html?lang=de), wenn Sie das noch nicht getan haben. Eine Datenschicht ist ein Framework von JavaScript-Objekten auf Ihrer Website, die alle in Ihrer Implementierung verwendeten Variablenwerte enthalten. Sie ermöglicht eine bessere Kontrolle und einfachere Wartung Ihrer Implementierung.
-1. Verwenden Sie [Adobe Experience Platform-Tags](https://experienceleague.adobe.com/docs/analytics/implementation/launch/overview.html?lang=de), um Code für die Datenerfassung auf Ihrer Website zu implementieren, falls Sie das noch nicht getan haben. Mit dieser Tag-Management-Lösung können Sie Analytics-Code zusammen mit anderen Tagging-Anforderungen bereitstellen. Tags bieten Integrationen mit anderen Lösungen und Produkten und ermöglicht die Bereitstellung von benutzerdefiniertem Code. Alle diese Aufgaben können ausgeführt werden, ohne dass Entwicklerteams in Ihrer Organisation Code auf Ihrer Website aktualisieren müssen.
+1. [Erstellen Sie eine Datenschicht](https://experienceleague.adobe.com/de/docs/analytics/implementation/prepare/data-layer), falls noch nicht geschehen. Eine Datenschicht ist eine JavaScript-Struktur auf Ihrer Site, die die in Ihrer Implementierung verwendeten Daten verfügbar macht. Sie ermöglicht eine bessere Kontrolle und einfachere Wartung Ihrer Implementierung. Adobe empfiehlt die [Adobe-Client-Datenschicht](https://experienceleague.adobe.com/de/docs/experience-platform/collection/acdl/overview).
+1. Verwenden Sie [Adobe Experience Platform-Tags](https://experienceleague.adobe.com/docs/analytics/implementation/launch/overview.html?lang=de), um Code für die Datenerfassung auf Ihrer Website zu implementieren, falls Sie das noch nicht getan haben. Mit dieser Tag-Management-Lösung können Sie Analytics-Code zusammen mit anderen Tagging-Anforderungen bereitstellen. Tags bieten Integrationen mit anderen Lösungen und Produkten und ermöglichen die Bereitstellung von benutzerdefiniertem Code. Alle diese Aufgaben können ausgeführt werden, ohne dass Entwicklerteams in Ihrer Organisation Code auf Ihrer Website aktualisieren müssen.
 1. Erstellen Sie einen [Adobe Analytics-Quellen-Connector](https://experienceleague.adobe.com/docs/experience-platform/sources/ui-tutorials/create/adobe-applications/analytics.html?lang=de) in Adobe Experience Platform. Dieser Quellen-Connector nimmt Ihre Analytics-Daten in Experience Platform in einem standardisierten Framework mit dem Namen [Experience-Datenmodell (XDM)-System](https://experienceleague.adobe.com/docs/experience-platform/xdm/home.html?lang=de) auf. Siehe auch [Verwenden von Report-Suite-Daten von Adobe Analytics in Customer Journey Analytics](/help/getting-started/aa-vs-cja/aa-data-in-cja.md).
 1. Verwenden Sie [Customer Journey Analytics](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-overview/cja-getting-started.html?lang=de), um eine oder mehrere Verbindungen und Datenansichten zu erstellen, die in Ihr kanalübergreifendes Reporting einfließen werden.
 
@@ -64,12 +64,12 @@ Dieser Workflow nutzt den Analytics-Quell-Connector und variiert je nachdem, ob 
 
 [Adobe Experience Platform Web SDK](https://experienceleague.adobe.com/docs/experience-platform/edge/home.html?lang=de) ist eine Client-seitige JavaScript-Bibliothek, die es Kunden von Adobe CX Enterprise ermöglicht, über Adobe Experience Platform Edge Network mit den verschiedenen Services in CX Enterprise zu interagieren.
 
-1. [Konfigurieren der Adobe Experience Platform Web SDK-Erweiterung in Tags](https://experienceleague.adobe.com/docs/experience-platform/tags/extensions/adobe/sdk/overview.html?lang=de) um Daten von Web-Eigenschaften über die Adobe Experience Platform Edge Network an CX Enterprise zu senden.
+1. [Konfigurieren Sie die Adobe Experience Platform Web SDK-Erweiterung in Tags](https://experienceleague.adobe.com/docs/experience-platform/tags/extensions/adobe/sdk/overview.html?lang=de), um Daten von Web-Eigenschaften über Adobe Experience Platform Edge Network an CX Enterprise zu senden.
 1. Verwenden Sie [Customer Journey Analytics](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-overview/cja-getting-started.html?lang=de), um eine oder mehrere [Verbindungen](/help/connections/create-connection.md) und [Datenansichten](/help/data-views/data-views.md) zu erstellen, die in Ihr kanalübergreifendes Reporting einfließen werden.
 
-## Daten mit Batch-Erfassung und Streaming-Aufnahme einlesen
+## Daten mit Batch-Aufnahme und Streaming-Aufnahme erfassen
 
-Adobe Experience Platform bringt Daten aus mehreren Quellen zusammen, um Marketern ein besseres Verständnis des Verhaltens ihrer Kunden zu ermöglichen. Datenerfassung in Adobe Experience Platform stellt die verschiedenen Methoden, mit denen Platform Daten aus den Quellen erfasst, sowie die Art und Weise dar, wie die Daten im Data Lake zur Verwendung durch nachgelagerte Platform-Dienste persistiert werden.
+Adobe Experience Platform bringt Daten aus mehreren Quellen zusammen, um Marketern ein besseres Verständnis des Verhaltens ihrer Kunden zu ermöglichen. Die Adobe Experience Platform-Datenaufnahme umfasst die verschiedenen Methoden, mit denen die Plattform Daten aus diesen Quellen aufnimmt, sowie die Art und Weise, wie diese Daten im Data Lake für die Nutzung durch nachgelagerte Plattform-Dienste gespeichert werden.
 
 ### Batch-Aufnahme
 

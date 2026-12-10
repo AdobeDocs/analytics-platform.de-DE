@@ -37,10 +37,10 @@ topic_v2:
     internal-label: Implementation
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: 06501e010875aa3838948e7b977f85b508f66299
+source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
 workflow-type: tm+mt
-source-wordcount: '10578'
-ht-degree: 98%
+source-wordcount: '10616'
+ht-degree: 97%
 ---
 # Abgeleitete Felder {#derived-fields}
 
@@ -393,6 +393,8 @@ Um die Vorlage zu verwenden, müssen Sie die richtigen Parameter für jede Funkt
 
 Diese Funktionsvorlage implementiert die leichte Bot-Identifizierung.
 
+Wenn Sie Daten über die Edge Network erfassen und die [Datenstrom-Bot-Erkennung](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) aktiviert ist, enthalten Ihre Ereignisse bereits einen Bot-Score, für den Sie direkt segmentieren können. Siehe [Einstellungen (Segmente)](/help/data-views/create-dataview.md#segment-settings).
+
 +++ Details
 
 {{select-package}}
@@ -724,7 +726,7 @@ Sie definieren ein abgeleitetes `Trip Duration (bucketed)`-Feld. Sie erstellen d
 
 ## Weitere Informationen {#casewhen-more-info}
 
-Customer Journey Analytics verwendet eine verschachtelte Container-Struktur, die nach dem [XDM](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/home) (Experience-Datenmodell) von Adobe Experience Platform modelliert ist. Weitere Hintergrundinformationen finden Sie unter [Container](../create-dataview.md#containers) und [Segment-Container](/help/components/segments/seg-overview.md#containers). Dieses Container-Modell ist zwar von Natur aus flexibel, weist aber einige Einschränkungen bei der Verwendung des Regel-Builders auf.
+Customer Journey Analytics verwendet eine verschachtelte Container-Struktur, die nach dem [XDM](https://experienceleague.adobe.com/docs/experience-platform/xdm/home.html?lang=de) (Experience-Datenmodell) von Adobe Experience Platform modelliert ist. Weitere Hintergrundinformationen finden Sie unter [Container](../create-dataview.md#containers) und [Segment-Container](/help/components/segments/seg-overview.md#containers). Dieses Container-Modell ist zwar von Natur aus flexibel, weist aber einige Einschränkungen bei der Verwendung des Regel-Builders auf.
 
 Customer Journey Analytics verwendet das folgende standardmäßige Container-Modell:
 

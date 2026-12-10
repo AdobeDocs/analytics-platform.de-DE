@@ -45,10 +45,10 @@ topic_v2:
     internal-label: Data management
   - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
     internal-label: Customer profiles
-source-git-commit: 06501e010875aa3838948e7b977f85b508f66299
+source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
 workflow-type: tm+mt
-source-wordcount: '3516'
-ht-degree: 83%
+source-wordcount: '3551'
+ht-degree: 81%
 ---
 # Aufnehmen von Daten über die Web-SDK
 
@@ -93,7 +93,7 @@ Gehen Sie folgendermaßen vor, um das Schema einzurichten:
 
 1. Wählen Sie **[!UICONTROL Schema erstellen]** aus.
 
-1. Im Schritt Klasse auswählen des Assistenten Schema erstellen :
+1. In Select ein Klassenschritt des Assistenten „Schema erstellen“:
 
    1. Wählen Sie **[!UICONTROL Erlebnisereignis]** aus.
 
@@ -317,7 +317,7 @@ Gehen Sie folgendermaßen vor, um die Adobe Experience Platform Web SDK-Erweiter
 
 Weitere Informationen finden Sie unter [Konfigurieren der Adobe Experience Platform Web SDK-Erweiterung](https://experienceleague.adobe.com/docs/experience-platform/tags/extensions/client/web-sdk/web-sdk-extension-configuration.html?lang=de).
 
-Die Web-SDK ruft die ECID von der Edge Network ab, sodass Sie die Tag[!UICONTROL Erweiterung „Experience Cloud ID Service] nicht zu Ihrer Eigenschaft hinzufügen müssen.
+Die Web-SDK ruft die ECID von der Edge Network ab. Daher müssen Sie die Tag-Erweiterung [!UICONTROL Experience Cloud-ID-Service] nicht zu Ihrer Eigenschaft hinzufügen.
 
 #### **Datenelemente**
 
@@ -343,9 +343,7 @@ Gehen Sie folgendermaßen vor, um ein Datenelement für den Seitennamen zu defin
 
      ![Erstellen eines Datumselements mithilfe von Seiteninformationen](./assets/create-dataelement-1.png)
 
-     Alternativ hätten Sie zum Definieren des Datenelements auch den Wert einer Variablen Ihrer Datenschicht, z. B. `pageName`, und ein Datenelement vom Typ [!UICONTROL JavaScript-Variable] verwenden können.
-
-     ![Erstellen eines Datenelements mit einer JavaScript-Variablen](./assets/create-dataelement-2.png)
+     Wenn Ihre Site alternativ die [Adobe-Client-Datenschicht](https://experienceleague.adobe.com/de/docs/experience-platform/collection/acdl/overview) verwendet, hätten Sie stattdessen einen Wert aus der Datenschicht verwenden können. Installieren Sie die Adobe Client-Datenschichterweiterung und verwenden Sie dann das Datenelement [berechneter Status der Datenschicht](https://experienceleague.adobe.com/de/docs/experience-platform/tags/extensions/client/client-data-layer/data-element-types#computed-state) mit einem Pfad wie `page.name`.
 
    - Wählen Sie **[!UICONTROL Speichern]** aus.
 
@@ -503,7 +501,7 @@ Mithilfe einer Verbindung können Sie Datensätze aus Adobe Experience Platform 
 
 Gehen Sie folgendermaßen vor, um eine Verbindung zu erstellen:
 
-1. Wählen Sie in der Benutzeroberfläche von Customer Journey Analytics **[!UICONTROL Verbindungen]**, optional unter **[!UICONTROL Datenverwaltung]** im oberen Menü aus.
+1. Wählen Sie in der Customer Journey Analytics-Benutzeroberfläche im oberen Menü **[!UICONTROL Verbindungen]**, optional unter **[!UICONTROL Daten-Management]**.
 
 2. Wählen Sie **[!UICONTROL Neue Verbindung erstellen]** aus.
 
@@ -549,7 +547,7 @@ Eine Datenansicht ist ein für Customer Journey Analytics spezifischer Container
 
 Gehen Sie folgendermaßen vor, um eine Datenansicht zu erstellen:
 
-1. Wählen Sie in der Customer Journey Analytics **[!UICONTROL Benutzeroberfläche im oberen Menü]** Datenansichten **[!UICONTROL optional unter Datenverwaltung]** aus.
+1. Wählen Sie in der Customer Journey Analytics-Benutzeroberfläche im oberen Menü **[!UICONTROL Datenansichten]**, optional unter **[!UICONTROL Daten-Management]**.
 
 2. Wählen Sie **[!UICONTROL Neue Datenansicht erstellen]**.
 
@@ -577,7 +575,7 @@ Gehen Sie folgendermaßen vor, um eine Datenansicht zu erstellen:
 
    Behalten Sie die Einstellungen bei und wählen Sie **[!UICONTROL Speichern und beenden]**.
 
-Weitere [&#x200B; dazu, wie Sie eine Datenansicht erstellen und bearbeiten, welche Komponenten in Ihrer Datenansicht verfügbar sind und wie Sie Segment](../data-views/data-views.md) und Sitzungseinstellungen verwenden, finden Sie unter Datenansichten - Übersicht .
+Weitere Informationen dazu, wie Sie eine Datenansicht erstellen und bearbeiten, welche Komponenten in Ihrer Datenansicht verfügbar sind und wie Sie Segment- und Sitzungseinstellungen verwenden, finden Sie unter [Datenansichten - Übersicht](../data-views/data-views.md).
 
 
 ## Einrichten eines Projekts
@@ -586,7 +584,7 @@ Analysis Workspace ist ein flexibles Browsertool, mit dem Sie schnell Analysen e
 
 Gehen Sie folgendermaßen vor, um ein Projekt zu erstellen:
 
-1. Wählen Sie in der Benutzeroberfläche von Customer Journey Analytics **[!UICONTROL Projekte]** im oberen Menü aus.
+1. Wählen Sie in der Customer Journey Analytics-Benutzeroberfläche im oberen Menü **[!UICONTROL Projekte]** aus.
 
 2. Wählen Sie **[!UICONTROL Projekte]** in der linken Navigation aus.
 
@@ -602,7 +600,7 @@ Gehen Sie folgendermaßen vor, um ein Projekt zu erstellen:
 
    ![Workspace – Datenansicht auswählen](./assets/cja-projects-3.png).
 
-5. Ziehen Sie zum Erstellen Ihres ersten Berichts Dimensionen und Metriken per Drag-and-Drop auf die [!UICONTROL Freiformtabelle] im [!UICONTROL Panel]. Ziehen Sie beispielsweise `Program Points Balance` und `Page View` als Metriken sowie `email` als Dimension auf die Tabelle, um einen kurzen Überblick über die Profile zu erhalten, die Ihre Website besucht haben und Mitglieder des Treueprogramms sind, mit dem Treuepunkte gesammelt werden.
+5. Ziehen Sie zum Erstellen Ihres ersten Berichts Dimensionen und Metriken per Drag-and-Drop in die [!UICONTROL Freiformtabelle] im [!UICONTROL Bedienfeld]. Ziehen Sie beispielsweise `Program Points Balance` und `Page View` als Metriken sowie `email` als Dimension auf die Tabelle, um einen kurzen Überblick über die Profile zu erhalten, die Ihre Website besucht haben und Mitglieder des Treueprogramms sind, mit dem Treuepunkte gesammelt werden.
 
    ![Analysis Workspace – erster Bericht](./assets/cja-projects-5.png)
 

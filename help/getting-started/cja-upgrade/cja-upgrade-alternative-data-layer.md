@@ -38,10 +38,10 @@ topic_v2:
     internal-label: Data collection
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 06501e010875aa3838948e7b977f85b508f66299
+source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
 workflow-type: tm+mt
-source-wordcount: '707'
-ht-degree: 54%
+source-wordcount: '744'
+ht-degree: 52%
 ---
 # Alternative zum Upgrade: Senden der Datenschicht an Customer Journey Analytics {#data-collection-data-layer}
 
@@ -80,13 +80,13 @@ Sie können Ihre gesamte Datenschicht an Customer Journey Analytics senden, anst
 
 ## Vor- und Nachteile
 
-Diese Methode schließt sich gegenseitig aus [unter Verwendung Ihrer AppMeasurement-Datenerfassungslogik mit Customer Journey Analytics](/help/getting-started/cja-upgrade/cja-upgrade-alternative-appmeasurement.md) da beide Methoden dieselbe Aufgabe erfüllen.
+Diese Methode schließt sich gegenseitig aus bei [Verwendung Ihrer AppMeasurement-Datenerfassungslogik mit Customer Journey Analytics](/help/getting-started/cja-upgrade/cja-upgrade-alternative-appmeasurement.md), da beide Methoden dieselbe Aufgabe ausführen.
 
 Die Verwendung dieser Upgrade-Alternative hat folgende Vor- und Nachteile:
 
 | Vorteile | Nachteile |
 |----------|---------|
-| <ul><li>**Bietet alle Vorteile des Hostings von Daten in Experience Edge Network**: <p>Dazu gehören:</p><ul><li>Reporting und Datenverfügbarkeit sind hochperformant, da Adobe Experience Platform zur Unterstützung von [Anwendungsfällen für die Echtzeit-Personalisierung](https://experienceleague.adobe.com/docs/experience-platform/destinations/ui/activate/configure-personalization-destinations.html?lang=de) entwickelt wurde</li><li>Konsolidieren Sie die Implementierung für die Adobe CX Enterprise-Datenerfassung zwischen anderen CX Enterprise-Produkten (AJO, RTCDP usw.)</li><li>Es besteht keine Abhängigkeit von der Adobe Analytics-Nomenklatur (Prop, eVar, Ereignis usw.)</li></ul><li>**Verwendet Ihre aktuelle Datenschichtlogik**: Diese Methode verwendet Ihre aktuelle Datenschichtlogik anstelle einer herkömmlichen Web-SDK-Implementierung. Dieser Ansatz erfordert zwar einige Konfigurationen, erfordert jedoch keine komplett neue Implementierung von Grund auf und erfordert kein Ausfüllen von Datenelementen oder Tag-Regeln. Damit können Sie Daten aus Ihrer Datenschicht XDM zuordnen, anstatt ein XDM-Objekt von Grund auf neu zu befüllen.</li></ul> | <ul><li>**Erfordert eine Zuordnung zum Senden von Daten an Platform**: Wenn Ihre Organisation für die Verwendung von Customer Journey Analytics bereit ist, müssen Sie Daten an einen Datensatz in Adobe Experience Platform senden. <p>Da Sie mit dieser Option Ihre gesamte Client-seitige Datenschicht in das Datenobjekt einfügen und an Adobe senden können, führt dies zu einer erheblichen Datenmenge, die Adobe nicht ohne weiteres interpretieren kann. Damit Adobe die Daten interpretieren kann, müssen Sie mithilfe der Datenstromzuordnung jedes einzelne Feld dem gewünschten XDM-Feld zuordnen.</p></li><li>**Starre Implementierung**: Die Implementierung ist auf das beschränkt, was die Datenschicht zum Zeitpunkt des Treffers bereitstellt. Dies mag für Organisationen mit grundlegenden Datenanforderungen akzeptabel sein, aber die meisten Organisationen sollten diese Art der starren Implementierung vermeiden und stattdessen eine flexiblere Implementierung wählen, die das Ausfüllen von Datenelementen ermöglicht.</li><li>**Zukünftige Änderungen sind schwieriger zu implementieren**: Jedes Feld, das Sie Ihren Daten später in der Zukunft hinzufügen, muss im Datenstrom XDM zugeordnet werden.</li></ul> |
+| <ul><li>**Bietet alle Vorteile des Hostings von Daten in Experience Edge Network**: <p>Dazu gehören:</p><ul><li>Reporting und Datenverfügbarkeit sind hochperformant, da Adobe Experience Platform zur Unterstützung von [Anwendungsfällen für die Echtzeit-Personalisierung](https://experienceleague.adobe.com/docs/experience-platform/destinations/ui/activate/configure-personalization-destinations.html?lang=de) entwickelt wurde</li><li>Konsolidieren Sie die Implementierung für die Adobe CX Enterprise-Datenerfassung zwischen anderen CX Enterprise-Produkten (AJO, RTCDP usw.)</li><li>Es besteht keine Abhängigkeit von der Adobe Analytics-Nomenklatur (Prop, eVar, Ereignis usw.)</li></ul><li>**Verwendet Ihre aktuelle Datenschichtlogik**: Diese Methode verwendet Ihre aktuelle Datenschichtlogik anstelle einer herkömmlichen Web SDK-Implementierung. Dieser Ansatz erfordert zwar einige Konfigurationen, erfordert jedoch keine komplett neue Implementierung von Grund auf und erfordert kein Ausfüllen von Datenelementen oder Tag-Regeln. Damit können Sie Daten aus Ihrer Datenschicht XDM zuordnen, anstatt ein XDM-Objekt von Grund auf neu zu befüllen.</li></ul> | <ul><li>**Erfordert eine Zuordnung zum Senden von Daten an Platform**: Wenn Ihre Organisation für die Verwendung von Customer Journey Analytics bereit ist, müssen Sie Daten an einen Datensatz in Adobe Experience Platform senden. <p>Da Sie mit dieser Option Ihre gesamte Client-seitige Datenschicht in das Datenobjekt einfügen und an Adobe senden können, führt dies zu einer erheblichen Datenmenge, die Adobe nicht ohne weiteres interpretieren kann. Damit Adobe die Daten interpretieren kann, müssen Sie mithilfe der Datenstromzuordnung jedes einzelne Feld dem gewünschten XDM-Feld zuordnen.</p></li><li>**Starre Implementierung**: Die Implementierung ist auf das beschränkt, was die Datenschicht zum Zeitpunkt des Treffers bereitstellt. Dies mag für Organisationen mit grundlegenden Datenanforderungen akzeptabel sein, aber die meisten Organisationen sollten diese Art der starren Implementierung vermeiden und stattdessen eine flexiblere Implementierung wählen, die das Ausfüllen von Datenelementen ermöglicht.</li><li>**Künftige Änderungen sind schwieriger zu implementieren**: Jedes Feld, das Sie Ihren Daten später in der Zukunft hinzufügen, muss XDM im Datenstrom zugeordnet werden.</li></ul> |
 
 {style="table-layout:auto"}
 
@@ -95,6 +95,8 @@ Die Verwendung dieser Upgrade-Alternative hat folgende Vor- und Nachteile:
 Die wichtigsten Schritte zum Senden Ihrer gesamten Datenschicht an Customer Journey Analytics sind:
 
 1. Konfigurieren Sie die Implementierung so, dass Daten zum gewünschten Zeitpunkt an Adobe gesendet werden, und konfigurieren Sie die JSON-Payload so, dass sie Ihre vollständige Datenschicht ist.
+
+   Wenn Ihre Website die Adobe-Client-Datenschicht verwendet, senden Sie den berechneten Status in das Objekt `data`. Siehe [Datenschicht für Zuordnung im Datenstrom senden](https://experienceleague.adobe.com/de/docs/experience-platform/collection/acdl/web-sdk#data).
 
 1. Ordnen Sie jedes Datenschichtelement dem gewünschten XDM-Feld zu.
 
