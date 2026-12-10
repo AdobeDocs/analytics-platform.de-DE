@@ -305,7 +305,7 @@ In diesem Fall wird die ursprüngliche Kampagne nur dann in der Daten-Feed-Ausga
 
 * Der Benutzer hat sich irgendwann im Verarbeitungsfenster **für die ursprüngliche Kampagne** qualifiziert.
 
-  Wenn sich der Benutzer vor 9 Tagen für die ursprüngliche Kampagne qualifiziert hat, wird die ursprüngliche Kampagne **&#x200B;**&#x200B;in den Daten-Feed aufgenommen. Wenn sich der Benutzer vor 45 Tagen qualifiziert hat, ist die ursprüngliche Kampagne **nicht enthalten**, da sie außerhalb des 30-tägigen Verarbeitungsfensters liegt.
+  Wenn sich der Benutzer vor 9 Tagen für die ursprüngliche Kampagne qualifiziert hat, wird die ursprüngliche Kampagne **** in den Daten-Feed aufgenommen. Wenn sich der Benutzer vor 45 Tagen qualifiziert hat, ist die ursprüngliche Kampagne **nicht enthalten**, da sie außerhalb des 30-tägigen Verarbeitungsfensters liegt.
 
 >[!ENDSHADEBOX]
 
