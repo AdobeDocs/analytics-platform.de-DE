@@ -69,13 +69,13 @@ Sie können bis zu 5 Dimensionsspalten in eine Freiformtabelle einbeziehen, soda
 
 [![Bild](assets/learn-more-button.svg)](/help/analysis-workspace/visualizations/freeform-table/freeform-table-multidimensions.md)
 
->[!TAB Zusammenfügen von Verbindungen]
+>[!TAB Zusammenfügen in Verbindungen]
 
 Sie können jetzt das Zusammenfügen von Ereignis-Datensätzen direkt in der Customer Journey Analytics Connections-Benutzeroberfläche konfigurieren und aktivieren.
 
 [![Bild](assets/learn-more-button.svg)](/help/stitching/use-stitching-ui.md)
 
-*Sie müssen mindestens über das Paket „Auswählen“ verfügen, um das Zusammenfügen zu aktivieren.*
+*Sie müssen mindestens über das Select-Paket verfügen, um das Zusammenfügen zu aktivieren.*
 
 
 >[!TAB Zielgruppenanalyse]
@@ -122,7 +122,7 @@ Lesen Sie zunächst das Material in den unten stehenden Links, um sich mit den F
     </td>
     <td>
     <a href="/help/data-ingestion/data-ingestion.md"><img src="./assets/data-ingestion.png"></a>
-    <div><strong>Aufnehmen und Verwenden von Daten</strong><br/> Erfahren Sie mehr über die Optionen, die Sie haben, um Daten in Experience Platform aufzunehmen und für Analysen und Berichte zu verwenden.</div>
+    <div><strong>Daten aufnehmen und verwenden</strong><br/>Erfahren Sie mehr über die Optionen, die zur Aufnahme von Daten in Experience Platform und deren Verwendung für Analysen und Berichte zur Verfügung stehen.</div>
     </td>
     <td>
     <a href="/help/guided-analysis/overview.md"><img src="./assets/product-analytics.png"></a>
@@ -188,7 +188,7 @@ Lernen Sie die Unterschiede zwischen Customer Journey Analytics und Adobe Analyt
 
 <table style="table-layout:fixed"><tr style="border: 0;">
 <td><strong>Customer Journey Analytics</strong><br/>
-<a href="https://experienceleague.adobe.com/de/docs/customer-journey-analytics-learn/tutorials/overview" target="_blank">Tutorials</a> - <a href="https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics.html" target="_blank">Customer Journey Analytics-Produktbeschreibung</a> - <a href="https://helpx.adobe.com/de/legal/product-descriptions/adobe-analytics-addon-customer-journey-analytics.html" target="_blank">Adobe Analytics (Customer Journey Analytics-Add-on)-Produktbeschreibung</a> - <a href="https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics-b2b.html" target="_blank">Customer Journey Analytics B2B edition-Produktbeschreibung</a> - <a href="https://developer.adobe.com/cja-apis/docs/" target="_blank">Customer Journey Analytics-APIs</a> - <a href="/help/analysis-workspace/coworker.md">Coworker</a>
+<a href="https://experienceleague.adobe.com/de/docs/customer-journey-analytics-learn/tutorials/overview" target="_blank">Tutorials</a> - <a href="https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics.html" target="_blank">Customer Journey Analytics-Produktbeschreibung</a> - <a href="https://helpx.adobe.com/de/legal/product-descriptions/adobe-analytics-addon-customer-journey-analytics.html" target="_blank">Adobe Analytics (Customer Journey Analytics-Add-on)-Produktbeschreibung</a> - <a href="https://helpx.adobe.com/de/legal/product-descriptions/customer-journey-analytics-b2b.html" target="_blank">Customer Journey Analytics B2B edition-Produktbeschreibung</a> - <a href="https://developer.adobe.com/cja-apis/docs/" target="_blank">Customer Journey Analytics-APIs</a> - <a href="/help/analysis-workspace/coworker.md">Mitarbeiter</a>
 </td>
 <td><strong>Datenaufnahme</strong><br/><a href="/help/data-ingestion/data-ingestion.md">Übersicht</a> - <a href="/help/data-ingestion/analytics.md">Analytics</a> - <a href="/help/data-ingestion/aepwebsdk.md">Web-SDK</a> - <a href="/help/data-ingestion/aepmobilesdk.md">Mobile SDK</a> - <a href="/help/data-ingestion/batch.md">Batch</a> - <a href="/help/data-ingestion/streaming.md">Streaming</a> - <a href="/help/data-ingestion/sources.md">Quellen</a> - <a href="/help/data-ingestion/serverapi.md">Server-API</a>
 </td>
@@ -197,4 +197,4 @@ Lernen Sie die Unterschiede zwischen Customer Journey Analytics und Adobe Analyt
 
 
 <table style="table-layout:auto" class="tablelayout-is-fixed"><tbody><tr style="border: 0;"><td><img src="./assets/newsletter.png"></td><td>
-<b>Bleiben Sie auf dem Laufenden, tragen Sie zur Community bei und gestalten Sie Ihr Customer Journey Analytics-Erlebnis</b><br>Besuchen Sie die Adobe Analytics-Community, um die Funktionalität mit Mitwirkenden zu besprechen. <a href="https://experienceleaguecommunities.adobe.com/t5/adobe-analytics/ct-p/adobe-analytics-community?profile.language=de">Werden Sie noch heute Teil der Community!</a></td></tr></tbody></table>
+<b>Bleiben Sie auf dem Laufenden, tragen Sie zur Community bei und verbessern Sie Ihre Customer Journey Analytics-Erfahrung!</b><br>Besuchen Sie die Adobe Analytics-Community, um die Funktionalität mit Mitwirkenden zu besprechen. <a href="https://experienceleaguecommunities.adobe.com/t5/adobe-analytics/ct-p/adobe-analytics-community?profile.language=de">Werden Sie noch heute Teil der Community!</a></td></tr></tbody></table>

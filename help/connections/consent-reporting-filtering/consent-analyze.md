@@ -34,11 +34,11 @@ ht-degree: 7%
 
 Sie können Daten zu Einverständnisrichtlinien aus Experience Platform-Profildatensätzen in eine Customer Journey Analytics-Verbindung aufnehmen.
 
-Nachdem Sie [Konfiguration für Einverständnisberichte und -filter erstellt &#x200B;](/help/connections/consent-reporting-filtering/consent-configure.md) das Reporting aktiviert haben, werden Einverständnisrichtlinien-Daten als neue Komponenten in den Datenansichten unter der konfigurierten Verbindung verfügbar. Sie können diese Komponenten überall in Analysis Workspace verwenden, wenn Sie Zugriff auf eine Datenansicht haben, in der sie vorhanden sind.
+Nachdem Sie [eine Konfiguration für Einverständnisberichte und -filter erstellt](/help/connections/consent-reporting-filtering/consent-configure.md) haben und das Reporting aktiviert haben, werden Einverständnisrichtlinien-Daten als neue Komponenten in den Datenansichten unter der konfigurierten Verbindung verfügbar. Sie können diese Komponenten überall in Analysis Workspace verwenden, wenn Sie Zugriff auf eine Datenansicht haben, in der sie vorhanden sind.
 
 ## Komponenten der Einverständnisrichtlinie
 
-Einverständnisberichte fügen den Datenansichten die folgenden Komponenten hinzu. Diese Komponenten lesen aus dem Feld `consentPoliciesIDMap` in Ihrem Profildatensatz, und Richtliniennamen und -beschreibungen stammen aus dem Einverständnisrichtlinien-Suchdatensatz.
+Einverständnisberichte fügen den Datenansichten die folgenden Komponenten hinzu. Diese Komponenten lesen aus dem Feld `consentPoliciesIDMap` in Ihrem Profildatensatz, und Richtliniennamen und Beschreibungen stammen aus dem Einverständnisrichtlinien-Lookup-Datensatz.
 
 ### Dimensionen
 
@@ -52,13 +52,13 @@ Einverständnisberichte fügen den Datenansichten die folgenden Komponenten hinz
 
 | Metrik | Beschreibung |
 |---------|----------|
-| **[!UICONTROL Besucher mit Einverständnis]** | Die Anzahl der Besucherinnen und Besucher, die einer Einverständnisrichtlinie entsprechen. |
+| **[!UICONTROL Besuchende mit Einverständnis]** | Die Anzahl der Besucherinnen und Besucher, die einer Einverständnisrichtlinie entsprechen. |
 | **[!UICONTROL Ereignisse mit Einverständnis]** | Die Anzahl der Ereignisse, die Besuchern zugeordnet sind, die einer Einverständnisrichtlinie entsprechen. |
 | **[!UICONTROL Eindeutige Einverständnisrichtlinien]** | Die Anzahl der verschiedenen Einverständnisrichtlinien, die im Reporting-Fenster dargestellt werden. |
 
 ### Abgeleitetes Feld
 
-Ein abgeleitetes Feld verweist auf das `consentPoliciesIDMap` Feld, um Einverständnisrichtlinien-IDs zu extrahieren. Sie können dieses abgeleitete Feld als Grundlage für zusätzliche einverständnisbasierte Dimensionen verwenden. Weitere Informationen zu abgeleiteten Feldern finden Sie unter [Abgeleitete Felder](/help/data-views/derived-fields/derived-fields.md).
+Ein abgeleitetes Feld verweist auf das Feld `consentPoliciesIDMap`, um Einverständnisrichtlinien-IDs zu extrahieren. Sie können dieses abgeleitete Feld als Grundlage für zusätzliche einverständnisbasierte Dimensionen verwenden. Weitere Informationen zu abgeleiteten Feldern finden Sie unter [Abgeleitete Felder](/help/data-views/derived-fields/derived-fields.md).
 
 ## Verwenden von Einverständnisrichtlinien-Komponenten in Analysis Workspace
 
@@ -66,9 +66,9 @@ So berichten Sie über die Zugehörigkeit zu einer Einverständnisrichtlinie:
 
 1. Öffnen Sie in Analysis Workspace ein Projekt, das eine Datenansicht verwendet, die für das Einverständnisbericht konfiguriert ist.
 
-1. Ziehen Sie im Bedienfeld Komponenten eine Einverständnisrichtlinien-Dimension wie **[!UICONTROL Richtlinienname]** in eine Freiformtabelle.
+1. Ziehen Sie im Bedienfeld „Komponenten“ eine Dimension der Einverständnisrichtlinie, z. B. **[!UICONTROL Richtlinienname]**, in eine Freiformtabelle.
 
-1. Fügen Sie der Tabelle eine Einverständnismetrik wie **[!UICONTROL Besucher mit]**&quot; hinzu.
+1. Fügen Sie der Tabelle eine Einverständnismetrik hinzu, z. B. **[!UICONTROL Besucher mit Einverständnis]**.
 
 1. Schlüsseln Sie die Ergebnisse nach einer anderen Dimension auf, z. B. Seite oder Kanal, um zu verstehen, wie sich einvernehmliche Besucherinnen und Besucher verhalten.
 
@@ -76,4 +76,4 @@ So berichten Sie über die Zugehörigkeit zu einer Einverständnisrichtlinie:
 
 Wenn eine Datenansicht für das Einverständnis-Reporting konfiguriert ist, stellt Customer Journey Analytics automatisch eine Vorlage für die Analyse von Einverständnisrichtlinien in Analysis Workspace zur Verfügung. Diese Vorlage bietet einen Ausgangspunkt für Berichte zur Mitgliedschaft in der Einverständnisrichtlinie für Besucher.
 
-Informationen zum Zugriff auf Vorlagen finden Sie unter [Zugriff auf Vorlagen und deren Ausführung](/help/analysis-workspace/templates/use-templates.md#access-and-run-a-template).
+Informationen zum Zugriff auf Vorlagen finden Sie unter [Zugriff auf und Ausführen einer Vorlage](/help/analysis-workspace/templates/use-templates.md#access-and-run-a-template).

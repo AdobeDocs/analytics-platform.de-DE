@@ -34,7 +34,7 @@ Alle sechs Zusammenfassungsdatensätze werden standardmäßig erstellt. Ob jeder
 In der folgenden Tabelle finden Sie eine Übersicht über die Zusammenfassungsdatensätze mit den folgenden Informationen:
 
 * Name des Zusammenfassungsdatensatzes, Komponenten-Suffix, Entität (und Aufschlüsselungen).
-* Welche Datensätze werden für ![&#x200B; folgenden Netzwerke ausgefüllt &#x200B;](/help/assets/icons2/Checkmark.svg)Häkchen):
+* Welche Datensätze werden befüllt ![Häkchen](/help/assets/icons2/Checkmark.svg) für die folgenden Netzwerke:
   * ![MetaSolid](/help/assets/icons2/MetaSolid.svg) Meta
   * ![GoogleAdsMulti](/help/assets/icons2/GoogleAdsMulti.svg) Google
   * ![PinterestMulti](/help/assets/icons2/PinterestMulti.svg) Pinterest
@@ -49,14 +49,14 @@ In der folgenden Tabelle finden Sie eine Übersicht über die Zusammenfassungsda
 
 * Was jede Zeile in einem Zusammenfassungsdatensatz darstellt.
 
-| Zusammenfassung Datensatz <br/>`Component suffix`<br/>*Entität (Aufschlüsselungen)* | ![MetaMulti](/help/assets/icons2/MetaSolid.svg) | ![GoogleAdsMulti](/help/assets/icons2/GoogleAdsMulti.svg) | ![PinterestMulti](/help/assets/icons2/PinterestMulti.svg) | ![Snapchat](/help/assets/icons2/Snapchat.svg) | ![TikTok](/help/assets/icons2/TikTok.svg) | Jede Zeile stellt Folgendes dar |
+| Zusammenfassungsdatensatz <br/>`Component suffix`<br/>*Entität (Aufschlüsselungen)* | ![MetaMulti](/help/assets/icons2/MetaSolid.svg) | ![GoogleAdsMulti](/help/assets/icons2/GoogleAdsMulti.svg) | ![PinterestMulti](/help/assets/icons2/PinterestMulti.svg) | ![Snapchat](/help/assets/icons2/Snapchat.svg) | ![TikTok](/help/assets/icons2/TikTok.svg) | Jede Zeile stellt Folgendes dar |
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | **Anzeigenzusammenfassung**<br/>`\| Ad Summary`<br/>* Anzeige (keine)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Die tägliche Leistung einer Anzeige ohne demografische oder geografische Aufschlüsselungen. |
-| **Demo hinzufügen**<br/> `ad.demographics`<br/>`\| Ad Demo`<br/>*Anzeige (Alter, Geschlecht)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Die tägliche Leistung einer Anzeige <br/> nach Alter und Geschlecht. |
-| **Anzeige Geo**<br/>`\| Ad Geo`<br/>* Anzeige (Land, Region)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Die tägliche Leistung einer Anzeige <br/> nach Land und Region. |
-| **Erlebnisplatzierung**<br/>`\| Experience Placement`<br/>* Erlebnis (Plattform, Position)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Tägliche Leistung, <br/> mit dem kreativen Erlebnis einer Anzeige verbunden ist<br/> aufgeschlüsselt nach Plattform und Position. |
-| **Asset-Zusammenfassung**<br/>`\| Asset Summary`</br>* Asset (keine)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Tägliche Leistung auf Asset-<br/> im Anzeigen-/Kampagnenkontext <br/> demografischer oder geografischer Aufschlüsselung. |
-| **Assets Demo**<br/>`\| Asset Demo`<br/>* Asset (Alter, Geschlecht)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | | | | Tägliche Leistung auf Asset<br/>Ebene im Anzeigen-/Kampagnenkontext, <br/> nach Alter und Geschlecht aufgeschlüsselt. |
+| **Werbedemo**<br/> `ad.demographics`<br/>`\| Ad Demo`<br/>*Anzeige (Alter, Geschlecht)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Die tägliche Leistung einer Anzeige<br/> aufgeschlüsselt nach Alter und Geschlecht. |
+| **Geografische Anzeige**<br/>`\| Ad Geo`<br/>* Anzeige (Land, Region)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Die tägliche Leistung einer Anzeige<br/> aufgeschlüsselt nach Land und Region. |
+| **Erlebnisplatzierung**<br/>`\| Experience Placement`<br/>* Erlebnis (Plattform, Position)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Tägliche Leistung, die<br/> mit dem kreativen Erlebnis einer Anzeige verbunden ist,<br/> aufgeschlüsselt nach Plattform und Position. |
+| **Asset-Zusammenfassung**<br/>`\| Asset Summary`</br>* Asset (keine)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | | ![Häkchen](/help/assets/icons2/Checkmark.svg) | Tägliche Leistung auf Asset-Ebene<br/>im Anzeigen-/Kampagnenkontext<br/>ohne demografische oder geografische Aufschlüsselung. |
+| **Assets-Demo**<br/>`\| Asset Demo`<br/>* Asset (Alter, Geschlecht)* | ![Häkchen](/help/assets/icons2/Checkmark.svg) | | | | | Tägliche Leistung auf Asset-Ebene<br/>im Anzeigen-/Kampagnenkontext<br/>aufgeschlüsselt nach Alter und Geschlecht. |
 
 Diese Tabelle beschreibt die Datensatzabdeckung, keine Garantie dafür, dass jedes Metrik- oder Metadatenfeld von einem bestimmten Netzwerk ausgefüllt wird. Überprüfen Sie die für Ihre Analyse erforderlichen Felder. Ein nicht verfügbares Feld oder eine nicht unterstützte Aufschlüsselung ist nicht dasselbe wie ein gemessener Nullwert für ein Feld.
 
@@ -99,7 +99,7 @@ Jede Klicks-Metrik-Komponente liefert einen anderen Berichtskontext. Sie können
 
 ### Dimensionen
 
-Jeder Zusammenfassungsdatensatz enthält IDs und GUIDs. Die ID ist die Identität (für Konto, Kampagne, Anzeigengruppe, Anzeige, Erlebnis und Asset), die vom Werbenetzwerk bereitgestellt wird, und ist eindeutig **innerhalb** der Werbenetzwerkdaten. Die GUID ist eine von Adobe bereitgestellte Identität (für Konto, Kampagne, Anzeigengruppe, Anzeige, Erlebnis und Asset) und ist **Anzeigennetzwerken**. GUIDs werden verwendet, um die entsprechenden Namen und Metadaten zu suchen.
+Jeder Zusammenfassungsdatensatz enthält IDs und GUIDs. Die ID ist die Identität (für Konto, Kampagne, Anzeigengruppe, Anzeige, Erlebnis und Asset), die vom Anzeigennetzwerk bereitgestellt wird, und ist **innerhalb** der Anzeigennetzwerkdaten eindeutig. Die GUID ist eine von Adobe bereitgestellte Identität (für Konto, Kampagne, Anzeigengruppe, Anzeige, Erlebnis und Asset) und ist **in** Anzeigennetzwerken eindeutig. GUIDs werden verwendet, um die entsprechenden Namen und Metadaten zu suchen.
 
 ### Abgeleitete Felder
 
@@ -168,11 +168,11 @@ Schließen Sie zum Konfigurieren dieser Berichte die Paid-Media-Zusammenfassungs
 
 | Tracking-Option | Zu beachten |
 |---|---|
-| Meta Ads | Konfigurieren Sie Ziel-URL-Parameter mithilfe dynamischer Kennungen wie `campaign.id`, `adset.id` und `ad.id`, sofern unterstützt. Erfassen Sie die aufgelösten Werte auf Ihrer Website. Durch Aktivierung des Connectors werden diese Parameter nicht automatisch zu Ihren Werbe-URLs hinzugefügt. |
+| Meta Ads | Konfigurieren Sie Ziel-URL-Parameter mit dynamischen Kennungen wie `campaign.id`, `adset.id` und `ad.id`, sofern unterstützt. Erfassen Sie die aufgelösten Werte auf Ihrer Website. Durch Aktivierung des Connectors werden diese Parameter nicht automatisch zu Ihren Werbe-URLs hinzugefügt. |
 | Google Ads | |
 | Einzelne Assets | Für das Reporting auf Asset-Ebene zu nachgelagerten Ergebnissen ist eine erfasste Kennung erforderlich, die dem spezifischen Asset zugeordnet wird, das mit dem Klick verbunden ist. Ein benutzerdefinierter URL-Parameter kann dies unterstützen, wenn das Anzeigenformat ein Asset-spezifisches Tracking zulässt. Eine Anzeigenkennung allein kann nicht mehrere Assets innerhalb einer Anzeige unterscheiden, und ein statischer Asset-Parameter, der auf eine gesamte Multi-Asset-Anzeige angewendet wird, identifiziert nicht, welches Asset mit dem Klick verknüpft war. |
 
-Verwenden Sie in Analysis Workspace **[!UICONTROL Anzeigenzusammenfassung]** Metriken für Kampagnen- oder Anzeigenvergleiche und **[!UICONTROL Asset-Zusammenfassung]** Metriken für unterstützte Asset-Vergleiche. Wenden Sie ein Attributionsmodell und ein Lookback-Fenster auf die Konversionsmetriken auf der Site an, die Ihre Berichtsfrage widerspiegeln.
+Verwenden Sie in Analysis Workspace **[!UICONTROL Anzeigenzusammenfassungs]**-Metriken für Kampagnen- oder Anzeigenvergleiche und **[!UICONTROL Asset-Zusammenfassung]**-Metriken für unterstützte Asset-Vergleiche. Wenden Sie ein Attributionsmodell und ein Lookback-Fenster auf die Konversionsmetriken auf der Site an, die Ihre Berichtsfrage widerspiegeln.
 
 Beachten Sie Folgendes:
 
@@ -194,8 +194,8 @@ Der für diesen Vergleich verwendete Parameter: `utm_id=120218706543980215`. Die
 Wenn die URL in Website-Ereignisdaten erfasst wird und sowohl der Website-Ereignisdatensatz als auch die Paid-Media-Datensätze Teil derselben Customer Journey Analytics-Verbindung sind:
 
 1. Identifizieren Sie die Kampagne. Verwenden Sie ein abgeleitetes Feld, um `utm_id` aus der URL zu lesen und den Wert der entsprechenden Kampagnenkennung in den Paid-Media-Daten zuzuordnen.
-1. Gruppieren Sie die übereinstimmenden Dimensionen. Fügen Sie in der Datenansicht die Dimension Website-Kampagne zur `Summary Data Group` der Dimension Bezahlte Kampagne hinzu, wobei alle vorhandenen Elemente erhalten bleiben.
-1. Ausgaben und Bestellungen vergleichen. Verwenden Sie in Analysis Workspace die Dimension Gruppierte Kampagne als Zeilen einer Freiformtabelle. Hinzufügen `Ad Summary` Ausgaben- und Website-`Orders` als Spalten. Legen Sie das Attributionsmodell und das Lookback-Fenster für `Orders` fest.
+1. Gruppieren Sie die übereinstimmenden Dimensionen. Fügen Sie in der Datenansicht die Dimension Website-Kampagne zur Dimension `Summary Data Group` der bezahlten Kampagne hinzu, wobei alle vorhandenen Elemente erhalten bleiben.
+1. Ausgaben und Bestellungen vergleichen. Verwenden Sie in Analysis Workspace die Dimension Gruppierte Kampagne als Zeilen einer Freiformtabelle. `Ad Summary` Ausgaben und Website `Orders` als Spalten hinzufügen. Attributionsmodell und Lookback-Fenster für `Orders` festlegen.
 
 
 Die Freiformtabelle zeigt die Ausgaben für Werbung und Netzwerke zusammen mit den Bestellungen der Website an, die jeder Kampagne zugeordnet wurden. Zwei Kampagnen mit ähnlichen Werbeausgaben weisen eine unterschiedliche Anzahl von nachgelagerten Website-Aktionen auf. Verwenden Sie diesen Vergleich, um Kampagnen und Landingpage-Erlebnisse für weitere Untersuchungen oder Tests zu identifizieren, anstatt die Leistung nur anhand von Werbemetriken zu bewerten.
@@ -208,4 +208,4 @@ Wenn Sie Berichte und Analysen zur Asset-Leistung in Bezug auf Ihre Paid-Media-I
 
 Dieser benutzerdefinierte Parameter wird zur Landingpage-URL hinzugefügt. Beispiel: https://www.example.com/home.html?utm_content=120241705099850539%2Caca_asset_id%3D9999999%2Caca_placement%3DFacebook_Desktop_Feed&aca_id_2=8888888&utm_medium=paid&utm_source=fb&utm_id=120241705099830539&utm_term=120241705099840539&utm_campaign=120241705099830539
 
-Sie haben jetzt eine Beziehung zwischen einem Asset auf einer Seite und Ihren Paid-Media-Daten. Verwenden Sie diese Beziehung in Analysis Workspace, um zu sehen, wie Content Analytics-Asset **[!UICONTROL Metadaten (z. B. „Asset-Vordergrundfarben]**) zum Erfolg von Paid-Media-Kampagnen beitragen.
+Sie haben jetzt eine Beziehung zwischen einem Asset auf einer Seite und Ihren Paid-Media-Daten. Verwenden Sie diese Beziehung in Analysis Workspace, um zu sehen, wie Content Analytics-Asset-Metadaten (z. B. **[!UICONTROL Asset-Vordergrundfarben]**) zum Erfolg der Paid-Media-Kampagne beitragen.
