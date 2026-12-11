@@ -5,6 +5,7 @@ exl-id: b4ac37ca-213b-4118-85e1-8e8f98553c6c
 solution: Customer Journey Analytics
 feature: Connections
 role: Admin
+hold: true
 TQID: 'https://experienceleague.adobe.com/90JULA8fFxPQSbVLHr3hJ8o5algJAfNz9SjjLFecyJc'
 product_v2:
   - id: e98b7246-966c-4318-9e95-cad2f7a17dc7
@@ -33,10 +34,10 @@ topic_v2:
     internal-label: Troubleshooting
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: cc31e50f01da63eaf1e7b6eb8465d187485b7816
+source-git-commit: ab6df3f1929a8a189878c3bdf394cf99b4b99230
 workflow-type: tm+mt
-source-wordcount: '10677'
-ht-degree: 90%
+source-wordcount: '11011'
+ht-degree: 86%
 ---
 # Erstellen oder Bearbeiten einer Verbindung {#create-or-edit-a-connection}
 
@@ -194,18 +195,18 @@ ht-degree: 90%
 <!-- End of contextual help entries for CJA connection dialogs -->
 
 
-Beim Workflow für die Erstellung und Bearbeitung von Verbindungen können alle Einstellungen zur Datensatz- und Verbindungskonfiguration mit einem unterstützenden Workflow zentral auf dem Bildschirm durchgeführt werden. Er ermöglicht Ihnen eine präzise Auswahl, Konfiguration und Prüfung von Datensätzen. Außerdem können Sie wichtige Informationen angeben, z. B. [Datensatztyp](#dataset-types), Größe, Schema, Datensatz-ID, Batch-Status, Aufstockungsstatus, Identitäten und vieles mehr, um das Risiko einer falschen Verbindungskonfiguration zu verringern. Im Folgenden finden Sie einen Überblick über die Funktionen:
+Beim Workflow für die Erstellung und Bearbeitung von Verbindungen können alle Einstellungen zur Datensatz- und Verbindungskonfiguration mit einem unterstützenden Workflow zentral auf dem Bildschirm durchgeführt werden. Der Workflow bietet eine detaillierte Datensatzauswahl, Konfiguration und Prüferfahrung. Mit dem Workflow können Sie wichtige Informationen wie [Datensatztyp](#dataset-types), Größe, Schema, ID, Status und Identitäten angeben, um Konfigurationsfehler zu reduzieren. Im Folgenden finden Sie einen Überblick über die Funktionen:
 
 * Sie können bei der Erstellung der Verbindung ein rollierendes Fenster zur Datenaufbewahrung aktivieren.
 * Sie können Datensätze zu einer Verbindung hinzufügen und daraus entfernen. (Wenn Sie einen Datensatz entfernen, wird er aus der Verbindung entfernt und wirkt sich auf alle zugehörigen Datenansichten und zugrunde liegenden Analysis Workspace-Projekte aus.)
 * Sie können pro Datensatz Backfill-Daten aktivieren und anfordern.
-* Sie können Datensätze bearbeiten, z. B. um einen weiteren Backfill anzufordern.
+* Um eine weitere Aufstockung anzufordern, können Sie Datensätze bearbeiten.
 * Sie können für einzelne Datensätze vorhandene Daten importieren.
 
 
 >[!BEGINSHADEBOX]
 
-Ein Demovideo finden Sie unter ![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [Verbinden mit Datenquellen](https://experienceleague.adobe.com/de/docs/customer-journey-analytics-learn/tutorials/connections/connecting-customer-journey-analytics-to-data-sources-in-platform){target="_blank"}.
+Ein Demovideo finden Sie unter ![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [Verbinden mit Datenquellen](https://experienceleague.adobe.com/en/docs/customer-journey-analytics-learn/tutorials/connections/connecting-customer-journey-analytics-to-data-sources-in-platform){target="_blank"}.
 
 >[!ENDSHADEBOX]
 
@@ -216,7 +217,7 @@ Die maximale Anzahl der Datensätze, die einer Verbindung hinzugefügt werden k�
 
 Wenden Sie sich an Ihre Administrierenden, wenn Sie sich nicht sicher sind, welches Customer Journey Analytics-Paket Sie besitzen.
 
-| **&#x200B;**-Paket auswählen | **Stiftungs-**-Paket |
+| ****-Paket auswählen | **Stiftungs-**-Paket |
 | --- | --- |
 | Jede Kombination aus bis zu 100 Ereignis-, Profil-, Lookup- oder Zusammenfassungsdatensätzen | Ein Ereignisdatensatz pro Verbindung |
 |  | Bis zu 99 Profil-, Lookup- oder Zusammenfassungsdatensätze pro Verbindung |
@@ -267,14 +268,14 @@ Im Bildschirm **[!UICONTROL Verbindungen]** > **[!UICONTROL *Name der Verbindung
    | **[!UICONTROL Anzahl der Einträge]** | Die Gesamtzahl der Einträge im Vormonat für den Datensatz in Experience Platform. |
    | **[!UICONTROL Schema]** | Das [Schema](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/schema/composition), auf dessen Grundlage der Datensatz in Adobe Experience Platform erstellt wurde. |
    | **[!UICONTROL Typ des Datensatzes]** | Customer Journey Analytics legt für jeden Datensatz, den Sie dieser Verbindung hinzugefügt haben, automatisch den [Datensatztyp](#dataset-types) anhand der eingehenden Daten fest. Es gibt 3 verschiedene Datensatztypen: Ereignis-, Profil- und Such-Daten. Eine Erläuterung der Datensatztypen finden Sie in der unten stehenden Tabelle. |
-   | **[!UICONTROL Zusammengefügt]** | Wenn ein Datensatz für das Zusammenfügen in der Verbindungs-Benutzeroberfläche [&#128279;](/help/stitching/use-stitching-ui.md)  aktiviert ist, lautet der Wert **[!UICONTROL true]**. Andernfalls ist der Wert **[!UICONTROL false]**. Zusammengefügte Datensätze, die das Ergebnis der [-Anfrage zum Zusammenfügen](/help/stitching//use-stitching.md) sind, werden in dieser Tabelle nicht als zusammengefügt gekennzeichnet und haben standardmäßig den Wert **[!UICONTROL false]**. |
+   | **[!UICONTROL Zusammengefügt]** | Wenn ein Datensatz für das Zusammenfügen in der Verbindungs-Benutzeroberfläche ](/help/stitching/use-stitching-ui.md) [ aktiviert ist, lautet der Wert **[!UICONTROL true]**. Andernfalls ist der Wert **[!UICONTROL false]**. Zusammengefügte Datensätze, die das Ergebnis der [-Anfrage zum Zusammenfügen](/help/stitching//use-stitching.md) sind, werden in dieser Tabelle nicht als zusammengefügt gekennzeichnet und haben standardmäßig den Wert **[!UICONTROL false]**. |
    | **[!UICONTROL Granularität]** | Die Granularität der Daten im Datensatz; gilt nur für Zusammenfassungsdatensätze. |
    | **[!UICONTROL Datenquellentyp]** | Der Datenquellentyp des Datensatzes. Gilt nicht für Zusammenfassungsdatensätze. |
    | **[!UICONTROL Personen-ID]** | Die Personen-ID, die zur Unterstützung des personenbasierten Reportings für den Datensatz verwendet wird. |
    | **[!UICONTROL Schlüssel]** | Der Schlüssel, der für einen Lookup-Datensatz verwendet wird. |
    | **[!UICONTROL Übereinstimmender Schlüssel]** | Der übereinstimmende Schlüssel, der für einen Lookup-Datensatz verwendet wird. |
    | **[!UICONTROL Importieren neuer Daten]** | Der Status des Imports neuer Daten für den Datensatz: <p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Ein]**, wenn der Datensatz für den Import neuer Daten konfiguriert ist,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _x Aus_]**, wenn der Datensatz so konfiguriert ist, dass keine neuen Daten importiert werden. |
-   | **[!UICONTROL Aufstockungsdaten]** | Der Status der Aufstockungsdaten für den Datensatz.<p>![Status red](assets/status-red.svg)   **[!UICONTROL _x _Aufstockungen fehlgeschlagen]**&#x200B;für die Anzahl der fehlgeschlagenen Aufstockungen,<p>![Status orange](assets/status-orange.svg)   **[!UICONTROL _x _Aufstockungen werden verarbeitet]**&#x200B;für die Anzahl der verarbeiteten Aufstockungen,<p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Aufstockungen abgeschlossen]**&#x200B;für die Anzahl der abgeschlossenen Aufstockungen,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _Aus_]**, falls keine Aufstockungen konfiguriert sind. |
+   | **[!UICONTROL Aufstockungsdaten]** | Der Status der Aufstockungsdaten für den Datensatz.<p>![Status red](assets/status-red.svg)   **[!UICONTROL _x _Aufstockungen fehlgeschlagen]**für die Anzahl der fehlgeschlagenen Aufstockungen,<p>![Status orange](assets/status-orange.svg)   **[!UICONTROL _x _Aufstockungen werden verarbeitet]**für die Anzahl der verarbeiteten Aufstockungen,<p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Aufstockungen abgeschlossen]**für die Anzahl der abgeschlossenen Aufstockungen,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _Aus_]**, falls keine Aufstockungen konfiguriert sind. |
 
    Sie können über das Suchfeld ![Suche](/help/assets/icons/Search.svg) nach einem bestimmten Datensatz suchen.
 
@@ -320,7 +321,7 @@ Im Bildschirm **[!UICONTROL Verbindungen]** > **[!UICONTROL *Name der Verbindung
    | **[!UICONTROL Schlüssel]** | Der Schlüssel, der für einen Lookup-Datensatz verwendet wird. |
    | **[!UICONTROL Übereinstimmender Schlüssel]** | Der übereinstimmende Schlüssel, der für einen Lookup-Datensatz verwendet wird. |
    | **[!UICONTROL Importieren neuer Daten]** | Der Status des Imports neuer Daten für den Datensatz: <p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Ein]**, wenn der Datensatz für den Import neuer Daten konfiguriert ist,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _x Aus_]**, wenn der Datensatz so konfiguriert ist, dass keine neuen Daten importiert werden. |
-   | **[!UICONTROL Aufstockungsdaten]** | Der Status der Aufstockungsdaten für den Datensatz.<p>![Status red](assets/status-red.svg)   **[!UICONTROL _x _Aufstockungen fehlgeschlagen]**&#x200B;für die Anzahl der fehlgeschlagenen Aufstockungen,<p>![Status orange](assets/status-orange.svg)   **[!UICONTROL _x _Aufstockungen werden verarbeitet]**&#x200B;für die Anzahl der verarbeiteten Aufstockungen,<p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Aufstockungen abgeschlossen]**&#x200B;für die Anzahl der abgeschlossenen Aufstockungen,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _Aus_]**, falls keine Aufstockungen konfiguriert sind. |
+   | **[!UICONTROL Aufstockungsdaten]** | Der Status der Aufstockungsdaten für den Datensatz.<p>![Status red](assets/status-red.svg)   **[!UICONTROL _x _Aufstockungen fehlgeschlagen]**für die Anzahl der fehlgeschlagenen Aufstockungen,<p>![Status orange](assets/status-orange.svg)   **[!UICONTROL _x _Aufstockungen werden verarbeitet]**für die Anzahl der verarbeiteten Aufstockungen,<p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Aufstockungen abgeschlossen]**für die Anzahl der abgeschlossenen Aufstockungen,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _Aus_]**, falls keine Aufstockungen konfiguriert sind. |
 
    Sie können über das Suchfeld ![Suche](/help/assets/icons/Search.svg) nach einem bestimmten Datensatz suchen.
 
@@ -330,7 +331,7 @@ Im Rahmen des Verbindungs-Workflows [fügen Sie einen oder mehrere Datensätze h
 
 >[!NOTE]
 >
->Werte vor 1900 für Datums- und Datums-/Uhrzeitfelder in einer Zeile in einem beliebigen Datensatztyp werden vor der Aufnahme der Zeile durch den Wert `null` ersetzt.<br/>Zeilen in einem Ereignis- oder Zusammenfassungsdatensatz mit einem Zeitstempelwert vor dem Jahr 1900 werden bei der Aufnahme entfernt.
+>Werte vor 1900 für Datums- und Datums-/Uhrzeitfelder werden vor der Aufnahme durch `null` ersetzt.<br/>Zeilen in einem Ereignis- oder Zusammenfassungsdatensatz mit einem Zeitstempel vor 1900 werden gelöscht.
 
 
 {{relational-model-based}}
@@ -344,7 +345,7 @@ Im Rahmen des Verbindungs-Workflows [fügen Sie einen oder mehrere Datensätze h
 >[!CONTEXTUALHELP]
 >id="cja_connection_optionalcontainers"
 >title="Optionale Container"
->abstract="Wählen Sie weitere Container aus.<br/><br/>**[!UICONTROL Globales Konto &#x200B;]**: Ermöglicht die Konfiguration globaler Konten in einer Verbindung.<br/>**[!UICONTROL Opportunity]**: Ermöglicht die Konfiguration von Opportunities in einer Verbindung.<br/>**[!UICONTROL Käufergruppe &#x200B;]**: ermöglicht die Konfiguration von Käufergruppen in einer Verbindung."
+>abstract="Wählen Sie weitere Container aus.<br/><br/>**[!UICONTROL Globales Konto ]**: Ermöglicht die Konfiguration globaler Konten in einer Verbindung.<br/>**[!UICONTROL Opportunity]**: Ermöglicht die Konfiguration von Opportunities in einer Verbindung.<br/>**[!UICONTROL Käufergruppe ]**: ermöglicht die Konfiguration von Käufergruppen in einer Verbindung."
 
 >[!CONTEXTUALHELP]
 >id="cja_connection_accountid"
@@ -409,7 +410,7 @@ Im Rahmen des Verbindungs-Workflows [fügen Sie einen oder mehrere Datensätze h
 >[!CONTEXTUALHELP]
 >id="connection_optionalcontainers"
 >title="Optionale Container"
->abstract="Wählen Sie weitere Container aus.<br/><br/>**[!UICONTROL Globales Konto &#x200B;]**: Ermöglicht die Konfiguration globaler Konten in einer Verbindung.<br/>**[!UICONTROL Opportunity]**: Ermöglicht die Konfiguration von Opportunities in einer Verbindung.<br/>**[!UICONTROL Käufergruppe &#x200B;]**: ermöglicht die Konfiguration von Käufergruppen in einer Verbindung."
+>abstract="Wählen Sie weitere Container aus.<br/><br/>**[!UICONTROL Globales Konto ]**: Ermöglicht die Konfiguration globaler Konten in einer Verbindung.<br/>**[!UICONTROL Opportunity]**: Ermöglicht die Konfiguration von Opportunities in einer Verbindung.<br/>**[!UICONTROL Käufergruppe ]**: ermöglicht die Konfiguration von Käufergruppen in einer Verbindung."
 
 >[!CONTEXTUALHELP]
 >id="connection_personid"
@@ -459,7 +460,7 @@ Im Rahmen des Verbindungs-Workflows [fügen Sie einen oder mehrere Datensätze h
 >[!CONTEXTUALHELP]
 >id="connection_matchingkeytype"
 >title="Passender Schlüsseltyp"
->abstract="Legen Sie fest, wie der Join erfolgen soll: basierend auf einer Übereinstimmung nach Feld oder einer Übereinstimmung nach Container.<br/><br/>**[!UICONTROL Übereinstimmung nach Feld &#x200B;]**: Wählen Sie ein Feld aus, nach dem in einem der Ereignisdatensätze verknüpft werden soll. Wenn diese Liste leer ist, haben Sie wahrscheinlich keinen Ereignisdatensatz hinzugefügt oder konfiguriert.<br/>**[!UICONTROL Übereinstimmung nach Container]**: Wählen Sie einen Container aus, der für die Verknüpfung mit einem der Ereignis-Datensätze verwendet werden soll."
+>abstract="Legen Sie fest, wie der Join erfolgen soll: basierend auf einer Übereinstimmung nach Feld oder einer Übereinstimmung nach Container.<br/><br/>**[!UICONTROL Übereinstimmung nach Feld ]**: Wählen Sie ein Feld aus, nach dem in einem der Ereignisdatensätze verknüpft werden soll. Wenn diese Liste leer ist, haben Sie wahrscheinlich keinen Ereignisdatensatz hinzugefügt oder konfiguriert.<br/>**[!UICONTROL Übereinstimmung nach Container]**: Wählen Sie einen Container aus, der für die Verknüpfung mit einem der Ereignis-Datensätze verwendet werden soll."
 
 >[!CONTEXTUALHELP]
 >id="connection_importnewdata"
@@ -532,7 +533,7 @@ Es gibt verschiedene Datensatztypen: [!UICONTROL Ereignis]daten, [!UICONTROL Pro
 |---|---|---|---|---|
 | **[!UICONTROL Ereignis]** | Daten, die Ereignisse im Laufe der Zeit darstellen. Beispiele hierfür sind Web-Besuche, Interaktionen, Transaktionen, PoS-Daten, Umfragedaten, Ad-Impression-Daten usw. Diese Daten können etwa typische Clickstream-Daten mit einer Kunden- oder Cookie-ID und einem Zeitstempel sein. Bei Ereignisdaten haben Sie Flexibilität, welche ID als Personen-ID verwendet wird. | Wird automatisch auf das standardmäßige Zeitstempelfeld von ereignisbasierten Schemata in [!UICONTROL Experience Platform] gesetzt. | Jedes integrierte oder benutzerdefinierte Schema, das auf einer XDM-Klasse mit dem Verhalten *Zeitreihe* basiert. Beispiele sind *XDM-Erlebnisereignis* oder *XDM-Entscheidungsereignis*. | Sie können auswählen, welche Personen-ID oder Konto-ID [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} eingeschlossen werden soll. Für jedes Datensatzschema, das in der Experience Platform definiert ist, kann ein eigener Satz aus einer oder mehreren Identitäten definiert und mit einem Identity-Namespace verknüpft sein. Jede dieser Identitäten kann als Personen-ID oder Konto-ID [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} verwendet werden. Beispiele sind Cookie-ID, zugeordnete ID, Benutzer-ID, Tracking-Code und Konto-ID [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}. |
 | **[!UICONTROL Suche]** | Sie können Datensätze als Nachschlagetabellen für Felder in allen Datensatztypen hinzufügen: Profil-, Lookup- und Ereignisdatensätze (letztere wurden immer unterstützt). Diese zusätzliche Funktion erweitert die Fähigkeit von Customer Journey Analytics, komplexe Datenmodelle, einschließlich B2B, zu unterstützen. Diese Daten werden verwendet, um nach Werten oder Schlüsseln in Ihren Ereignis-, Profil- oder Lookup-Daten zu suchen. Sie können bis zu drei Ebenen von Suchvorgängen hinzufügen. Beispielsweise können Sie Suchdaten hochladen, die numerische IDs in Ihren Ereignisdaten den Produktnamen zuordnen. Sehen Sie sich hierfür das [B2B-Beispiel](/help/use-cases/b2b/example.md) an. <br/><br/>**Hinweis**: <ul><li>[Abgeleitete Felder](/help/data-views/derived-fields/derived-fields.md) können nicht als übereinstimmende Schlüssel für die Suche in Verbindungen verwendet werden.</li><li>Große Suchen werden für [kundenverwaltete Schlüssel](/help/privacy/cmk.md) und [Ad-hoc-Datensätze](#ad-hoc-dataset) nicht unterstützt.</li></ul> | -/- | Jedes integrierte oder benutzerdefinierte Schema, das auf einer XDM-Klasse mit dem Verhalten *Eintrag* basiert, mit Ausnahme der Klasse *XDM-Profil für Kontakt*. | -/- |
-| **[!UICONTROL Profil]** | Daten, die auf Ihr Konto, Personen, Benutzende oder Kundinnen bzw. Kunden in den [!UICONTROL Ereignisdaten] angewendet werden. Sie können beispielsweise CRM-Daten zu Ihren Kunden hochladen. | -/- | Jedes integrierte oder benutzerdefinierte Schema, das auf der Klasse *XDM-Profil für Kontakt* basiert. | Sie können auswählen, welche Personen-ID/Konto-ID [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} eingeschlossen werden soll. Jeder Datensatz (ausgenommen Zusammenfassungsdatensätze), der in [!DNL Experience Platform] definiert ist, verfügt über einen eigenen Satz von einer oder mehreren definierten Personen-IDs oder Konto-IDs [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}. Beispiele sind Cookie-ID, zugeordnete ID, Benutzer-ID, Trackingcode, Konto-ID und so weiter.<br>![Personen-ID &#x200B;](assets/person-id.png)**Hinweis**: Wenn Sie eine Verbindung erstellen, die Datensätze mit unterschiedlichen IDs enthält, spiegelt sich dies im Reporting wider. Zum Zusammenführen von Datensätzen müssen Sie dieselbe Personen-ID oder Konto-ID [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} verwenden. |
+| **[!UICONTROL Profil]** | Daten, die auf Ihr Konto, Personen, Benutzende oder Kundinnen bzw. Kunden in den [!UICONTROL Ereignisdaten] angewendet werden. Sie können beispielsweise CRM-Daten zu Ihren Kunden hochladen. | -/- | Jedes integrierte oder benutzerdefinierte Schema, das auf der Klasse *XDM-Profil für Kontakt* basiert. | Sie können auswählen, welche Personen-ID/Konto-ID [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} eingeschlossen werden soll. Jeder Datensatz (ausgenommen Zusammenfassungsdatensätze), der in [!DNL Experience Platform] definiert ist, verfügt über einen eigenen Satz von einer oder mehreren definierten Personen-IDs oder Konto-IDs [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}. Beispiele sind Cookie-ID, zugeordnete ID, Benutzer-ID, Trackingcode, Konto-ID und so weiter.<br>![Personen-ID ](assets/person-id.png)**Hinweis**: Wenn Sie eine Verbindung erstellen, die Datensätze mit unterschiedlichen IDs enthält, spiegelt sich dies im Reporting wider. Zum Zusammenführen von Datensätzen müssen Sie dieselbe Personen-ID oder Konto-ID [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} verwenden. |
 | **Zusammenfassung** | Zeitreihendaten, die nicht der ID einer einzelnen Person zugeordnet sind. Zusammenfassungsdaten stellen aggregierte Daten auf einer anderen Aggregationsebene dar, z. B. Kampagnen. Sie können diese Daten im Customer Journey Analytics verwenden, um verschiedene Anwendungsfälle zu unterstützen. Weitere Informationen finden Sie [Zusammenfassungsdaten](/help/data-views/summary-data.md). | Wird automatisch auf das standardmäßige Zeitstempelfeld von ereignisbasierten Schemata des Typs „Zusammenfassungsmetriken“ in Experience Platform gesetzt. Es wird nur die Granularität „Stündlich“ oder „Täglich“ unterstützt. | Jedes integrierte oder benutzerdefinierte Schema, das auf der Klasse *XDM-Zusammenfassungsmetriken* basiert. | -/- |
 
 Alternativ können die oben aufgeführten Datensatztypen auf einem Ad-hoc- oder relationalen Schema anstelle eines generischen XDM-basierten Schemas basieren.
@@ -689,7 +690,7 @@ Um einen Datensatz zu bearbeiten, der bereits für eine Verbindung konfiguriert 
      1. Select **[!UICONTROL Apply]**, um die Auswahl anzuwenden, oder **[!UICONTROL Cancel]**, um die Auswahl abzubrechen.
    * Um die Daten für Spalten anzuzeigen, die Array- oder Objektdaten enthalten, wählen Sie **[!UICONTROL Werte]** aus.
 
-   Der Fensterbereich **[!UICONTROL Datensatzinformationen]** zeigt Details zum Datensatz an. Select erstellt den Wert für **[!UICONTROL Schema]** oder **[!UICONTROL Datensatz]**, um die entsprechende Oberfläche in Experience Platform in einer neuen Browser-Registerkarte zu öffnen.
+   Der Fensterbereich **[!UICONTROL Datensatzinformationen]** zeigt Details zum Datensatz an. Select : Der Wert für **[!UICONTROL Schema]** oder **[!UICONTROL Datensatz]**, um die Benutzeroberfläche in Experience Platform auf einer neuen Registerkarte zu öffnen.
 
    * Um einen Datensatz aus der Verbindung zu entfernen, wählen Sie ![RemoveCircle](/help/assets/icons/RemoveCircle.svg) **[!UICONTROL Remove]**.
    * Um einen Schritt zurückzutreten, wählen Sie **[!UICONTROL Zurück]** aus.
@@ -720,7 +721,7 @@ Um einen Datensatz zu bearbeiten, der bereits für eine Verbindung konfiguriert 
 
 ### Datensatzeinstellungen
 
-Wenn Sie Datensätze hinzufügen oder einen vorhandenen Datensatz bearbeiten, konfigurieren Sie die Datensatzeinstellungen für jeden Datensatz. Die verfügbaren Einstellungen hängen vom [Typ des Datensatzes](#dataset-types) und bei einigen Datensatztypen vom Verbindungstyp (personenbasiert oder [!BADGE B2B Edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} kontobasiert) ab.
+Wenn Sie Datensätze hinzufügen oder einen vorhandenen Datensatz bearbeiten, konfigurieren Sie die Datensatzeinstellungen für jeden Datensatz. Die verfügbaren Einstellungen hängen vom [Typ des Datensatzes](#dataset-types) und vom Verbindungstyp ab (personenbasiert oder [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"} kontobasiert).
 
 Alle Datensätze und Datensatztypen verfügen über [allgemeine Einstellungen und Details](#general-dataset-settings-and-details) z. B. ob neue Daten importiert und Aufstockungen angefordert werden sollen oder nicht.
 
@@ -733,12 +734,12 @@ Alle Datensätze und Datensatztypen verfügen über [allgemeine Einstellungen un
 >[!CONTEXTUALHELP]
 >id="connection_eventdataset_rowfilter"
 >title="Aktivieren von Zeilenfilterung"
->abstract="Zeilenfilter bestimmen, welche Ereignisse in Customer Journey Analytics aufgenommen werden. Es werden nur Ereignisse aufgenommen, die Ihren Einschlussregeln entsprechen. Alle anderen Ereignisse werden dauerhaft ausgeschlossen und stehen nicht für Reporting, Segmentierung oder Analyse in Customer Journey Analytics zur Verfügung.<ul><li>Sie können bis zu 10 Filter erstellen.</li><li> Änderungen an Filtern gelten nur für neue Daten, die nach der Änderung aufgenommen werden, und wirken sich nicht rückwirkend auf zuvor aufgenommene Daten aus oder lösen eine historische Aufstockung aus.</li></ul>"
+>abstract="Zeilenfilter bestimmen, welche Ereignisse in Customer Journey Analytics aufgenommen werden. Es werden nur Ereignisse aufgenommen, die Ihren Einschlussregeln entsprechen. Alle anderen Ereignisse werden dauerhaft ausgeschlossen und stehen nicht für Berichte, Segmentierungen oder Analysen in Customer Journey Analytics zur Verfügung.<ul><li>Sie können bis zu 10 Filter erstellen.</li><li> Änderungen an Filtern gelten nur für neue Daten, die nach der Änderung aufgenommen werden, und wirken sich nicht rückwirkend auf zuvor aufgenommene Daten aus oder lösen eine historische Aufstockung aus.</li></ul>"
 
 >[!CONTEXTUALHELP]
 >id="connection_eventdataset_rowfilter_field"
 >title="Feld"
->abstract="Wählen Sie ein Feld aus dem Ereignisdatensatz aus, das für die Bedingung verwendet werden soll. Sie können ein Feld eines beliebigen Typs verwenden."
+>abstract="Select : Ein Feld aus dem Datensatz, das für die Bedingung verwendet werden soll. Sie können ein Feld eines beliebigen Typs verwenden."
 
 >[!CONTEXTUALHELP]
 >id="connection_eventdataset_rowfilter_operator"
@@ -763,6 +764,7 @@ Für einen Ereignisdatensatz in einer personenbasierten Verbindung können Sie F
 | **[!UICONTROL Personen-ID]** | Wählen Sie eine Personen-ID aus dem Dropdown-Menü der verfügbaren Identitäten aus. Diese Identitäten wurden im Schema des Datensatzes in Experience Platform definiert. Unter [Verwenden von Identitätszuordnung als Personen-ID](#use-identity-map-as-a-person-id) finden Sie Informationen zur Verwendung von Identitätszuordnung als Personen-ID.<p>Wenn keine Personen-IDs zur Auswahl stehen, bedeutet das, dass im Schema keine Personen-IDs definiert wurden. Weitere Informationen finden Sie unter [Definieren von Identitätsfeldern in der Benutzeroberfläche](https://experienceleague.adobe.com/de/docs/experience-platform/xdm/ui/fields/identity). <p>Beim Wert für die ausgewählte Personen-ID wird zwischen Groß- und Kleinschreibung unterschieden. Beispielsweise sind `abc123` und `ABC123` zwei verschiedene Werte.<p>Wenn ein Eintrag keinen Wert für die Identität enthält, die Sie als Personen-ID für den Ereignisdatensatz ausgewählt haben, wird der Eintrag übersprungen. |
 | **[!UICONTROL Identitätszuordnung aktivieren]** | Select zum [Aktivieren der Identitätszuordnung](/help/stitching/overview.md) für diesen Ereignisdatensatz. |
 | **[!UICONTROL Zeitstempel]** | Diese Einstellung wird automatisch auf das standardmäßige Zeitstempelfeld von ereignisbasierten Schemata in Experience Platform gesetzt. |
+| **[!UICONTROL Zeilenfilter aktivieren]** | Select zum [Aktivieren der Zeilenfilterung](#enable-row-filtering). |
 | **[!UICONTROL Datenquellentyp]** | Wählen Sie einen Datenquellentyp aus. Zu den Arten von Datenquellen gehören: <ul><li>[!UICONTROL Web-Daten]</li><li>[!UICONTROL App-Daten]</li><li>[!UICONTROL PoS-Daten]</li><li>[!UICONTROL CRM-Daten]</li><li>[!UICONTROL Umfragedaten]</li><li>[!UICONTROL Callcenter-Daten]</li><li>[!UICONTROL Produktdaten]</li><li> [!UICONTROL Kontodaten]</li><li> [!UICONTROL Transaktionsdaten]</li><li>[!UICONTROL Kunden-Feedback-Daten]</li><li> [!UICONTROL Sonstige]</li></ul>Dieses Feld wird verwendet, um sich einen Überblick über die verwendeten Datenquellen zu verschaffen. |
 | **[!UICONTROL Beschreibung der Datenquelle]** | Eine Beschreibung der Datenquelle, wenn Sie „Sonstige“ als Datenquellentyp ausgewählt haben. |
 
@@ -785,10 +787,51 @@ Für einen Ereignisdatensatz in einer kontobasierten Verbindung können Sie Folg
 | **[!UICONTROL Zeitstempel]** | Diese Einstellung wird automatisch auf das standardmäßige Zeitstempelfeld von ereignisbasierten Schemata in Experience Platform gesetzt. |
 | **[!UICONTROL Datenquellentyp]** | Wählen Sie einen Datenquellentyp aus. Zu den Arten von Datenquellen gehören: <ul><li>[!UICONTROL Web-Daten]</li><li>[!UICONTROL App-Daten]</li><li>[!UICONTROL PoS-Daten]</li><li>[!UICONTROL CRM-Daten]</li><li>[!UICONTROL Umfragedaten]</li><li>[!UICONTROL Callcenter-Daten]</li><li>[!UICONTROL Produktdaten]</li><li> [!UICONTROL Kontodaten]</li><li> [!UICONTROL Transaktionsdaten]</li><li>[!UICONTROL Kunden-Feedback-Daten]</li><li> [!UICONTROL Sonstige]</li></ul>Dieses Feld wird verwendet, um sich einen Überblick über die verwendeten Datenquellen zu verschaffen. |
 | **[!UICONTROL Beschreibung der Datenquelle]** | Eine Beschreibung der Datenquelle, wenn Sie „Sonstige“ als Datenquellentyp ausgewählt haben. |
+| **[!UICONTROL Zeilenfilter aktivieren]** | Select zum [Aktivieren der Zeilenfilterung](#enable-row-filtering). |
+
+
+##### Aktivieren von Zeilenfilterung
+
+Um zu bestimmen, welche Ereignisse in Customer Journey Analytics aufgenommen werden, aktivieren Sie die Zeilenfilterung. Es werden nur Ereignisse aufgenommen, die Ihren Bedingungen entsprechen. Alle anderen Ereignisse werden dauerhaft ausgeschlossen und stehen nicht für Berichte, Segmentierungen oder Analysen in Customer Journey Analytics zur Verfügung.
+
+* Sie können bis zu 10 Bedingungen erstellen.
+* Änderungen an den Bedingungen in der Zeilenfilterung gelten nur für neue Daten, die nach der Änderung aufgenommen werden, und wirken sich nicht auf zuvor aufgenommene Daten rückwirkend aus oder führen zum Trigger einer historischen Aufstockung.
+
+>[!CAUTION]
+>
+>Verwenden Sie Zeilenfilter sorgfältig. Zeilen, die während der Aufnahme ausgeschlossen wurden, können nicht durch Entfernen des Filters wiederhergestellt werden. Das Wiederherstellen ausgeschlossener historischer Daten erfordert eine vollständige Aufstockung.
+>
+
+Nachdem Sie Ihre Verbindung gespeichert haben, wird die Zeilenfilterung, die für jeden Ereignis-Datensatz aktiviert ist, auf neue Zeilen angewendet, die ab diesem Zeitpunkt aufgenommen werden. Aktuelle, aufgenommene Zeilen, die sich bereits in Customer Journey Analytics befinden, werden nicht aktualisiert.
+
+Vorhandene aufgenommene historische Daten werden nicht automatisch erneut verarbeitet. Wenn die Zeilenfilterbedingungen auf historische Daten angewendet werden müssen, ist eine Aufstockung des Datensatzes erforderlich. Vorerst benötigen historische Aufstockungen die Unterstützung des Engineering-Teams, und Kunden können keine historischen Aufstockungen direkt starten.
+
+
+![Zeilenfilter aktivieren](./assets/enable-row-filtering.png)
+Hinzufügen einer Bedingung:
+
+1. Select ![Kreis hinzufügen](/help/assets/icons/AddCircle.svg) **[!UICONTROL Bedingung hinzufügen]**.
+1. Geben Sie Details für die Bedingung an.
+   1. Um ein Feld aus den Ereignisdaten auszuwählen, verwenden Sie das Dropdown-Menü **[!UICONTROL Feld]**. Alle Felder, die im mit dem Ereignis-Datensatz verknüpften Schema definiert sind, stehen zur Auswahl.
+   1. Um einen Benutzer auszuwählen, verwenden Sie das Dropdown-Menü **[!UICONTROL Benutzer]**. Folgende Optionen stehen zur Auswahl:
+      * **[!UICONTROL Gleich]**. Zeilen einschließen, bei denen das ausgewählte Feld dem angegebenen Wert entspricht.
+      * **[!UICONTROL Entspricht einem von]**. Zeilen einschließen, bei denen das ausgewählte Feld einem der angegebenen Werte entspricht.
+      * **[!UICONTROL Ist nicht gleich]**. Zeilen einschließen, bei denen das ausgewählte Feld nicht dem angegebenen Wert entspricht.
+      * **[!UICONTROL Entspricht keinem von]**. Zeilen einschließen, in denen das ausgewählte Feld keinem der angegebenen Werte entspricht.
+   1. Geben Sie einen oder mehr Werte ein. Die genauen Zeichenfolgenwerte werden verwendet. Werte mit einem Komma (`,`) trennen. Jeder kommagetrennte Wert wird als eigenständig betrachtet und in die Bedingung eingeschlossen. Ein grünes ![Häkchen](/help/assets/icons/Checkmark.svg) zeigt eine gültige Eingabe an.
+
+Löschen einer Bedingung:
+
+* Select ![CrossSize300](/help/assets/icons/CrossSize300.svg) innerhalb der Bedingung.
+
+So kombinieren Sie Bedingungen:
+
+* Jede zusätzliche Bedingung ist mit der vorherigen Bedingung verknüpft und enthält einen Operator: **[!UICONTROL <span style="color: white; background-color: #1473e6;">UND</span>]** ODER **[!UICONTROL <span style="color: white; background-color: #d83790;">ODER</span>]**. Select : Der Operator, der zwischen den Werten umschalten soll.
 
 #### Profildatensatz
 
 Die spezifischen Einstellungen für einen Profildatensatz hängen vom Verbindungstyp ab.
+
 
 ##### Personenbasierte Verbindung
 
@@ -868,7 +911,7 @@ Die spezifischen Einstellungen für einen Zusammenfassungsdatensatz sind:
 
 >[!NOTE]
 >
->Obwohl es möglich ist, zu konfigurieren und auszuwählen, sollten Sie aus Leistungsgründen vermeiden, einen Ad-hoc-Datensatz für Zeitreihendaten (Ereignis-, Zusammenfassungsdaten) zu verwenden. Relationale oder generische XDM-basierte Datensätze eignen sich viel besser für Zeitreihendaten als Ad-hoc-Datensätze.
+>Obwohl es möglich ist, zu konfigurieren und auszuwählen, vermeiden Sie aus Leistungsgründen die Verwendung eines Ad-hoc-Datensatzes für Zeitreihendaten (Ereignis-, Zusammenfassungsdaten). Relationale oder generische XDM-basierte Datensätze eignen sich viel besser für Zeitreihendaten als Ad-hoc-Datensätze.
 
 Die spezifischen Einstellungen für einen Ad-hoc-Datensatz sind:
 
@@ -904,7 +947,7 @@ Die spezifischen Einstellungen für einen relationalen Datensatz sind:
 
 #### Allgemeine Datensatzeinstellungen und -details
 
-Jeder Datensatztyp hat die folgenden allgemeinen Einstellungen:
+Jeder Datensatz (Typ von Datensatz) hat die folgenden allgemeinen Einstellungen:
 
 {{common-dataset-settings}}
 
@@ -936,7 +979,7 @@ Wenn Sie einen Datensatz löschen, werden Sie über die Auswirkungen des Lösche
 
 ### Frühere Aufstockungen
 
-Wenn Sie in der Benutzeroberfläche ![Verlauf](/help/assets/icons/History.svg) **[!UICONTROL Frühere Aufstockungen]** auswählen, zeigt ein Dialogfeld **[!UICONTROL Frühere Aufstockungen: _Name des Datensatzes_]**&#x200B;die neuesten Aufstockungen aus dem Datensatz an.
+Wenn Sie in der Benutzeroberfläche ![Verlauf](/help/assets/icons/History.svg) **[!UICONTROL Frühere Aufstockungen]** auswählen, zeigt ein Dialogfeld **[!UICONTROL Frühere Aufstockungen: _Name des Datensatzes_]**die neuesten Aufstockungen aus dem Datensatz an.
 
 
 ## Verbindungsvorschau {#preview}
@@ -959,7 +1002,7 @@ Diese Zuordnung hilft Ihnen, besser zu verstehen, wie Sie Ihre Verbindung defini
 
 ## Verwenden Sie numerische Felder als Suchschlüssel und Nachschlagewerte {#numeric}
 
-Diese Suchfunktion ist nützlich, wenn Sie ein numerisches Feld, z. B. Kosten oder Marge, zu einem zeichenfolgenbasierten Schlüsselfeld hinzufügen möchten. Numerische Werte können als Schlüssel oder als Werte in die Suche einbezogen werden. In Ihrem Lookup-Schema können numerische Werte mit z. B. Ihren Produktnamen, COGS, Kampagnen-Marketing-Kosten oder Margen verknüpft sein. Im Folgenden finden Sie ein Beispiel für ein Lookup-Schema in Adobe Experience Platform:
+Diese Suchfunktion ist nützlich, wenn Sie ein numerisches Feld, z. B. Kosten oder Marge, zu einem zeichenfolgenbasierten Schlüsselfeld hinzufügen möchten. Numerische Werte können als Schlüssel oder als Werte in die Suche einbezogen werden. In Ihrem Lookup-Schema können numerische Werte mit Ihren Produktnamen, COGS, Marketing-Kosten oder Margen verknüpft sein. Im Folgenden finden Sie ein Beispiel für ein Lookup-Schema in Adobe Experience Platform:
 
 ![Lookup-Schema](assets/schema.png)
 
@@ -992,8 +1035,8 @@ In dieser Tabelle werden die beiden Konfigurationsoptionen angezeigt, wenn Randf
 
 | Option | Keine IDs in der Identitätszuordnung vorhanden | Mehrere IDs, keine als primär markiert | Es wurden mehrere IDs als primär markiert | Einzelne ID, als primär markiert oder nicht | Ungültiger Namespace mit einer als primär markierten ID |
 |---|---|---|---|---|---|
-| **[!UICONTROL Primären Identity-Namespace verwenden] aktiviert**<br/>![&#x200B; Primären Identity-Namespace verwenden](assets/use-primary-identity-namespace.png) | Customer Journey Analytics ignoriert die Zeile. | Customer Journey Analytics ignoriert die Zeile, da keine primäre ID angegeben ist. | Alle unter allen Namespaces als primär markierten IDs werden in eine Liste extrahiert. Sie werden dann alphabetisch sortiert. Bei dieser neuen Sortierung wird der erste Namespace mit seiner ersten ID als Personen-ID verwendet. | Die einzelne ID wird als Personen-ID verwendet. | Obwohl der Namespace möglicherweise ungültig ist (nicht in Adobe Experience Platform vorhanden), verwendet Customer Journey Analytics die primäre ID unter diesem Namespace als Personen-ID. |
-| **[!UICONTROL Spezifischer Identity Map-Namespace] ausgewählt**<br/>![&#x200B; Primären Identity-Namespace nicht verwenden](assets/not-use-primary-identity-namespace.png) | Customer Journey Analytics ignoriert die Zeile. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. (Bei der Erstellung der Verbindung kann nur ein gültiger Namespace ausgewählt werden. Daher ist es nicht möglich, einen ungültigen Namespace/eine ungültige ID als Personen-ID zu verwenden.) |
+| **[!UICONTROL Primären Identity-Namespace verwenden] aktiviert**<br/>![ Primären Identity-Namespace verwenden](assets/use-primary-identity-namespace.png) | Customer Journey Analytics ignoriert die Zeile. | Customer Journey Analytics ignoriert die Zeile, da keine primäre ID angegeben ist. | Alle unter allen Namespaces als primär markierten IDs werden in eine Liste extrahiert. Sie werden dann alphabetisch sortiert. Bei dieser neuen Sortierung wird der erste Namespace mit seiner ersten ID als Personen-ID verwendet. | Die einzelne ID wird als Personen-ID verwendet. | Obwohl der Namespace möglicherweise ungültig ist (nicht in Adobe Experience Platform vorhanden), verwendet Customer Journey Analytics die primäre ID unter diesem Namespace als Personen-ID. |
+| **[!UICONTROL Spezifischer Identity Map-Namespace] ausgewählt**<br/>![ Primären Identity-Namespace nicht verwenden](assets/not-use-primary-identity-namespace.png) | Customer Journey Analytics ignoriert die Zeile. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. | Alle IDs unter dem ausgewählten Namespace werden in eine Liste extrahiert und die erste wird als Personen-ID verwendet. (Bei der Erstellung der Verbindung kann nur ein gültiger Namespace ausgewählt werden. Daher ist es nicht möglich, einen ungültigen Namespace/eine ungültige ID als Personen-ID zu verwenden.) |
 
 {style="table-layout:auto"}
 
@@ -1003,7 +1046,7 @@ Diese Berechnung wird für jeden Datensatz in der Verbindung durchgeführt.
 
 1. Wechseln Sie zum [Abfrage-Service von Adobe Experience Platform](https://experienceleague.adobe.com/de/docs/experience-platform/query/home) und erstellen Sie eine Abfrage.
 
-   Die Abfrage würde wie folgt aussehen:
+   Die Abfrage sieht wie folgt aus:
 
    ```
    Select AVG(A.total_events) from (Select DISTINCT COUNT (*) as total_events, date(TIMESTAMP) from analytics_demo_data GROUP BY 2 Having total_events>0) A;
@@ -1017,5 +1060,5 @@ Diese Berechnung wird für jeden Datensatz in der Verbindung durchgeführt.
 >[!MORELIKETHIS]
 >
 >* [Datenaufnahme – Überblick](/help/data-ingestion/data-ingestion.md)
->* Blog: [Verwenden von Ereignis-, Lookup- und Profildatensätzen in Adobe Customer Journey Analytics](https://experienceleaguecommunities.adobe.com/adobe-analytics-3/how-to-leverage-event-lookup-and-profile-datasets-in-adobe-customer-journey-analytics-12699?lang=de)
+>* Blog: [Verwenden von Ereignis-, Lookup- und Profildatensätzen in Adobe Customer Journey Analytics](https://experienceleaguecommunities.adobe.com/adobe-analytics-3/how-to-leverage-event-lookup-and-profile-datasets-in-adobe-customer-journey-analytics-12699)
 
