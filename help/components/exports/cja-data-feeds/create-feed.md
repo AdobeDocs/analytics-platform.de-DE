@@ -26,9 +26,9 @@ topic_v2:
     internal-label: Implementation
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: ec6599d9d27a12ad53d65f4aa16a450cb03efa1c
+source-git-commit: a0a98bb46e4229eb163e8df334d0907c1b52f682
 workflow-type: tm+mt
-source-wordcount: '4292'
+source-wordcount: '4344'
 ht-degree: 14%
 ---
 # Erstellen eines Daten-Feeds
@@ -44,6 +44,8 @@ Stellen Sie Adobe beim Erstellen eines Daten-Feeds Folgendes zur Verfügung:
 * Die Häufigkeit, mit der Daten gesendet werden (einschließlich der Verarbeitungsverzögerung zur Erfassung verspäteter Ereignisse)
 
 Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von Datenfeeds verstehen und sicherstellen, dass Sie alle Voraussetzungen erfüllen. Weitere Informationen finden Sie unter [Datenfeeds – Überblick](data-feed-overview.md).
+
+>[!VIDEO](https://video.tv.adobe.com/v/3510442/?quality=12&learn=on)
 
 ## Erstellen und Konfigurieren eines Daten-Feeds {#create-and-configure-data-feed}
 
@@ -199,7 +201,7 @@ Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von
    | [!UICONTROL **Ablaufdatum**] <br/>Nur für Live-Feeds verfügbar | Das Datum, an dem der Daten-Feed abläuft und nicht mehr ausgeführt wird. Das Datum basiert auf der Zeitzone der Datenansicht. |
    | [!UICONTROL **Enddatum**]<br/> Nur für Aufstockungs-Feeds verfügbar | Das Datum, an dem der Daten-Feed endet. Das Enddatum darf nicht in der Zukunft liegen. Das Datum basiert auf der Zeitzone der Datenansicht. |
    | [!UICONTROL **Häufigkeit**]<br/> Nur für Live-Feeds verfügbar | Select - Wie oft der Daten-Feed gesendet werden soll. Ereignisse mit Zeitstempeln, die in das Häufigkeitsfenster fallen, werden in den Daten-Feed-Versand aufgenommen. <p>Select, um Daten aus einer Stunde oder aus einem Tag einzubeziehen.</p><ul><li>**Täglich**: Feeds enthalten Daten eines ganzen Tages von Mitternacht bis Mitternacht in der Zeitzone der Datenansicht.</li><li>**Stündlich**: Feeds enthalten Daten für eine einzige Stunde.</li></ul> <p>Jeder Versand verwendet außerdem ein rollierendes 30-tägiges Verarbeitungsfenster, das zum Häufigkeitsfenster führt und dieses einschließt, um Segmente zu qualifizieren, Sitzungen zu berechnen und Dimensionswerte beizubehalten. Sowohl das Verarbeitungsfenster als auch die Einstellung [!UICONTROL **Verarbeitungsverzögerung**] können sich darauf auswirken, welche Ereignisse eingeschlossen werden. Weitere Informationen finden Sie unter [Verarbeitungsfenster verstehen](#data-feed-processing-window) und [Verarbeitungsverzögerung verstehen](#data-feed-processing-delay).</p> |
-   | [!UICONTROL **Verarbeitungsverzögerung**] | Die Zeitspanne, die Customer Journey Analytics vor dem Verarbeiten einer Daten-Feed-Datei wartet. Alle verspätet eintreffenden Ereignisse, die während der Verarbeitungsverzögerung eingehen, werden im Daten-Feed berücksichtigt. <p>Wählen Sie eine Verzögerung aus, die lang genug ist, damit die langsamsten Daten in Ihrer Verbindung die Verarbeitung abschließen. Wenn die Verzögerung zu kurz ist, werden Daten, die noch verarbeitet werden, nicht in die Daten-Feed-Datei einbezogen.</p><p>Die minimale Verarbeitungsverzögerung beträgt 2 Stunden. Die Standardeinstellung basiert auf den Datensätzen in Ihrer Verbindung. Wenn das Zusammenfügen beispielsweise aktiviert ist, ist der Standardwert 6 Stunden. Einige Datentypen erfordern eine längere Verzögerung. Die ausgewählte Verzögerung hängt von den Datentypen in Ihrer Verbindung ab, z. B. Streaming-, Batch-, zugeordnete, Lookup- oder Profildaten.</p><p>Bevor Sie diese Option konfigurieren, lesen Sie die Details und Beispiele im folgenden Abschnitt [Informationen zur Verarbeitungsverzögerung](#data-feed-processing-delay).</p> |
+   | [!UICONTROL **Verarbeitungsverzögerung**] | Die Zeitspanne, die Customer Journey Analytics vor dem Verarbeiten einer Daten-Feed-Datei wartet. Alle verspätet eintreffenden Ereignisse, die während der Verarbeitungsverzögerung eingehen, werden im Daten-Feed berücksichtigt. <p>Wählen Sie eine Verzögerung aus, die lang genug ist, damit die langsamsten Daten in Ihrer Verbindung die Verarbeitung abschließen. Wenn die Verzögerung zu kurz ist, werden Daten, die noch verarbeitet werden, nicht in die Daten-Feed-Datei einbezogen.</p><p>Die minimale Verarbeitungsverzögerung beträgt 2 Stunden. Der Standardwert hängt davon ab, ob Ihre Verbindung Analytics-Quell-Connector-Datensätze enthält und ob das Zusammenfügen aktiviert ist. Einige Datentypen erfordern eine längere Verzögerung. Die ausgewählte Verzögerung hängt von den Datentypen in Ihrer Verbindung ab, z. B. Streaming-, Batch-, zugeordnete, Lookup- oder Profildaten.</p><p>Bevor Sie diese Option konfigurieren, lesen Sie die Details und Beispiele im folgenden Abschnitt [Informationen zur Verarbeitungsverzögerung](#data-feed-processing-delay).</p> |
    | [!UICONTROL **Komprimierungsformat**] | Select : Das Komprimierungsformat für die Parquet-Ausgabedateien, die an Ihr Cloud-Ziel gesendet werden. Wählen Sie aus den folgenden Formaten:<ul><li>[!UICONTROL **Schnell**]: Schnelle Komprimierung und Dekomprimierung bei moderaten Dateigrößen. Wird von modernen Datenplattformen wie BigQuery, Snowflake und Apache Spark weithin unterstützt.</li><li>[!UICONTROL **GZip**]: Grob kompatibel, einschließlich mit Tools, die Snappy nicht nativ unterstützen. Empfohlen, wenn Ihre nachgelagerte Pipeline einen weithin anerkannten Komprimierungsstandard erfordert.</li><li>[!UICONTROL **Z Standard (Zstd)**]: Hohe Komprimierungseffizienz mit schneller Dekomprimierung. Geeignet, wenn die Minimierung der Dateigröße eine Priorität ist und Ihre Tools Zstd unterstützen.</li></ul><p>Alle Formate komprimieren Daten in jeder Parquet-Datei spaltenweise, sodass Ihr Data Warehouse weiterhin nur die Spalten lesen kann, die eine Abfrage benötigt.</p><p>Informationen zu den Vorteilen von Parquet und zum Abfragen oder Laden der Dateien nach ihrer Bereitstellung finden Sie unter [Arbeiten mit Parquet-Dateien in Daten-Feeds](/help/components/exports/cja-data-feeds/df-parquet.md).</p> |
 
 1. Konfigurieren Sie auf der Registerkarte [!UICONTROL **Versand**] im Abschnitt [!UICONTROL **Ziel**] das Ziel, an das die Daten gesendet werden sollen.
@@ -305,7 +307,7 @@ In diesem Fall wird die ursprüngliche Kampagne nur dann in der Daten-Feed-Ausga
 
 * Der Benutzer hat sich irgendwann im Verarbeitungsfenster **für die ursprüngliche Kampagne** qualifiziert.
 
-  Wenn sich der Benutzer vor 9 Tagen für die ursprüngliche Kampagne qualifiziert hat, wird die ursprüngliche Kampagne **&#x200B;**&#x200B;in den Daten-Feed aufgenommen. Wenn sich der Benutzer vor 45 Tagen qualifiziert hat, ist die ursprüngliche Kampagne **nicht enthalten**, da sie außerhalb des 30-tägigen Verarbeitungsfensters liegt.
+  Wenn sich der Benutzer vor 9 Tagen für die ursprüngliche Kampagne qualifiziert hat, wird die ursprüngliche Kampagne **** in den Daten-Feed aufgenommen. Wenn sich der Benutzer vor 45 Tagen qualifiziert hat, ist die ursprüngliche Kampagne **nicht enthalten**, da sie außerhalb des 30-tägigen Verarbeitungsfensters liegt.
 
 >[!ENDSHADEBOX]
 
@@ -346,7 +348,16 @@ Verschiedene Datentypen benötigen unterschiedlich viel Zeit, bis sie in Custome
 
 Wählen Sie eine Verarbeitungsverzögerung aus, die lang genug ist, damit die langsamsten Daten in Ihrer Verbindung beide Phasen abschließen. Wenn die Verzögerung zu kurz ist, werden Daten, die noch verarbeitet werden, nicht in die Daten-Feed-Datei einbezogen.
 
-Wenn Sie einen Daten-Feed erstellen, wird die Verarbeitungsverzögerung standardmäßig auf einen empfohlenen Wert basierend auf den Datensätzen in Ihrer Verbindung zurückgesetzt. Wenn beispielsweise das Zusammenfügen für die Verbindung aktiviert ist, ist der Standardwert 6 Stunden. Sie können eine kürzere Verzögerung bis zum 2-Stunden-Minimum auswählen, es wird jedoch eine Warnung angezeigt, da einige Daten möglicherweise nicht im Daten-Feed enthalten sind.
+Wenn Sie einen Daten-Feed erstellen, wird die Verarbeitungsverzögerung standardmäßig auf einen empfohlenen Wert basierend auf den Datensätzen in Ihrer Verbindung zurückgesetzt. Die Basisverzögerung beträgt 2 Stunden. Durch Einschließen eines Analytics-Quell-Connector-Datensatzes werden 2 Stunden hinzugefügt, und durch Aktivieren der Zuordnung für einen beliebigen Datensatz werden 4 Stunden hinzugefügt:
+
+| Datensätze in Ihrer Verbindung | Standard-Verarbeitungsverzögerung |
+|---|---|
+| Mindestens ein Analytics-Quell-Connector-Datensatz und mindestens ein zugeordneter Datensatz | 8 Stunden |
+| Mindestens ein Analytics-Quell-Connector-Datensatz und keine zugeordneten Datensätze | 4 Stunden |
+| Mindestens ein zugeordneter Datensatz und keine Analytics-Quell-Connector-Datensätze | 6 Stunden |
+| Keine zugeordneten Datensätze und keine Analytics-Quell-Connector-Datensätze | 2 Stunden |
+
+Sie können eine kürzere Verzögerung bis zum 2-Stunden-Minimum auswählen, es wird jedoch eine Warnung angezeigt, da einige Daten möglicherweise nicht im Daten-Feed enthalten sind.
 
 #### Phase 1: Daten gelangen in den Data Lake von Experience Platform
 
@@ -355,8 +366,6 @@ Die Ankunftszeiten variieren je nach Art der Daten, die Sie erfassen. Wählen Si
 * **Ereignisdatensätze aus der Edge Network- oder Streaming-Aufnahme**: Normalerweise gelangen Daten innerhalb von 60 Minuten im Data Lake an (siehe [Latenzen](/help/technotes/guardrails.md#latencies)).
 
 * **Analytics-Quell-Connector-Datensätze**: Daten gelangen normalerweise innerhalb von 2,25 Stunden in den Data Lake (siehe [Latenzen](/help/technotes/guardrails.md#latencies)).
-
-  <!--Default delay for Analytics source connector datasets is TBD (Oct 19 decision); add when confirmed.-->
 
 * **Datensätze aus anderen Quell-Connectoren**: Die Latenz variiert je nach Quell-Connector und nach dem Zeitpunkt, zu dem Batches gesendet werden. Die Upstream-Verarbeitung in Experience Platform, z. B. die Datenvorbereitung, kann mehr Zeit hinzufügen.
 
@@ -378,7 +387,7 @@ Die Datenaufnahmezeiten variieren je nachdem, ob für den Datensatz die Zuordnun
 
 * **Nicht zugeordnete Datensätze**: Dies kann bis zu 90 Minuten dauern (siehe [Latenzen](/help/technotes/guardrails.md#latencies)).
 
-* **Zusammengefügte Datensätze**: Beim Zusammenfügen können zusätzlich zu den 90 Minuten, die für nicht zusammengefügte Datensätze erforderlich sind, bis zu 4 Stunden hinzugefügt werden (siehe [Latenzen](/help/technotes/guardrails.md#latencies)). Wenn das Zusammenfügen für die Verbindung aktiviert ist, beträgt die Standardverzögerung 6 Stunden. Daten, die durch eine Zusammenfügungs-Wiederholung aktualisiert werden, sind im Allgemeinen nicht in den Daten-Feed-Dateien enthalten, die bereits verarbeitet wurden.
+* **Zusammengefügte Datensätze**: Beim Zusammenfügen können zusätzlich zu den 90 Minuten, die für nicht zusammengefügte Datensätze erforderlich sind, bis zu 4 Stunden hinzugefügt werden (siehe [Latenzen](/help/technotes/guardrails.md#latencies)). Daten, die durch eine Zusammenfügungs-Wiederholung aktualisiert werden, sind im Allgemeinen nicht in den Daten-Feed-Dateien enthalten, die bereits verarbeitet wurden.
 
 >[!BEGINSHADEBOX]
 
