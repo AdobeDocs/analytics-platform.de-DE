@@ -117,7 +117,7 @@ Sie können ein Panel wie folgt verwalten:
 
 ## Datenansicht
 
-Jedes Bedienfeld ist mit einer [Datenansicht](/help/data-views/data-views.md) verknüpft. Sie können den ![Daten](/help/assets/icons/Data.svg)-**[!UICONTROL *Namen der Datenansicht *]**im Dropdown-Menü oben rechts im Bedienfeld identifizieren.
+Jedes Bedienfeld ist mit einer [Datenansicht](/help/data-views/data-views.md) verknüpft. Sie können den ![Daten](/help/assets/icons/Data.svg)-**[!UICONTROL *Namen der Datenansicht *]**&#x200B;im Dropdown-Menü oben rechts im Bedienfeld identifizieren.
 
 Wenn Sie ein leeres Workspace-Projekt erstellen, ist die Standarddatenansicht für das erste Panel die Datenansicht, an der Sie zuletzt in Customer Journey Analytics gearbeitet haben.
 

@@ -69,7 +69,7 @@ Ein Beispiel für ein Bedienfeld **[!UICONTROL Mehrere Dimension]** mit Rang fü
    1. Select **[!UICONTROL Einkäufe summieren]**
 
 1. Um das vertikale Balkendiagramm in eine Tabelle zu ändern, stellen Sie sicher, dass Sie die Tabelle ausgewählt haben, und wählen Sie **[!UICONTROL Matrix]** aus dem Bereich **[!UICONTROL Visualisierungen]** aus.
-   * Ziehen Sie **[!UICONTROL product_name]** aus **[!UICONTROL Spalten]** und legen Sie das Feld unter **[!UICONTROL product_category]**y in **[!UICONTROL Zeilen]** im Bereich **[!UICONTROL Visualisierung]** ab.
+   * Ziehen Sie **[!UICONTROL product_name]** aus **[!UICONTROL Spalten]** und legen Sie das Feld unter **[!UICONTROL product_category]**&#x200B;y in **[!UICONTROL Zeilen]** im Bereich **[!UICONTROL Visualisierung]** ab.
 
 1. Um die Anzahl der in der Tabelle angezeigten Produkte zu begrenzen, wählen Sie **[!UICONTROL product_name is (All)]** im Bereich **[!UICONTROL Filter]** aus.
 
@@ -196,7 +196,7 @@ Ein Beispiel für ein Bedienfeld **[!UICONTROL Mehrere Dimension]** mit Rang fü
    1. Wählen Sie aus der Liste der Felder **[!UICONTROL , ‣]** und dann **[!UICONTROL Datum]** aus.
       ![Looker-Filter](../assets/uc2-looker-filter.png)
 1. Geben Sie den **[!UICONTROL CC-Datenansichtsdatumsbereich-Filter]** als **[!UICONTROL an, der sich im Bereich]** **[!UICONTROL 2023/01/01]** **[!UICONTROL bis (davor)]** **[!UICONTROL 2024/01/01]** befindet.
-1. Aus dem Abschnitt {0‣cc-Datenansicht ]**in der linken Leiste:**[!UICONTROL 
+1. Aus dem Abschnitt &lbrace;0‣cc-Datenansicht **in der linken Leiste:**
    1. Select **[!UICONTROL Produktkategorie]**.
    1. Select **[!UICONTROL Produktname]**.
 1. Im Abschnitt **[!UICONTROL ‣ Benutzerdefinierte Felder]** in der linken Leiste:
