@@ -32,19 +32,19 @@ ht-degree: 53%
 ---
 # Zeileneinstellungen
 
-Die Zeileneinstellungen variieren je nachdem, welche Komponente Sie in die Tabelle gezogen haben. Um auf die Einstellungen der Tabellenzeilen zuzugreifen![&#x200B; wählen Sie &#x200B;](/help/assets/icons/Setting.svg)Einstellung **[!UICONTROL Einstellungen]** neben einer Dimension, einem Segment, einer Metrik, einem Zeitraum oder einer Aufschlüsselung in jedem dieser Objekte aus.
+Die Zeileneinstellungen variieren je nachdem, welche Komponente Sie in die Tabelle gezogen haben. Um auf die Einstellungen der Tabellenzeilen zuzugreifen, wählen Sie ![Einstellung](/help/assets/icons/Setting.svg) **[!UICONTROL Einstellungen]** neben einer Dimension, einem Segment, einer Metrik, einem Zeitraum oder einer Aufschlüsselung innerhalb jedes dieser Objekte aus.
 
 ![Freiformtabelle mit hervorgehobenem Einstellungssymbol für Metriken](assets/row-settings.png)
 
 | Einstellung | Beschreibung |
 | --- | --- |
-| **[!UICONTROL Aufschlüsselung nach Position:]** | Standardmäßig ist diese Einstellung deaktiviert und die Aufschlüsselungen sind auf statische Zeilenelemente festgelegt. Angenommen, Sie schlüsseln die drei oberen Elemente der Dimension „Seite“ (Startseite, Suchergebnisse, Checkout) nach Marketing-Kanälen auf. Dann verlassen Sie das Projekt und kehren zwei Wochen später zurück. Beim erneuten Öffnen des Projekts haben sich die drei oberen Seiten geändert, und jetzt sind Startseite, Suchergebnisse und Checkout stattdessen die oberen Seiten vier bis sechs. Standardmäßig werden Ihre Aufschlüsselungen des Marketing-Kanals weiterhin unter Startseite, Suchergebnisse und Checkout angezeigt, obwohl sie sich jetzt in den Zeilen 4 bis 6 befinden. <br> Im Gegensatz dazu werden **Aufschlüsselung nach Position** immer die drei obersten Elemente aufgeschlüsselt, unabhängig davon, was sie sind. Wie im Beispiel beschrieben, werden beim erneuten Öffnen des Projekts die Aufschlüsselungen des Marketing-Kanals an die drei Top-Seiten in der Tabelle gebunden. Und nicht an „Startseite“, „Suchergebnisse“ und „Checkout“, die sich jetzt in den Zeilen 4–6 befinden. |
+| **[!UICONTROL Aufschlüsselung nach Position:]** | Standardmäßig ist diese Einstellung deaktiviert und die Aufschlüsselungen sind auf statische Zeilenelemente festgelegt. Angenommen, Sie schlüsseln die drei oberen Elemente der Dimension „Seite“ (Startseite, Suchergebnisse, Checkout) nach Marketing-Kanälen auf. Dann verlassen Sie das Projekt und kehren zwei Wochen später zurück. Beim erneuten Öffnen des Projekts haben sich die drei oberen Seiten geändert, und jetzt sind Startseite, Suchergebnisse und Checkout stattdessen die oberen Seiten vier bis sechs. Standardmäßig werden Ihre Aufschlüsselungen des Marketing-Kanals weiterhin unter „Startseite“, „Suchergebnisse“ und „Checkout“ angezeigt, auch wenn sie sich jetzt in den Zeilen 4 bis 6 befinden. <br> Im Gegensatz dazu werden bei **Aufschlüsselung nach Position** immer die drei obersten Elemente aufgeschlüsselt, unabhängig davon, was sie sind. Wie im Beispiel beschrieben, werden beim erneuten Öffnen des Projekts die Aufschlüsselungen des Marketing-Kanals an die drei Top-Seiten in der Tabelle gebunden. Und nicht an „Startseite“, „Suchergebnisse“ und „Checkout“, die sich jetzt in den Zeilen 4–6 befinden. |
 | **[!UICONTROL Prozentsätze]** | **Prozentsätze nach Spalte berechnen** (Standard): Die in einer Spalte sichtbaren Prozentsätze werden auf der Grundlage der Spaltensumme berechnet. <br>**Prozentsätze nach Zeile berechnen**: Die Prozentsätze in Zellen werden über die Zeile anstatt für die Spalte berechnet. Dabei ist die Gesamtsumme der Nenner. Diese Berechnung ist nützlich für die Trend-Darstellung von Prozentsätzen. |
 | **[!UICONTROL Spaltensummen]** | Diese Einstellungen sind nur für [statische Zeilen](/help/analysis-workspace/visualizations/freeform-table/column-row-settings/manual-vs-dynamic-rows.md) verfügbar. <br> **Als Summe der aktuellen Zeilen anzeigen**: Zeigt eine Client-seitige Summe der Zeilen in der Tabelle, was bedeutet, dass bei der Gesamtsumme die Metriken wie „Besuche“ oder „Personen“ *nicht* dedupliziert werden. <br> **Gesamtsumme anzeigen**: Zeigt eine Server-seitige Summe an, d. h. die Gesamtsumme der deduplizierten Metriken. |
 
 >[!BEGINSHADEBOX]
 
-Unter ![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [Zeilen- und Spalteneinstellungen in einer Freiformtabelle](https://experienceleague.adobe.com/de/docs/analytics-learn/tutorials/analysis-workspace/building-freeform-tables/row-and-column-settings-in-freeform-tables){target="_blank"} finden Sie ein Demovideo.
+Unter ![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [Zeilen- und Spalteneinstellungen in einer Freiformtabelle](https://experienceleague.adobe.com/en/docs/analytics-learn/tutorials/analysis-workspace/building-freeform-tables/row-and-column-settings-in-freeform-tables){target="_blank"} finden Sie ein Demovideo.
 
 {{videoaa}}
 
@@ -91,14 +91,14 @@ Die folgenden zusätzlichen Optionen im Kontextmenü sind verfügbar, wenn ein o
 | **[!UICONTROL Auswahl als CSV herunterladen]** | Zum sofortigen Herunterladen der Dimensionselemente der Visualisierung auf Ihr lokales Gerät. |
 | **[!UICONTROL Auswahl löschen]** | Ausgewählte Zeilen löschen. |
 | **[!UICONTROL Warnhinweis aus Auswahl erstellen]** | Öffnen Sie die [Warnhinweiserstellung](/help/components/c-intelligent-alerts/alert-builder.md), um einen Warnhinweis aus der Auswahl zu erstellen. |
-| **[!UICONTROL Aufschlüsselung]** | Zum Aufschlüsseln des Dimensionselements. Wählen Sie aus der Liste **[!UICONTROL Dimensionen]**, **[!UICONTROL Metriken]**, **[!UICONTROL Segmente]** oder **[!UICONTROL Datumsbereiche]**. Suchen Sie alternativ mit *Suchen* nach einer Komponente. |
+| **[!UICONTROL Aufschlüsselung]** | Zum Aufschlüsseln des Dimensionselements. Select aus der Liste der **[!UICONTROL Dimensionen]**, **[!UICONTROL Metriken]**, **[!UICONTROL Segmente]** oder **[!UICONTROL Datumsbereiche]**. Suchen Sie alternativ mit *Suchen* nach einer Komponente. |
 | **[!UICONTROL Visualisieren]** | Visualisieren Sie die Auswahl mithilfe einer der verfügbaren Visualisierungen. |
 | **[!UICONTROL Trend-Auswahl]** | Erstellen Sie eine Liniendiagramm-Visualisierung mit Trend für die Auswahl. |
 | **[!UICONTROL Nur ausgewählte Zeilen anzeigen]** | Zeigen Sie nur die ausgewählten Zeilen in der Visualisierung an. |
 | **[!UICONTROL Alle Zeilen anzeigen]** | Zum Anzeigen aller Zeilen in der Visualisierung. |
-| **[!UICONTROL Ausgewählte Zeile umbenennen]** | Benennen Sie die ausgewählte Zeile um. Geben Sie **[!UICONTROL Dialogfeld]** Ausgewählte Zeile **[!UICONTROL umbenennen]** einen Namen ein. Wählen Sie **[!UICONTROL OK]**, um zu bestätigen, oder **[!UICONTROL Abbrechen]**, um abzubrechen. Nachdem eine Zeile in einer Freiformtabelle umbenannt wurde, wird der Dimensionsname in der Kopfzeile mit **[!UICONTROL (geändert)]** angehängt und ein ![Zahnradsymbol](/help/assets/icons/Gear.svg) ist verfügbar, um geänderte Zeilen in der Kopfzeile der Dimension zurückzusetzen. Siehe [Inline-Klassifizierungen](#inline-classifications-example). |
-| **[!UICONTROL Ausgewählte Zeilen kombinieren]** | Die ausgewählten Zeilen kombinieren. Geben Sie **[!UICONTROL Dialogfeld]** Ausgewählte Zeilen **[!UICONTROL kombinieren]** einen Namen ein. Wählen Sie **[!UICONTROL OK]**, um zu bestätigen, oder **[!UICONTROL Abbrechen]**, um abzubrechen. Sobald Zeilen in einer Freiformtabelle kombiniert wurden, wird der Dimensionsname in der Kopfzeile mit **[!UICONTROL (geändert) angehängt]** und es steht ein ![Zahnradsymbol](/help/assets/icons/Gear.svg) zur Verfügung, um geänderte Zeilen in der Kopfzeile der Dimension zurückzusetzen. Siehe [Inline-Klassifizierungen](#inline-classifications-example). |
-| **[!UICONTROL Geänderte Zeilen als abgeleitetes Feld erstellen]** | *Sie müssen Customer Journey Analytics-Produktadministrator sein, um diese Option im Kontextmenü anzuzeigen.*<br/> Verfügbar in jeder ausgewählten Zeile einer Freiformtabelle, die durch das Umbenennen oder Kombinieren von Zeilen geändert wird. Wenn diese Option ausgewählt ist[&#x200B; wird die &#x200B;](/help/data-views/derived-fields/derived-fields.md#create-a-derived-field) „Abgeleitetes Feld“ mit den Änderungen geöffnet, die Sie an der bereits vorausgefüllten Freiformtabelle vorgenommen haben. Siehe [Inline-Klassifizierungen](#inline-classifications-example). |
+| **[!UICONTROL Ausgewählte Zeile umbenennen]** | Benennen Sie die ausgewählte Zeile um. Geben Sie **[!UICONTROL Name]** in das Dialogfeld **[!UICONTROL Ausgewählte Zeile umbenennen]** ein. Select **[!UICONTROL OK]** zum Bestätigen oder **[!UICONTROL Abbrechen]** zum Abbrechen. Nachdem eine Zeile in einer Freiformtabelle umbenannt wurde, wird der Dimensionsname in der Kopfzeile mit **[!UICONTROL (geändert)]** angehängt und ein ![Zahnradsymbol](/help/assets/icons/Gear.svg) ist verfügbar, um geänderte Zeilen in der Kopfzeile der Dimension zurückzusetzen. Siehe [Inline-Klassifizierungen](#inline-classifications-example). |
+| **[!UICONTROL Ausgewählte Zeilen kombinieren]** | Die ausgewählten Zeilen kombinieren. Geben Sie **[!UICONTROL Name]** in das Dialogfeld **[!UICONTROL Ausgewählte Zeilen kombinieren]** ein. Select **[!UICONTROL OK]** zum Bestätigen oder **[!UICONTROL Abbrechen]** zum Abbrechen. Sobald Zeilen in einer Freiformtabelle kombiniert sind, wird der Dimensionsname in der Kopfzeile mit **[!UICONTROL (geändert)]** angehängt und ein ![Zahnradsymbol](/help/assets/icons/Gear.svg) ist verfügbar, um geänderte Zeilen in der Kopfzeile der Dimension zurückzusetzen. Siehe [Inline-Klassifizierungen](#inline-classifications-example). |
+| **[!UICONTROL Geänderte Zeilen als abgeleitetes Feld erstellen]** | *Sie müssen Customer Journey Analytics-Produktadministrator sein, um diese Kontextmenüoption sehen zu können.*<br/> Verfügbar für jede ausgewählte Zeile einer Freiformtabelle, die durch das Umbenennen oder Kombinieren von Zeilen geändert wird. Wenn diese Option ausgewählt ist, wird die Schnittstelle [Abgeleitetes Feld](/help/data-views/derived-fields/derived-fields.md#create-a-derived-field) mit den Änderungen geöffnet, die Sie an der bereits vorausgefüllten Freiformtabelle vorgenommen haben. Siehe [Inline-Klassifizierungen](#inline-classifications-example). |
 | **[!UICONTROL Anmerkung aus Auswahl erstellen]** | Öffnen Sie den [Anmerkungsgenerator](/help/components/annotations/create-annotations.md#annotation-builder), um eine Anmerkung für die Auswahl zu erstellen. |
 | **[!UICONTROL Segment aus Auswahl erstellen]** | Öffnen Sie den [Segment Builder](/help/components/segments/seg-builder.md), um ein Segment aus der Auswahl zu erstellen. |
 | **[!UICONTROL Zielgruppe aus Auswahl erstellen]** | Öffnen Sie den [Audience Builder](/help/components/audiences/publish.md#audience-builder), um eine Audience aus der Auswahl zu erstellen. |
@@ -120,41 +120,41 @@ Die folgenden Kontextmenüoptionen sind bei Auswahl der Kopfzeile einer Metriksp
 
 ## Ändern der Zeilenhöhe
 
-Sie können die [Anzeigedichte](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-workspace/build-workspace-project/view-density) eines Projekts auf **[!UICONTROL Kompakt]**, **[!UICONTROL Komfortabel]** und **[!UICONTROL Erweitert]**.
+Sie können die [Anzeigedichte](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/build-workspace-project/view-density) eines Projekts auf **[!UICONTROL Kompakt]**, **[!UICONTROL Komfortabel]** und **[!UICONTROL Erweitert]** einstellen.
 
 
 ## Inline-Klassifizierungen {#inline-classifications-example}
 
 Inline-Klassifizierungen ermöglichen das Umbenennen oder Kombinieren von Zeilen in einer Freiformtabelle. Und um ein abgeleitetes Feld aus den geänderten Zeilen in einer Tabelle zu erstellen.
 
-Das folgende Beispiel zeigt, wie die Kontextmenüoptionen **[!UICONTROL Ausgewählte Zeile umbenennen]**, **[!UICONTROL Ausgewählte Zeilen]** und **[!UICONTROL Geänderte Zeilen als abgeleitetes Feld erstellen]** verwendet werden. und wie die geänderte Freiformtabelle zurückgesetzt wird.
+Das folgende Beispiel zeigt, wie die Kontextmenüoptionen **[!UICONTROL Ausgewählte Zeile umbenennen]**, **[!UICONTROL Ausgewählte Zeilen kombinieren]** und **[!UICONTROL Geänderte Zeilen als abgeleitetes Feld erstellen]** verwendet werden. und wie die geänderte Freiformtabelle zurückgesetzt wird.
 
-* Benennen **[!UICONTROL Kein Wert]** Zeile in **[!UICONTROL Andere]** um.
+* **[!UICONTROL Kein Wert]** Zeile in **[!UICONTROL Andere]** umbenennen.
 
-  1. Wählen Sie **[!UICONTROL Ausgewählte Zeile umbenennen]** aus dem Kontextmenü in der ausgewählten Zeile **[!UICONTROL Kein Wert]** aus.
+  1. Select **[!UICONTROL Ausgewählte Zeile umbenennen]** aus dem Kontextmenü in der ausgewählten Zeile **[!UICONTROL Kein Wert]**.
 
-     ![Wählen Sie die Kontextmenüoption Ausgewählte Zeile umbenennen &#x200B;](assets/context-rename.png)
+     ![Select: Ausgewählte Menüoption für Zeilenkontext umbenennen](assets/context-rename.png)
 
   1. Im Dialogfeld **[!UICONTROL Ausgewählte Zeile umbenennen]**:
 
-     ![Dialogfeld „Ausgewählte Zeile umbenennen](assets/dialog-rename.png)
+     ![Ausgewähltes Zeilendialogfeld umbenennen](assets/dialog-rename.png)
 
-     1. Enter <code>other</code> für **[!UICONTROL Name]**.
-     1. Klicken Sie **[!UICONTROL OK]**.
+     1. <code>Sonstige eingeben</code> für **[!UICONTROL Name]**.
+     1. Select **[!UICONTROL OK]**.
 
-* Kombinieren Sie **[!UICONTROL Männer]** und **[!UICONTROL Frauen]** Zeilen zu einer **[!UICONTROL Erwachsene]** Zeile.
+* Kombinieren Sie **[!UICONTROL Männer]** und **[!UICONTROL Frauen]** Reihen zu einer **[!UICONTROL Erwachsenen]** Reihe.
 
-  1. Wählen Sie **[!UICONTROL Männer]** und **[!UICONTROL Frauen]** Zeilen aus.
-  1. Wählen Sie **[!UICONTROL Ausgewählte Zeilen kombinieren]** aus dem Kontextmenü aus einer der ausgewählten Zeilen aus.
+  1. Select **[!UICONTROL Männer]** und **[!UICONTROL Frauen]** Zeilen.
+  1. Select **[!UICONTROL Ausgewählte Zeilen kombinieren]** aus dem Kontextmenü aus einer der ausgewählten Zeilen.
 
-     ![Menüoption „Ausgewählte Zeilen kombinieren“](assets/context-combine.png)
+     ![Menüoption „Ausgewählte Zeilen kombinieren“ von Select](assets/context-combine.png)
 
   1. Im Dialogfeld **[!UICONTROL Ausgewählte Zeilen kombinieren]**:
 
-     ![Dialogfeld „Ausgewählte Zeile kombinieren](assets/dialog-combine.png)
+     ![Dialogfeld „Ausgewählte Zeile kombinieren“](assets/dialog-combine.png)
 
-     1. Eintreten <code>Erwachsene</code> für **[!UICONTROL Name]**.
-     1. Klicken Sie **[!UICONTROL OK]**.
+     1. <code>Erwachsene eingeben</code> für **[!UICONTROL Name]**.
+     1. Select **[!UICONTROL OK]**.
 
 * Erstellen Sie ein abgeleitetes Feld aus den Änderungen in der Freiformtabelle.
 
@@ -163,17 +163,17 @@ Das folgende Beispiel zeigt, wie die Kontextmenüoptionen **[!UICONTROL Ausgewä
   >  Ein abgeleitetes Feld kann nur aus Änderungen in der Freiformtabelle erstellt werden, wenn Sie Customer Journey Analytics-Produktadministrator sind.
 
 
-  1. Wählen Sie **[!UICONTROL Geänderte Zeilen als abgeleitetes Feld erstellen]** aus dem Kontextmenü für jede ausgewählte Zeile in der geänderten Tabelle aus.
+  1. Select **[!UICONTROL Geänderte Zeilen als abgeleitetes Feld erstellen]** aus dem Kontextmenü für jede ausgewählte Zeile in der geänderten Tabelle.
 
-     ![Wählen Sie die Menüoption Geänderte Zeilen als abgeleitetes Feld erstellen &#x200B;](assets/context-derived.png)
+     ![Menüoption „Geänderte Zeilen als abgeleitetes Feld erstellen“ in Select](assets/context-derived.png)
 
   1. Überprüfen Sie die Definition des abgeleiteten Felds, ändern Sie sie optional und speichern Sie sie basierend auf allen Änderungen in der Tabelle.
 
-     ![Dialogfeld „Abgeleitetes Feld erstellen“](assets/dialog-derived.png)
+     ![Dialogfeld zum Erstellen abgeleiteter Felder](assets/dialog-derived.png)
 
 * Setzen Sie die Freiformtabelle auf den Status vor den Änderungen zurück.
 
-  1. Klicken Sie ![Zahnrad](/help/assets/icons/Gear.svg) neben **[!UICONTROL _Dimensionsname _(geändert)]**.
-  1. Wählen **[!UICONTROL Geänderte Zeilen zurücksetzen]** aus dem **[!UICONTROL Geänderte Zeilen]**-Popup.
+  1. Select ![Zahnrad](/help/assets/icons/Gear.svg) neben **[!UICONTROL _Dimensionsname _(geändert)]**.
+  1. Select **[!UICONTROL Geänderte Zeilen zurücksetzen]** im Popup **[!UICONTROL Geänderte Zeilen]**.
 
      ![Freiformtabelle zurücksetzen](assets/popup-reset.png)

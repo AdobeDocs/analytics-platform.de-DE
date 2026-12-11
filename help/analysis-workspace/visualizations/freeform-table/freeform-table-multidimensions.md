@@ -42,7 +42,7 @@ Sie können Filter, Sortierung, Aufschlüsselungen und mehr auf Freiformtabellen
 
 ## Verkettete Dimensionselemente
 
-Wenn Sie [einer Freiformtabelle mehrere Dimensionsspalten hinzufügen](#add-multiple-dimension-columns) verhält sich jede Zeile mit Dimensionselementen wie ein einzelnes verkettetes Dimensionselement. Mit dieser Funktion können Sie Metrikdaten für bestimmte Kombinationen von Dimensionen anzeigen.
+Wenn Sie [einer Freiformtabelle mehrere Dimensionsspalten hinzufügen](#add-multiple-dimension-columns), verhält sich jede Zeile mit Dimensionselementen wie ein einzelnes verkettetes Dimensionselement. Mit dieser Funktion können Sie Metrikdaten für bestimmte Kombinationen von Dimensionen anzeigen.
 
 Nehmen wir zum Beispiel eine Freiformtabelle mit den Dimensionsspalten _Stadt_, _Gerätetyp_ und _Tag des Monats_ und der Metrik _Ereignisse_. Die 3 Dimensionselemente in der ersten Zeile dieser Tabelle werden zu einem einzigen verketteten Dimensionselement, das zeigt, dass am 30. Tag des Monats 2.056 Ereignisse in Mumbai von Mobiltelefonen aus stattfanden.
 
@@ -63,19 +63,19 @@ Sie können mehrere Dimensionsspalten gleichzeitig oder stapelweise hinzufügen.
 
 1. Erstellen Sie in Analysis Workspace eine Freiformtabelle.
 
-   Weitere Informationen finden Sie unter [Hinzufügen von Visualisierungen zu einem Bedienfeld](/help/analysis-workspace/visualizations/freeform-analysis-visualizations.md#add-visualizations-to-a-panel) in [Übersicht über Visualisierungen](/help/analysis-workspace/visualizations/freeform-analysis-visualizations.md).
+   Weitere Informationen finden Sie unter [Hinzufügen von Visualisierungen zu einem Bedienfeld](/help/analysis-workspace/visualizations/freeform-analysis-visualizations.md#add-visualizations-to-a-panel) in der [Übersicht über Visualisierungen](/help/analysis-workspace/visualizations/freeform-analysis-visualizations.md).
 
 1. Fügen Sie Dimensionen zur Freiformtabelle hinzu. Sie können Dimensionen einzeln hinzufügen oder mehrere Dimensionen gleichzeitig hinzufügen.
 
-   * Ziehen Sie Dimensionen einzeln in die Freiformtabelle. Platzieren Sie zusätzliche Dimensionsspalten links oder rechts von vorhandenen Dimensionsspalten in der Tabelle. An der Stelle, an **[!UICONTROL die neue Spalte erstellt wird, wird eine blaue vertikale]** Hinzufügen“ angezeigt.
+   * Ziehen Sie Dimensionen einzeln in die Freiformtabelle. Platzieren Sie zusätzliche Dimensionsspalten links oder rechts von vorhandenen Dimensionsspalten in der Tabelle. An der Stelle, an der die neue Spalte erstellt wird, wird eine blaue vertikale Zeile **[!UICONTROL Hinzufügen]** angezeigt.
 
-     ![Ziehen einzelner Dimensionen](assets/dimensions-add-individually.png)
+     ![Einzelne Dimensionen ziehen](assets/dimensions-add-individually.png)
 
-   * Wählen Sie im Komponentenmenü bis zu 5 Dimensionen aus und ziehen Sie sie in die Freiformtabelle. Dimensionen werden der Tabelle von links nach rechts in der Reihenfolge hinzugefügt, in der Sie sie auswählen.
+   * Select kann bis zu 5 Dimensionen im Komponentenmenü anzeigen und in die Freiformtabelle ziehen. Dimensionen werden der Tabelle von links nach rechts in der Reihenfolge hinzugefügt, in der Sie sie auswählen.
 
      Um mehrere Dimensionen auszuwählen, halten Sie die ***Befehlstaste*** (auf Mac) oder die ***Strg***-Taste (auf Windows) gedrückt.
 
-     ![Ziehen mehrerer Dimensionen](assets/dimensions-add-multiple.png)
+     ![Mehrere Dimensionen ziehen](assets/dimensions-add-multiple.png)
 
 1. Zeigen Sie jede Tabellenzeile als einzelnes Dimensionselement an. Weitere Informationen finden Sie unter [Verkettete Dimensionselemente](#concatenated-dimension-items).
 
@@ -83,7 +83,7 @@ Sie können mehrere Dimensionsspalten gleichzeitig oder stapelweise hinzufügen.
 
 Sie können Filtern und Sortieren auf Spalten in einer Freiformtabelle anwenden. Sie können die Daten einer Freiformtabelle nach beliebigen Spalten sortieren, unabhängig davon, ob es sich um Dimensionen oder Metriken handelt. Sie können auch nach mehreren Spalten gleichzeitig sortieren.
 
-Weitere Informationen finden Sie [Freiformtabellen filtern und sortieren](/help/analysis-workspace/visualizations/freeform-table/filter-and-sort.md).
+Weitere Informationen finden Sie unter [Freiformtabellen filtern und sortieren](/help/analysis-workspace/visualizations/freeform-table/filter-and-sort.md).
 
 ## Mehrere Dimensionsspalten und Aufschlüsselungen
 
@@ -101,13 +101,13 @@ Mehrere Dimensionsspalten ermöglichen Folgendes:
 
 * Verketten von Dimensionselementen in separate Datenzeilen über mehrere Dimensionen hinweg.
 
-* Dimensionselemente nur dann in verketteten Zeilen einbeziehen, wenn Dimensionselemente für jede Dimensionsspalte in der Tabelle gelten. Verwenden Sie dazu den Spaltenfilter, um die Auswahl der Einstellung &quot;**[!UICONTROL einschließen“]** jede Dimensionsspalte aufzuheben.
+* Dimensionselemente nur dann in verketteten Zeilen einbeziehen, wenn Dimensionselemente für jede Dimensionsspalte in der Tabelle gelten. Verwenden Sie dazu den Spaltenfilter, um die Auswahl der Einstellung **[!UICONTROL Kein Wert einschließen“]** für jede Dimensionsspalte aufzuheben.
 
-  Weitere Informationen finden Sie unter [Sortieren von Tabellen nach mehreren Spalten (erweiterte Sortierung)](#sort-tables-by-multiple-columns-advanced-sorting).
+  Weitere Informationen finden Sie unter [Tabellen nach mehreren Spalten sortieren (erweiterte Sortierung)](#sort-tables-by-multiple-columns-advanced-sorting).
 
 * Sortieren Sie Daten nach mehreren Dimensions- und Metrikspalten, um mehr benutzerdefinierte Daten anzuzeigen.
 
-  Weitere Informationen finden Sie unter [Sortieren von Tabellen nach mehreren Spalten (erweiterte Sortierung)](#sort-tables-by-multiple-columns-advanced-sorting)
+  Weitere Informationen finden Sie unter [Tabellen nach mehreren Spalten sortieren (erweiterte Sortierung)](#sort-tables-by-multiple-columns-advanced-sorting)
 
 Aufschlüsselungen ermöglichen Folgendes:
 
@@ -117,13 +117,13 @@ Aufschlüsselungen ermöglichen Folgendes:
 
 Wenn Sie einer Tabelle mit mehreren Dimensionsspalten eine Aufschlüsselung hinzufügen, gilt die Aufschlüsselung für das verkettete Dimensionselement (über alle Dimensionsspalten hinweg) in der Zeile, in der Sie es hinzufügen.
 
-![Beispiel für eine Aufschlüsselung mit mehreren Sortierungen](assets/dimensions-multiple-sort-breakdown.png)
+Beispiel für eine ![Aufschlüsselung mit mehreren Sortierungen](assets/dimensions-multiple-sort-breakdown.png)
 
 Darüber hinaus können Sie innerhalb einer Aufschlüsselung mehrere Dimensionsspalten hinzufügen. Jede Reihe von Dimensionselementen innerhalb der Aufschlüsselung verhält sich auch wie ein einzelnes verkettetes Dimensionselement.
 
 <!-- Add a screenshot of a breakdown with multiple cllumns, then add this sentence: "For example, you can break down the first dimension item in this table by a new concatenated dimension item that shows..." -->
 
-Weitere Informationen zum Hinzufügen einer Aufschlüsselung finden Sie unter [Dimensionen &#x200B;](/help/components/dimensions/t-breakdown-fa.md).
+Weitere Informationen zum Hinzufügen einer Aufschlüsselung finden Sie unter [Dimensionen aufschlüsseln](/help/components/dimensions/t-breakdown-fa.md).
 
 ## Erstellen eines Segments basierend auf einem Dimensionselement, das sich über mehrere Dimensionsspalten erstreckt
 

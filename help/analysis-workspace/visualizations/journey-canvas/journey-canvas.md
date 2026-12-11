@@ -75,15 +75,15 @@ ht-degree: 95%
 
 >[!BEGINSHADEBOX]
 
-_In diesem Artikel wird die Journey-Arbeitsflächen-Visualisierung in_![CustomerJourneyAnalytics](/help/assets/icons/CustomerJourneyAnalytics.svg) _&#x200B;**Customer Journey Analytics**._<br/>_Siehe [Übersicht über das Journey-Arbeitsflächen](https://experienceleague.adobe.com/de/docs/analytics/analyze/analysis-workspace/visualizations/journey-canvas/journey-canvas) für die_![AdobeAnalytics](/help/assets/icons/AdobeAnalytics.svg) _&#x200B;**Adobe Analytics**-Version dieses Artikels._
+_In diesem Artikel wird die Visualisierung der Journey-Arbeitsfläche in_ ![CustomerJourneyAnalytics](/help/assets/icons/CustomerJourneyAnalytics.svg) _**Customer Journey Analytics** dokumentiert._<br/>_Siehe [Übersicht über die Journey-Arbeitsfläche](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/visualizations/journey-canvas/journey-canvas) für die_ ![AdobeAnalytics](/help/assets/icons/AdobeAnalytics.svg) _**Adobe Analytics**-Version dieses Artikels._
 
 >[!ENDSHADEBOX]
 
-Die Journey-Arbeitsflächenvisualisierung hilft Ihnen, die Journey zu analysieren und tiefgreifende Erkenntnisse zu gewinnen, die Sie Ihren Benutzenden sowie Kundinnen und Kunden bereitstellen können. Sie ermöglicht es Ihnen, eine Journey von Grund auf neu zu definieren oder eine Journey von Journey Optimizer anzuzeigen. Dort sehen Sie dann, wie Personen die Journey verlassen haben (ausgestiegen sind) oder fortgesetzt (durchlaufen) haben.
+Die Visualisierung „Journey-Arbeitsfläche“ hilft Ihnen, Journeys zu analysieren und tiefgreifende Erkenntnisse über die Journeys zu gewinnen, die Sie Ihren Benutzenden sowie Kunden und Kundinnen bereitstellen. Sie ermöglicht es Ihnen, eine Journey von Grund auf neu zu definieren oder eine Journey aus Journey Optimizer anzuzeigen und dann zu sehen, wie Personen die Journey verlassen haben (ausgestiegen sind) oder sie weiter durchlaufen haben (durchgelaufen sind).
 
 Sie können [Analysen von Benutzer-Journeys erstellen](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md), indem Sie eine beliebige Kombination aus Ereignissen, Dimensionselementen, Filtern und Datumsbereichen verwenden, um Journey-Knoten zu erstellen. Verbinden Sie die Knoten, um den Journey-Fluss zu erstellen, und schließen Sie mehrere Pfade und Entscheidungspunkte ein. Ziehen Sie Knoten auf die Arbeitsfläche, um die Ereignisse und Bedingungen der Journey neu anzuordnen. Daten werden bei Änderungen in Echtzeit aktualisiert.
 
-[Knoten sind &#x200B;](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md#logic-when-connecting-nodes) „Eventueller Pfad“ verbunden, d. h. Besucher werden gezählt, solange sie letztendlich von einem Knoten zum anderen wechseln, unabhängig von Ereignissen, die zwischen den beiden Knoten auftreten. Die Zeit, die Benutzenden für das Fortbewegen auf dem Pfad zugeteilt wird, wird durch die Container-Einstellung bestimmt.
+[Knoten sind verbunden](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md#logic-when-connecting-nodes) als „Endpunktpfad“, d. h. Besucher werden gezählt, solange sie letztendlich von einem Knoten zum anderen wechseln, unabhängig von Ereignissen, die zwischen den beiden Knoten auftreten. Die Zeit, die Benutzenden für das Fortbewegen auf dem Pfad zur Verfügung steht, wird durch die Container-Einstellung bestimmt.
 
 ![Journey-Arbeitsfläche](assets/journey-canvas.png)
 
@@ -97,7 +97,7 @@ Zu den wichtigsten Funktionen der Visualisierung „Journey-Arbeitsfläche“ ge
 
 * Drag-and-Drop-Interaktionen zum Hinzufügen von Komponenten zur Arbeitsfläche und zum Neupositionieren vorhandener Knoten.
 
-* Die Option zum Erstellen von Benutzer-Journey-Analysen innerhalb der Journey-Arbeitsfläche oder zum automatischen Erstellen von Benutzer-Journey-Analysen auf der Grundlage von Journey Optimizer-Journeys.
+* Die Option, Benutzer-Journey-Analysen auf der Journey-Arbeitsfläche aufzubauen oder sie automatisch auf der Grundlage von Journey Optimizer-Journeys zu erstellen.
 
 ## Potenzielle Erkenntnisse
 
@@ -123,14 +123,14 @@ Beachten Sie bei der Interpretation dieser Beschriftung Folgendes:
 
 * Die Berechnung der Konversionsrate hängt vom Typ der Journey ab (die Anzahl der Start- und Endknoten in der Journey und ob sich die Pfade zwischen ihnen schneiden).
 
-  Die folgende Tabelle beschreibt, wie die Konversionsraten anhand des Journey-Typs berechnet werden:
+  Die folgende Tabelle beschreibt, wie die Konversionsrate basierend auf dem Journey-Typ berechnet wird:
 
   | Journey-Typ | Berechnung der Konversionsrate | Beispiel |
   |---------|----------|---------|
   | **Ein einzelner Startknoten und ein einzelner Endknoten** | Die Konversionsrate wird berechnet, indem die Zahl des Endknotens durch die Zahl des Startknotens dividiert wird. | ![Journey mit mehreren Starts, die zu einem gemeinsamen Knoten zusammenlaufen](assets/journey-canvas-single-path.png) |
-  | **Ein einzelner Startknoten und mehrere Endknoten** | Die Konversionsrate wird berechnet, indem der Endknoten mit der höchsten Zahl gefunden und durch die Zahl des Startknotens dividiert wird. | ![Journey mit mehreren Starts, die zu einem gemeinsamen Knoten zusammenlaufen](assets/journey-canvas-singlestart-multiend.png) |
+  | **Ein einzelner Startknoten und mehrere Endknoten** | Die Konversionsrate wird berechnet, indem der Endknoten mit der höchsten Zahl ermittelt und diese Zahl durch die Zahl des Startknotens dividiert wird. | ![Journey mit mehreren Starts, die zu einem gemeinsamen Knoten zusammenlaufen](assets/journey-canvas-singlestart-multiend.png) |
   | **Mehrere eigenständige Pfade, wobei jeder Pfad einen einzelnen Start- und einen einzelnen Endknoten enthält** | Die Konversionsrate wird berechnet, indem die Zahl des Endknotens durch die Zahl des Startknotens dividiert wird. Der Pfad mit der höchsten Konversionsrate wird in der Beschriftung beschrieben. | ![Journey mit mehreren Starts, die zu einem gemeinsamen Knoten zusammenlaufen](assets/journey-canvas-multi-start-separate.png) |
-  | **Mehrere Startknoten, an einem beliebigen Punkt in der Journey zu einem gemeinsamen Knoten zusammenlaufen** | Die Konversionsrate wird berechnet, indem der Endknoten mit der höchsten Zahl gefunden und durch die Zahl des Startknotens mit der niedrigsten Zahl dividiert wird. | ![Journey mit mehreren Starts, die zu einem gemeinsamen Knoten zusammenlaufen](assets/journey-canvas-multi-start-converge.png) |
+  | **Mehrere Startknoten, an einem beliebigen Punkt in der Journey zu einem gemeinsamen Knoten zusammenlaufen** | Die Konversionsrate wird berechnet, indem der Endknoten mit der höchsten Zahl ermittelt und diese Zahl durch die Zahl des Startknotens mit der niedrigsten Zahl dividiert wird. | ![Journey mit mehreren Starts, die zu einem gemeinsamen Knoten zusammenlaufen](assets/journey-canvas-multi-start-converge.png) |
 
 ### Fallthrough, Fallout und mehr
 
@@ -142,17 +142,17 @@ Im Folgenden finden Sie einige Beispiele für weitere Erkenntnisse, die Sie auf 
 
 * Die Anzahl und der Prozentsatz der Personen, die an einem bestimmten Knoten der Journey angekommen sind
 
-* Der häufigste Schritt, der nach oder vor einem bestimmten Knoten des Journey erfolgte
+* Der häufigste Schritt, der nach oder vor einem bestimmten Journey-Knoten erfolgte
 
 #### Fallout
 
-* Die Knoten der Journey, an denen die Personen am häufigsten aus der Journey ausgestiegen sind (kamen nie an einem der unmittelbar nächsten Knoten an)
+* Die Journey-Knoten, an denen Personen am häufigsten aus der Journey ausgestiegen sind (sie kamen nie an einem der unmittelbar nächsten Knoten an)
 
 #### Zusätzliche Daten für jeden Knoten
 
-* Fügen Sie für jeden Knoten der Journey eine Aufschlüsselungsdimension hinzu, um zusätzliche Daten für diesen bestimmten Knoten anzuzeigen
+* Fügen Sie für jeden Knoten der Journey eine Aufschlüsselungsdimension hinzu, um zusätzliche Daten für diesen bestimmten Knoten anzuzeigen.
 
-## Auswählen zwischen den Visualisierungen „Journey-Arbeitsfläche“, „Fallout“ oder „Flussvisualisierung“
+## Wählen Sie zwischen den Visualisierungen „Journey-Arbeitsfläche“, „Fallout“ oder „Flow“.
 
 Die Visualisierung „Journey-Arbeitsflächen“ weist Ähnlichkeiten mit der Visualisierung [Fallout](/help/analysis-workspace/visualizations/fallout/fallout-flow.md) und der Visualisierung [Fluss](/help/analysis-workspace/visualizations/c-flow/flow.md) auf, jedoch mit wichtigen Unterschieden.
 
@@ -184,7 +184,7 @@ Verwenden Sie [die Tabelle oben](#understand-the-differences), um die Unterschie
 >
 >Wenn Ihre Organisation keinen Zugriff auf Journey Optimizer hat, können Sie weiterhin [Analysen auf der Journey-Arbeitsfläche erstellen](#build-analyses-in-customer-journey-analytics).
 
-Das Analysieren von Journey Optimizer-Journeys auf der Journey-Arbeitsfläche bietet tiefgreifende, umsetzbare Erkenntnisse in die Interaktion von Personen mit einer Journey.
+Die Analyse von Journey Optimizer-Journeys auf der Journey-Arbeitsfläche bietet tiefgreifende, umsetzbare Erkenntnisse darüber, wie Personen mit einer Journey interagieren.
 
 Wenn Sie eine Journey Optimizer-Journey auf der Journey-Arbeitsfläche analysieren, wird die Journey in der gleichen Reihenfolge, Sequenz und Struktur angezeigt wie in Journey Optimizer. Wenn Sie auf der Journey-Arbeitsfläche wesentliche Änderungen an einer Journey vornehmen, [werden Änderungen nicht mehr über Journey Optimizer synchronisiert](#synchronization-between-journey-optimizer-and-journey-canvas).
 
@@ -214,7 +214,7 @@ Die Verwendung der Journey-Arbeitsfläche zur Analyse von in Journey Optimizer e
 
 * Vieles mehr
 
-### Synchronisation zwischen Journey Optimizer und der Journey-Arbeitsfläche
+### Synchronisation zwischen Journey Optimizer und Journey-Arbeitsfläche
 
 Beachten Sie die folgenden Verhaltensweisen, um die Synchronisierung zwischen Journey Optimizer und der Journey-Arbeitsfläche zu verstehen:
 
@@ -230,7 +230,7 @@ Beachten Sie die folgenden Verhaltensweisen, um die Synchronisierung zwischen Jo
 
   Bei Verwendung eines Links des Typs „Für alle freigeben“ werden Änderungen, die in Journey Optimizer vorgenommen wurden, erst dann auf der Journey-Arbeitsfläche angezeigt, wenn das Projekt in Customer Journey Analytics gespeichert wurde.
 
-  Weitere Informationen zu Links des Typs „Für alle freigeben“ finden Sie unter [Freigeben eines Projekts für alle (keine Anmeldung erforderlich)](/help/analysis-workspace/curate-share/share-projects.md#share-a-project-with-anyone-no-login-required) in [Projekte freigeben](/help/analysis-workspace/curate-share/share-projects.md).
+  Weitere Informationen zu Links des Typs „Für alle freigeben“ finden Sie unter [Projekt für alle freigeben (keine Anmeldung erforderlich)](/help/analysis-workspace/curate-share/share-projects.md#share-a-project-with-anyone-no-login-required) in [Projekte freigeben](/help/analysis-workspace/curate-share/share-projects.md).
 
 ### Unterschiede nach dem Ändern einer Journey auf der Journey-Arbeitsfläche {#differences-after-modifying}
 
@@ -266,7 +266,7 @@ Das Feld [!UICONTROL **Knotentyp**] ist nur in Journey Optimizer verfügbar. Es 
 
 Änderungen an einer Journey in Journey Optimizer werden nur dann mit der Journey-Arbeitsfläche synchronisiert, wenn die Journey auf der Journey-Arbeitsfläche unverändert bleibt.
 
-Nachdem Sie eine Journey Optimizer-Journey auf der Journey-Arbeitsfläche geändert haben, werden Änderungen, die Sie in Journey Optimizer an der Journey vornehmen, nicht auf der Journey-Arbeitsfläche widergespiegelt. Um die Änderungen auf der Journey-Arbeitsfläche anzuzeigen, können Sie die Journey löschen und [auf der Journey-Arbeitsfläche neu erstellen](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md).
+Nachdem Sie eine Journey Optimizer-Journey auf der Journey-Arbeitsfläche geändert haben, werden Änderungen, die Sie in Journey Optimizer an der Journey vornehmen, nicht in der Journey-Arbeitsfläche widergespiegelt. Um die Änderungen auf der Journey-Arbeitsfläche anzuzeigen, können Sie die Journey löschen und [auf der Journey-Arbeitsfläche neu erstellen](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md).
 
 ### Terminologische Unterschiede zwischen Journey Optimizer und Customer Journey Analytics
 
@@ -274,15 +274,15 @@ Bestimmte Begriffe, die in Journey Optimizer eine Sache bedeuten, haben in Custo
 
 | Begriff | Journey-Arbeitsfläche | Journey Optimizer |
 |---------|----------|---------|
-| **Ereignis** | Eine von mehreren Standardmetriken, die in Customer Journey Analytics verfügbar sind. Diese Metrik zählt Aspekte wie Umsatz, Abonnements oder generierte Leads. | Die Aktivitätskategorie, in der eine personalisierte Journey, z. B. ein Online-Kauf, ausgelöst wird. |
+| **Ereignis** | Eine von mehreren Standardmetriken, die in Customer Journey Analytics verfügbar sind. Diese Metrik zählt Aspekte wie Umsatz, Abonnements oder generierte Leads. | Die Aktivitätskategorie, die eine personalisierte Journey auslöst, zum Beispiel ein Online-Kauf. |
 
-### Analysieren einer Journey Optimizer-Journey auf der Journey-Arbeitsfläche
+### Journey Optimizer-Journey auf der Journey-Arbeitsfläche analysieren
 
 Informationen zum Analysieren einer Journey Optimizer-Journey auf der Journey-Arbeitsfläche finden Sie unter [Konfigurieren einer Visualisierung „Journey-Arbeitsfläche“](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md).
 
-## Erstellen von Analysen auf der Journey-Arbeitsfläche
+## Analysen auf der Journey-Arbeitsfläche aufbauen
 
-Sie können Analysen auf der Journey-Arbeitsfläche erstellen, die auf beliebigen in Analysis Workspace verfügbaren Dimensionen oder Metriken basieren. Sie können auch Journeys analysieren, die in Journey Optimizer erstellt wurden. Weitere Informationen finden Sie unter [Konfigurieren einer Visualisierung „Journey-Arbeitsfläche“](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md).
+Sie können Analysen auf der Journey-Arbeitsfläche aufbauen, die auf beliebigen in Analysis Workspace verfügbaren Dimensionen oder Metriken basieren. Sie können auch Journeys analysieren, die in Journey Optimizer erstellt wurden. Weitere Informationen finden Sie unter [Konfigurieren einer Visualisierung „Journey-Arbeitsfläche“](/help/analysis-workspace/visualizations/journey-canvas/configure-journey-canvas.md).
 
 
 >[!MORELIKETHIS]

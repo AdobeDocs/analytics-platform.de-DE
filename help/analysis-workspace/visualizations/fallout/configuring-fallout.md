@@ -37,17 +37,17 @@ Sie können sogar Segmente innerhalb eines Touchpoints hinzufügen. Vielleicht m
 
 Fallout-Visualisierungen haben keine Beschränkung hinsichtlich der Anzahl der Touchpoints, die Sie hinzufügen können, oder der Anzahl der Komponenten, die Sie verwenden können.
 
-Sie können Pfade für Dimensionen, Metriken und Segmente erstellen. Nehmen wir zum Beispiel an, dass jemand `shoes, shirt` auf einer Seite betrachtet, und auf der nächsten Seite `shirt, socks`. Der nächste Produktflussbericht von Schuhe wird „Shirt und Socken“ lauten, NICHT „Shirt“.
+Sie können Pfade für Dimensionen, Metriken und Segmente erstellen. Angenommen, jemand betrachtet `shoes, shirt` auf einer Seite und auf der nächsten Seite `shirt, socks`. Der nächste Bericht zum Produktfluss von Schuhe wird „Shirt und Socken“ lauten, NICHT „Shirt“.
 
 ## Verwenden
 
 1. Fügen Sie eine Visualisierung des Typs ![ConversionFunnel](/help/assets/icons/ConversionFunnel.svg) **[!UICONTROL Fallout]** hinzu. Weitere Informationen finden Sie unter [Hinzufügen einer Visualisierung in einem Bedienfeld](../freeform-analysis-visualizations.md#add-visualizations-to-a-panel).
 
-1. Ziehen Sie eine Komponente in das **[!UICONTROL Touchpoint hinzufügen]** Dropdown-Menü.
+1. Ziehen Sie eine Komponente in das Dropdown-Menü **[!UICONTROL Touchpoint hinzufügen]**.
 
    >[!TIP]
    >
-   >Sie können dem Fallout-Bericht eine einzelne Seite statt der gesamten Dimension hinzufügen. Klicken Sie auf den Pfeil nach rechts ![ChevronRight](/help/assets/icons/ChevronRight.svg) auf der Seitendimension, um eine bestimmte Seite auszuwählen, z. B **[!UICONTROL &quot;]**&quot;, die dem Fallout-Bericht hinzugefügt werden soll.
+   >Sie können dem Fallout-Bericht eine einzelne Seite statt der gesamten Dimension hinzufügen. Klicken Sie auf den Pfeil nach rechts ![Pfeil nach rechts](/help/assets/icons/ChevronRight.svg) auf der Seitendimension, um eine bestimmte Seite auszuwählen, z. B. **[!UICONTROL Home]**, die dem Fallout-Bericht hinzugefügt werden soll.
 
    ![Die Startseite aus der Dimension „Seite“, die in das Feld „Touchpoint hinzufügen“ gezogen wurde.](assets/fallout-drag.png)
 
@@ -67,9 +67,9 @@ Sie können Pfade für Dimensionen, Metriken und Segmente erstellen. Nehmen wir 
 
    * Ordnen Sie Touchpoints neu an, indem Sie sie in der Fallout-Hierarchie auf eine andere Ebene ziehen.
 
-   * Kombinieren Sie zwei Touchpoints, indem Sie einen Touchpoint auf einen anderen ziehen. Touchpoint ablegen, wenn das Wort &quot;**[!UICONTROL &quot;]**.
+   * Kombinieren Sie zwei Touchpoints, indem Sie einen Touchpoint auf einen anderen ziehen. Touchpoint ablegen, wenn das Wort **[!UICONTROL Kombinieren]** angezeigt wird.
 
-   * Einschränken einzelner Touchpoints auf das nächste Ereignis (im Gegensatz zu *letztendlich*) im Pfad. Unter jedem Touchpoint gibt es einen Selektor mit den Optionen **[!UICONTROL Eventueller Pfad]** und **[!UICONTROL Nächstes Ereignis]**, wie hier gezeigt:
+   * Einschränken einzelner Touchpoints auf das nächste Ereignis (im Gegensatz zu *schließlich*) im Pfad. Unter jedem Touchpoint befindet sich ein Selektor mit den Optionen **[!UICONTROL Eventueller Pfad]** und **[!UICONTROL Nächstes Ereignis]**, wie hier gezeigt:
 
      | Option | Beschreibung |
      |---|---|
@@ -100,9 +100,9 @@ Im Rahmen der Visualisierung sind bestimmte Kontextmenüoptionen verfügbar.
 
 Sie können auf eine der folgenden Arten auf das Kontextmenü zugreifen:
 
-* Bewegen Sie den Mauszeiger über einen Touchpoint in der Visualisierung und wählen Sie dann **[!UICONTROL Zum Analysieren klicken]** aus.
+* Bewegen Sie den Mauszeiger über einen Touchpoint in der Visualisierung und wählen Sie **[!UICONTROL Zum Analysieren klicken]**.
 
-  ![Zugriff auf das Kontextmenü über den Mauszeiger](assets/fallout-tooltip-analyze.png)
+  ![Zugreifen auf das Kontextmenü über den Mauszeiger](assets/fallout-tooltip-analyze.png)
 
 * Klicken Sie mit der rechten Maustaste auf einen Touchpoint in der Visualisierung.
 
@@ -114,11 +114,11 @@ Die folgenden Optionen des Kontextmenüs sind verfügbar:
 
 | Option | Beschreibung |
 |--- |--- |
-| **[!UICONTROL Trend-Touchpoint]** | Zeigt Trend-Daten für einen Touchpoint in einem Liniendiagramm mit einigen vorab definierten Anomalieerkennungsdaten an. |
-| **[!UICONTROL Trend-Touchpoint (%)]** | Trend für den gesamten Fallout-Prozentsatz. |
+| **[!UICONTROL Trend-Touchpoint]** | Zeigt Trend-Daten für einen Touchpoint in einem Liniendiagramm mit einigen vorkonfigurierten Anomalieerkennungsdaten an. |
+| **[!UICONTROL Trend-Touchpoint (%)]** | Zeigt den Trend für den gesamten Fallout-Prozentsatz. |
 | **[!UICONTROL Trend aller Touchpoints (%)]** | Trend für alle Touchpoint-Prozentsätze im Fallout (außer **[!UICONTROL Alle Personen]**, falls vorhanden) im selben Diagramm |
-| **[!UICONTROL Aufschlüsselung des Fallthroughs an diesem Touchpoint]** | Zeigt an, was Personen zwischen zwei Touchpoints (diesem und dem nächsten Touchpoint) getan haben, wenn sie sich zum nächsten Touchpoint fortbewegt haben. Diese Option erstellt eine Freiformtabelle, die Ihre Dimensionen enthält. Sie können Dimensionen und andere Elemente der Tabelle ersetzen. Beispiel: eine Tabelle mit der Beschriftung **[!UICONTROL Durchlauf: Alle Personen > Seite ist gleich einer der Startseiten]** und **[!UICONTROL Seite]** als Dimension und **[!UICONTROL Personen]** segmentiert durch das [Nur-Projekt-Schnellsegment](/help/components/segments/seg-quick.md)**[!UICONTROL Durchlauf: Alle Personen > Seite ist gleich einer der]**. Überprüfen Sie das Segment, um zu verstehen, wie das Fallthrough-Segment bestimmt wird. |
-| **[!UICONTROL Aufschlüsselung des Fallouts an diesem Touchpoint]** | Zeigt an, was Benutzer, die es nicht über die funnel geschafft haben, unmittelbar nach dem ausgewählten Schritt getan haben. Diese Option erstellt eine Freiformtabelle, die Ihre Dimensionen enthält. Sie können Dimensionen und andere Elemente der Tabelle ersetzen. Beispiel: Eine Tabelle mit der Beschriftung **[!UICONTROL Fallout: Personen > Seite entspricht einer der]** und **[!UICONTROL Seite]** als Dimension und **[!UICONTROL Personen]** segmentiert durch das [Nur-Projekt-Schnellsegment](/help/components/segments/seg-quick.md)**[!UICONTROL Fallthrough: Alle Besucher > Seite entspricht einer der]** Segmente als Metrik enthält. Überprüfen Sie das Segment, um zu verstehen, wie das Fallout-Segment bestimmt wird. |
+| **[!UICONTROL Aufschlüsselung des Fallthroughs an diesem Touchpoint]** | Zeigen Sie an, was Personen zwischen zwei Touchpoints (diesem und dem nächsten Touchpoint) getan haben, wenn sie sich zum nächsten Touchpoint fortbewegt haben. Diese erstellt eine Freiformtabelle, die Ihre Dimensionen enthält. Sie können Dimensionen und andere Elemente der Tabelle ersetzen. Beispiel: eine Tabelle mit der Beschriftung **[!UICONTROL Fallthrough: Alle Personen > Seite ist gleich einer der Nullpunkte]** und enthält **[!UICONTROL Seite]** als Dimension und **[!UICONTROL Personen]**, segmentiert nach dem [reinen Schnellsegment ](/help/components/segments/seg-quick.md) **[!UICONTROL Fallthrough: Alle Personen > Seite ist gleich einer der Nullpunkte]** als Metrik. Überprüfen Sie das Segment, um zu verstehen, wie das Fallthrough-Segment bestimmt wird. |
+| **[!UICONTROL Aufschlüsselung des Fallouts an diesem Touchpoint]** | Zeigt an, was Benutzer, die es nicht über die funnel geschafft haben, unmittelbar nach dem ausgewählten Schritt getan haben. Diese Option erstellt eine Freiformtabelle, die Ihre Dimensionen enthält. Sie können Dimensionen und andere Elemente der Tabelle ersetzen. Beispiel: eine Tabelle mit der Bezeichnung **[!UICONTROL Fallout: Personen > Seite entspricht einer der Home]**-Kategorien und enthält **[!UICONTROL Seite]** als Dimension und **[!UICONTROL Personen]**, die nach dem [reinen Projektsegment-Schnellsegment](/help/components/segments/seg-quick.md) **[!UICONTROL Fallthrough: Alle Besucher > Seite entspricht einem der Home]**-Segmente als Metrik segmentiert sind. Überprüfen Sie das Segment, um zu verstehen, wie das Fallout-Segment bestimmt wird. |
 | **[!UICONTROL Erstellen von Segmenten aus Touchpoints]** | Erstellen Sie ein neues Segment aus dem ausgewählten Touchpoint. |
 
 >[!MORELIKETHIS]

@@ -23,13 +23,13 @@ ht-degree: 2%
 
 # Datensatzreferenz
 
-[Adobe Brand Visibility](https://experienceleague.adobe.com/de/docs/brand-visibility/using/home){target="_blank"} ist eine generative KI-First-Anwendung für die Optimierung von generativen Modulen, die Marken dabei hilft, ihre Sichtbarkeit, Genauigkeit und ihren Einfluss in KI-gestützten Suchumgebungen zu verbessern. Markensichtbarkeit bietet Einblicke in das Markenpräsenz in KI-generierte Antworten, bietet präskriptive Inhaltsempfehlungen und automatisiert Optimierungskorrekturen.
+[Adobe Brand Visibility](https://experienceleague.adobe.com/de/docs/brand-visibility/using/home){target="_blank"} ist eine generative KI-First-Anwendung für die Optimierung von generativen Modulen, die Marken dabei unterstützt, ihre Sichtbarkeit, Genauigkeit und ihren Einfluss in KI-gestützten Suchumgebungen zu verbessern. Markensichtbarkeit bietet Einblicke in das Markenpräsenz in KI-generierte Antworten, bietet präskriptive Inhaltsempfehlungen und automatisiert Optimierungskorrekturen.
 
 KI ist zu einem primären Erkennungskanal geworden. Agenten für große Sprachmodelle (LLM) wie ChatGPT, Claude, Copilot und Perplexity crawlen Markeninhalte.
 
 >[!PREREQUISITES]
 >
->Sie benötigen ein kostenpflichtiges Markensichtbarkeit-Angebot. Anschließend [&#x200B; Sie die Adobe Brand Visibility](./configure.md)Quelle in Ihrer Experience Platform-Sandbox konfigurieren und aktivieren.
+>Sie benötigen ein kostenpflichtiges Markensichtbarkeit-Angebot. Anschließend [konfigurieren und aktivieren Sie](./configure.md) die Adobe Brand Visibility-Quelle in Ihrer Experience Platform-Sandbox.
 >
 
 
@@ -40,27 +40,27 @@ KI ist zu einem primären Erkennungskanal geworden. Agenten für große Sprachmo
 
 ## Über den Datensatz
 
-Siehe [Übersicht](./bv.md) für weitere Informationen zu den Anwendungsfällen für die Integration eingehender und ausgehender Daten von Markensichtbarkeit mit Customer Journey Analytics.
+Siehe [Übersicht](./bv.md) für weitere Informationen zu den Anwendungsfällen für die Integration von eingehenden und ausgehenden Daten von Markensichtbarkeit in Customer Journey Analytics.
 
 Markensichtbarkeit liest Server-seitig CDN-Zugriffsprotokolle und extrahiert Datensätze, bei denen es sich bei der anfragenden Partei um einen Bot oder einen automatisierten Agenten handelt. Da die Daten von der CDN-Ebene stammen, erfasst Markensichtbarkeit Anfragen von Bots, die kein JavaScript-Tag auslösen. Standard-Web-Analyse-Tools übersehen diesen Traffic vollständig.
 
-Der Datensatz verwendet die **CDN Requests Summary** Feldergruppe. Da sich jedes Feld unter einem `cdn` befindet, haben die Feldnamen in den Tabellen unten die Form <code>cdn._name_</code>, beispielsweise `cdn.url` und `cdn.botType`.
+Der Datensatz verwendet die Feldergruppe **CDN-Anfragen - Zusammenfassung**. Jedes Feld befindet sich unter einem `cdn`-Objekt, daher haben die Feldnamen in den Tabellen unten die Form <code>cdn._name_</code>, beispielsweise `cdn.url` und `cdn.botType`.
 
-Jeder Datensatz beschreibt eine Kombination aus Host, URL-Pfad, Bot-Typ, CDN-Provider, Status-Code, Referrer, weitergeleitetem Host und Zeit bis zum ersten Byte für eine Stunde. Wenn dieselbe Kombination mehrmals pro Stunde angezeigt wird, kombiniert Customer Journey Analytics diese Datensätze zu einer Zeile und erhöht die Anzahl der Anfragen. Verwenden Sie die Metrik **CDN Request Count** zur Messung des Volumens. Zeilenanzahl nicht verwenden.
+Jeder Datensatz beschreibt eine Kombination aus Host, URL-Pfad, Bot-Typ, CDN-Provider, Status-Code, Referrer, weitergeleitetem Host und Zeit bis zum ersten Byte für eine Stunde. Wenn dieselbe Kombination mehrmals pro Stunde angezeigt wird, kombiniert Customer Journey Analytics diese Datensätze zu einer Zeile und erhöht die Anzahl der Anfragen. Verwenden Sie die Metrik **CDN-Anfragenanzahl**, um das Volumen zu messen. Zeilenanzahl nicht verwenden.
 
 ## Dimensionen
 
-Die folgenden Dimensionen können als Komponenten in einer Datenansicht verwendet werden, sobald Sie eine Verbindung eingerichtet haben, die einen Markensichtbarkeit-Datensatz enthält. Die Spalte **Feld** zeigt das Quellfeld in der Feldergruppe „CDN-Anfragen - Zusammenfassung“ an.
+Die folgenden Dimensionen können als Komponenten in einer Datenansicht verwendet werden, sobald Sie eine Verbindung eingerichtet haben, die einen Markensichtbarkeit-Datensatz enthält. Die Spalte **Feld** zeigt das Quellfeld in der Feldergruppe „Zusammenfassung von CDN-Anfragen“ an.
 
 | Dimension | Feld | Beschreibung |
 |-----------|-------|-------------|
 | CDN-URL | `cdn.url` | Die normalisierte vollständige URL für die Anfrage, die als Join-Schlüssel vorgesehen ist. Markensichtbarkeit kombiniert den Host und den angeforderten Pfad in einer einzigen URL und normalisiert sie so, dass sie mit dem vollständigen URL-Formular übereinstimmt, das Customer Journey Analytics für Web-Daten speichert. Verwenden Sie diese Dimension, um den Markensichtbarkeit-Lookup-Datensatz mit einem Ereignis-Datensatz zu verbinden, der ein entsprechendes vollständiges URL-Feld hat. Sie enthält den Host und den Pfad, aber nicht das Schema. |
 | CDN-URL-Pfad | `cdn.path` | Der Pfad der Roh-URL und die vom Agenten angeforderte Abfragezeichenfolge, wie vom CDN bereitgestellt. Enthält weder das Schema noch den Host. Verwenden Sie diese Option, wenn Sie den exakten angeforderten Pfad anstelle des normalisierten Join-Schlüssels benötigen. |
 | CDN-Host | `cdn.host` | Der Hostname, der die Anfrage erhalten hat, z. B. www.example.com. Dieser Host ist auch Teil des CDN-URL-Join-Schlüssels. Ein Datensatz kann mehrere Hosts enthalten, wenn eine Organisation mehrere Subdomains im selben CDN-Konto hat. |
-| CDN-Bot-Typ | `cdn.botType` | Markensichtbarkeit-Klassifizierung des anfragenden Agenten. Die Werte umfassen klassische Such-Crawler, KI-Index-Crawler und KI-Live-Fetch-Agenten. Die vollständige Taxonomie finden [&#x200B; in den &#x200B;](#bot-agent-categories)Bot-Agentenkategorien“ unten. |
+| CDN-Bot-Typ | `cdn.botType` | Markensichtbarkeit-Klassifizierung des anfragenden Agenten. Die Werte umfassen klassische Such-Crawler, KI-Index-Crawler und KI-Live-Fetch-Agenten. Die vollständige Taxonomie finden Sie unten in den [Bot-Agent-Kategorien](#bot-agent-categories). |
 | CDN-Benutzeragent | `cdn.userAgent` | Die unformatierte Benutzeragenten-Zeichenfolge aus dem CDN-Protokoll. Nützlich für die Unterscheidung von Untertypen innerhalb einer Bot-Klassifizierung oder für die Validierung der Klassifizierung, die durch Markensichtbarkeit zugewiesen wird. |
 | CDN-HTTP-Status | `cdn.status` | Der HTTP-Antwort-Status-Code. Gibt an, ob der Bot den angeforderten Inhalt erhalten hat. Siehe [Status-Codes](#status-codes) unten für Interpretationsanleitungen, die speziell für KI-Traffic gelten. |
-| CDN-Anbieter | `cdn.cdnProvider` | Welches CDN die Anfrage verarbeitet hat. Werte sind `akamai`, `byocdn-akamai`, `byocdn-fastly` und `byocdn-cloudfront`. Das `byocdn-` Präfix gibt den Protokollerfassungspfad an, nicht einen anderen CDN-Anbieter. Ein Datensatz kann mehrere Werte enthalten, wenn eine Organisation Hosts hinter verschiedenen CDN-Konfigurationen hat. |
+| CDN-Anbieter | `cdn.cdnProvider` | Welches CDN die Anfrage verarbeitet hat. Werte sind `akamai`, `byocdn-akamai`, `byocdn-fastly` und `byocdn-cloudfront`. Das Präfix `byocdn-` gibt den Protokollerfassungspfad an, nicht einen anderen CDN-Anbieter. Ein Datensatz kann mehrere Werte enthalten, wenn eine Organisation Hosts hinter verschiedenen CDN-Konfigurationen hat. |
 | CDN-Referrer | `cdn.referer` | Der Wert der HTTP-Referer-Kopfzeile aus dem CDN-Protokoll. Oft leer für Bot-Traffic. Wenn vorhanden, kann es angeben, welches KI-Produkt oder welche Domain den Abruf ausgelöst hat. Beispiel: chat.openai.com. |
 | CDN-Weiterleitungs-Host | `cdn.xForwardedHost` | Der Header-Wert für X-Forwarded-Host, falls vorhanden. Relevant, wenn die Anfrage vor dem Erreichen des Ursprungs über einen Reverse-Proxy oder eine CDN-Abschirmschicht weitergeleitet wurde. |
 | CDN-Ereignisdatum | Abgeleitet vom Zeitstempel des Datensatzes | Der Datumsteil des stündlichen Batch-Zeitstempels für diesen Datensatz. |
@@ -68,16 +68,16 @@ Die folgenden Dimensionen können als Komponenten in einer Datenansicht verwende
 
 ### Bot-Agentenkategorien
 
-Die Dimension **CDN Bot Type** organisiert Agenten in drei Kategorien. Jede Kategorie beantwortet eine andere analytische Frage.
+Die Dimension **CDN-Bot-Typ** organisiert Agenten in drei Kategorien. Jede Kategorie beantwortet eine andere analytische Frage.
 
-**Classic Search Crawler** Indexinhalte für herkömmliche Suchmaschinen. Verwenden Sie diese Kategorie, um zu messen, wie sichtbar Ihre Inhalte für traditionelle Suchmaschinen sind.
+**Classic Search-Crawler** indizieren Inhalte für herkömmliche Suchmaschinen. Verwenden Sie diese Kategorie, um zu messen, wie sichtbar Ihre Inhalte für traditionelle Suchmaschinen sind.
 
 | Bot-Typwert | Anbieter | Beschreibung |
 |---|---|---|
 | `GoogleBot` | Google | Googles Hauptsuchindex-Crawler. Dient auch Google Discover und Google News. |
 | `BingBot` | Microsoft | In: Bing’s Search Index Crawler. Außerdem wird der Web-Basisindex von Microsoft Copilot befüllt. |
 
-**KI-Index-Crawler** crawlen Inhalte zum Erstellen oder Aktualisieren des Trainings-Korpus oder Suchindex eines KI-Produkts. Diese Crawler bereiten die Wissensdatenbank eines Modells vor und reagieren nicht auf eine Live-Benutzeranfrage. Wenn eine URL ein hohes Crawler-Volumen hat, halten KI-Anbieter diese Inhalte für indizierenswert. Wenn eine URL ein geringes Crawler-Volumen, aber ein hohes Live-Abrufvolumen aufweist, nutzt das Modell das zwischengespeicherte Wissen, anstatt neue Inhalte abzurufen.
+**KI-Index-Crawler** crawlen Inhalte, um den Trainings-Corpus oder Suchindex eines KI-Produkts zu erstellen oder zu aktualisieren. Diese Crawler bereiten die Wissensdatenbank eines Modells vor und reagieren nicht auf eine Live-Benutzeranfrage. Wenn eine URL ein hohes Crawler-Volumen hat, halten KI-Anbieter diese Inhalte für indizierenswert. Wenn eine URL ein geringes Crawler-Volumen, aber ein hohes Live-Abrufvolumen aufweist, nutzt das Modell das zwischengespeicherte Wissen, anstatt neue Inhalte abzurufen.
 
 | Bot-Typwert | Anbieter | Beschreibung |
 |---|---|---|
@@ -87,7 +87,7 @@ Die Dimension **CDN Bot Type** organisiert Agenten in drei Kategorien. Jede Kate
 | `Claude-SearchBot` | menschenliebend | Crawler von Anthropic für Claudes Such- und Abrufindex. Unterscheidet sich von ClaudeBot. |
 | `PerplexityBot` | Verwirrung | Index-Crawler der Ratlosigkeit. Perplexity verwendet diesen Agenten, um den Korpus für die Antworterstellung zu erstellen. |
 
-**AI-Live-**: Tritt auf, wenn ein echter Benutzer eine Eingabeaufforderung an einen KI-Assistenten sendet und der Assistent die Seite live abruft, bevor er reagiert. Verwenden Sie diese Kategorie, um die direkte Benutzernachfrage zu messen, die über KI-Assistenten eingeht.
+**AI-Live-Abrufe** treten auf, wenn ein echter Benutzer eine Eingabeaufforderung an einen KI-Assistenten sendet und der Assistent die Seite live abruft, bevor er antwortet. Verwenden Sie diese Kategorie, um die direkte Benutzernachfrage zu messen, die über KI-Assistenten eingeht.
 
 | Bot-Typwert | Anbieter | Beschreibung |
 |---|---|---|
@@ -102,7 +102,7 @@ Die Dimension **CDN Bot Type** organisiert Agenten in drei Kategorien. Jede Kate
 | `Amzn-User` | Amazon | Ein Amazon Alexa- oder Amazon AI-Agent hat diese URL live abgerufen. Wird normalerweise in Referenz- und Dokumentationsinhalten angezeigt. |
 | `MistralAI-User` | Mistral | Ein Live-Abruf von einem Mistral-gestützten Produkt oder API-Verbraucher. |
 
-Wenn das Markensichtbarkeit einen Benutzeragenten nicht mit einem erkannten Muster abgleichen kann, wird der Wert `Unknown` zugewiesen. Sie können die Dimension **CDN User Agent** verwenden, um zu ermitteln, welcher Agent diese Anfragen gestellt hat.
+Wenn das Markensichtbarkeit einen Benutzeragenten nicht mit einem erkannten Muster abgleichen kann, wird der Wert `Unknown` zugewiesen. Sie können die Dimension **CDN-Benutzeragent** verwenden, um zu ermitteln, welcher Agent diese Anfragen gestellt hat.
 
 ### Status-Codes
 
@@ -117,11 +117,11 @@ HTTP-Status-Codes in diesem Datensatz geben an, ob der KI-Agent den angeforderte
 | 403 | Verboten | Das CDN oder der Ursprung hat den Bot blockiert. Dies kann absichtlich sein, z. B. durch robots.txt-Regeln oder WAF-Richtlinien, oder unbeabsichtigt, z. B. durch zu weit gefasste Ratenbeschränkungen. Wenn KI-Abrufe blockiert werden, kann dieser Inhalt nicht in KI-Antworten angezeigt werden. |
 | 404 | Nicht gefunden | URL existiert nicht. Ein hohes Volumen von 404 bei KI-Agententypen deutet darauf hin, dass der Index der KI veraltete URLs enthält. Verwenden Sie den 410-Status, um den Crawler mitzuteilen, eine URL dauerhaft aus ihrem Index zu entfernen. |
 | 429 | Zu viele Anfragen | Der Bot wurde durch die CDN-Rate eingeschränkt. Anhaltende 429-Fehler bei Live-Fetch-Agententypen bedeuten, dass Benutzende, die KI-Assistenten Fragen zu Ihren Inhalten stellen, unvollständige oder fehlende Antworten erhalten. |
-| 504 | Gateway-Zeitüberschreitung | Das CDN hörte auf, auf eine Antwort des Ursprungs zu warten. Der Inhalt hat die KI nicht erreicht. Wenn für eine Seite eine Zeitüberschreitung auftritt, kann die KI nicht auf ihren Inhalt zugreifen und ihn nicht in eine Antwort einschließen. Ein hohes Volumen von 504 bei Live-Fetch-Agententypen stellt ein Risiko für die direkte KI-Sichtbarkeit dar. |
+| 504 | Gateway-Zeitüberschreitung | Das CDN hörte auf, auf eine Antwort des Ursprungs zu warten. Der Inhalt hat die KI nicht erreicht. Wenn für eine Seite eine Zeitüberschreitung auftritt, kann die KI nicht auf ihren Inhalt zugreifen und ihn nicht in eine Antwort einschließen. Ein hohes 504-Volumen bei Live-Fetch-Agententypen ist ein Risiko für die direkte KI-Sichtbarkeit. |
 
 ## Metrik
 
-Die folgenden Metriken können als Komponenten in einer Datenansicht verwendet werden, sobald Sie eine Verbindung eingerichtet haben, die einen Markensichtbarkeit-Datensatz enthält. Die Spalte **Feld** zeigt das Quellfeld in der Feldergruppe „CDN-Anfragen - Zusammenfassung“ an.
+Die folgenden Metriken können als Komponenten in einer Datenansicht verwendet werden, sobald Sie eine Verbindung eingerichtet haben, die einen Markensichtbarkeit-Datensatz enthält. Die Spalte **Feld** zeigt das Quellfeld in der Feldergruppe „Zusammenfassung von CDN-Anfragen“ an.
 
 | Metrik | Feld | Beschreibung |
 |--------|-------|-------------|
@@ -135,7 +135,7 @@ Die folgenden Metriken können als Komponenten in einer Datenansicht verwendet w
 Dieser Datensatz erfasst nur Traffic von Bots aus CDN-Zugriffsprotokollen. Sie enthält nicht Folgendes:
 
 * **Benutzersitzungen, Konversionen oder Interaktionsdaten.** Ein Benutzer, der auf eine KI-Antwort klickt, führt die JavaScript auf Ihrer Seite aus, sodass der Besuch in Ihren vorhandenen Web-Daten erfolgt und nicht in diesem Datensatz. Sie können beide Datensätze in Customer Journey Analytics importieren und sie für dieselbe URL und denselben Host vergleichen.
-* **Beliebige Personenkennung wie ECID.** Aus diesem Datensatz kann kein Join auf Personenebene durchgeführt werden. Der Join wird auf URL- und Host-Ebene ausgeführt.
-* **Granularität der Subsekundenzeit.** Der Zeitstempel ist stündlich. Sie können den Traffic nicht innerhalb einer Stunde in Minuten oder Sekunden unterteilen.
+* **Personenkennung wie ECID.** Aus diesem Datensatz kann kein Join auf Personenebene durchgeführt werden. Der Join wird auf URL- und Host-Ebene ausgeführt.
+* **Granularität bei Subsekundenzeit.** Der Zeitstempel ist stündlich. Sie können den Traffic nicht innerhalb einer Stunde in Minuten oder Sekunden unterteilen.
 * **Seiteninhalt oder gerenderte HTML.** Dieser Datensatz zeichnet die Tatsache des Abrufs und dessen Ergebnis auf, nicht das, was die KI von der Seite gelesen hat.
 * **Konversionsdaten.** Dieser Datensatz sagt Ihnen nicht, ob eine KI-Antwort eine Person veranlasst hat, Ihre Site zu besuchen oder zu konvertieren. Es enthält aggregierte CDN-Zusammenfassungsdaten, keine personenbasierten Ereignisdaten, sodass keine Anfrage mit einer einzelnen Person oder Sitzung verknüpft wird.
