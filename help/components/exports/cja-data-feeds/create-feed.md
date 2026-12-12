@@ -26,7 +26,7 @@ topic_v2:
     internal-label: Implementation
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: a0a98bb46e4229eb163e8df334d0907c1b52f682
+source-git-commit: 16e9418d605faa198af3eea3608ba907d23ae4cc
 workflow-type: tm+mt
 source-wordcount: '4344'
 ht-degree: 14%
@@ -353,8 +353,8 @@ Wenn Sie einen Daten-Feed erstellen, wird die Verarbeitungsverzögerung standard
 | Datensätze in Ihrer Verbindung | Standard-Verarbeitungsverzögerung |
 |---|---|
 | Mindestens ein Analytics-Quell-Connector-Datensatz und mindestens ein zugeordneter Datensatz | 8 Stunden |
-| Mindestens ein Analytics-Quell-Connector-Datensatz und keine zugeordneten Datensätze | 4 Stunden |
 | Mindestens ein zugeordneter Datensatz und keine Analytics-Quell-Connector-Datensätze | 6 Stunden |
+| Mindestens ein Analytics-Quell-Connector-Datensatz und keine zugeordneten Datensätze | 4 Stunden |
 | Keine zugeordneten Datensätze und keine Analytics-Quell-Connector-Datensätze | 2 Stunden |
 
 Sie können eine kürzere Verzögerung bis zum 2-Stunden-Minimum auswählen, es wird jedoch eine Warnung angezeigt, da einige Daten möglicherweise nicht im Daten-Feed enthalten sind.
