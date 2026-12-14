@@ -22,9 +22,9 @@ role_v2:
 topic_v2:
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
-source-git-commit: 86424aaa6a40c7d3fb4f8ae6559f9ec2dfa4c6dd
+source-git-commit: ca72ed92ca28fe546e8e4e669e5139c3fc0986f4
 workflow-type: tm+mt
-source-wordcount: '1297'
+source-wordcount: '1259'
 ht-degree: 0%
 ---
 
@@ -34,32 +34,30 @@ Es ist normal, dass GA4 und Customer Journey Analytics unterschiedliche Zahlen f
 
 ## Interaktive Sitzungen
 
-Bei GA4 wird eine Sitzung als **aktiv** behandelt, wenn sie 10 oder mehr Sekunden gedauert hat, mindestens ein Schlüsselereignis enthielt oder zwei oder mehr Seitenansichten hatte. Diese einzelne Definition unterstützt mehrere GA4-Metriken, einschließlich Interaktionsrate, Absprungrate und Interaktionsschwellenwert hinter aktiven Benutzern.
+GA4 behandelt eine Sitzung als **interaktiv**, wenn sie 10 oder mehr Sekunden gedauert hat, mindestens ein Schlüsselereignis enthielt oder zwei oder mehr Seitenansichten hatte. Diese einzelne Definition unterstützt mehrere GA4-Metriken, einschließlich Interaktionsrate, Absprungrate und Interaktionsschwellenwert hinter aktiven Benutzern.
 
 Customer Journey Analytics verfügt über keine integrierte Metrik oder Dimension für interaktive Sitzungen. Sie definieren die Interaktion passend zu Ihrem Unternehmen. Adobe empfiehlt die Erstellung eines Segments, das Ihre Interaktionskriterien erfasst, und die Wiederverwendung dieses Segments, wo immer die Interaktion wichtig ist. Ihr Administrator kann diese Definition auch zu einer Metrik in der Datenansicht hochstufen, damit sie für alle verfügbar ist.
 
 Wählen Sie bei der Formulierung Ihrer eigenen Kriterien die Signale aus, die wirklich Wert für Ihre Site angeben. Drei gemeinsame Bausteine für die Interaktion sind:
 
-* **Dauer**: Mindestdauer der Sitzung, z. B. 10 oder mehr Sekunden
+* **Dauer**: Eine minimale Sitzungsdauer von etwa 10 Sekunden oder mehr
 * **Tiefe**: Eine Mindestanzahl von Ereignissen oder Seitenansichten, z. B. 2 oder mehr
-* **Aktion**: Das Vorhandensein einer Konversion oder eines Schlüsselereignisses, z. B. einer Anmeldung oder eines Kaufs
+* **Aktion**: Das Vorhandensein einer Konversion oder eines Schlüsselereignisses, z. B. Anmeldung oder Kauf
 
-Sie können sie mit `OR` kombinieren, sodass eine Sitzung als aktiv zählt, wenn sie eine der Bedingungen erfüllt (wie GA4 es tut), oder sie mit `AND` für eine strengere Anforderung kombiniert. Wenn die Parität mit GA4 Ihr Ziel ist, starten Sie von den Standardwerten und stimmen Sie von dort.
+Sie können sie mit `OR` kombinieren, sodass eine Sitzung als aktiv zählt, wenn sie eine der Bedingungen erfüllt (wie GA4 es tut), oder sie mit `AND` kombinieren, um eine strengere Anforderung zu erfüllen. Wenn die Parität mit GA4 Ihr Ziel ist, starten Sie von den Standardwerten und stimmen Sie von dort.
 
 ### Interaktionsrate
 
 Sobald Sie über eine Definition für interaktive Sitzungen verfügen, ist die Interaktionsrate der Anteil der Sitzungen, die interagiert wurden. So erstellen Sie eine berechnete Metrik:
 
 1. Wählen Sie in Analysis Workspace das Symbol **[!UICONTROL +]** neben der Metrikliste aus, um den Generator für berechnete Metriken zu öffnen.
-2. Benennen Sie ihn mit „Interaktionsrate“ und legen Sie das Format auf **[!UICONTROL Prozent]** fest.
-3. Definieren Sie die Formel als Ihr Segment für interaktive Sitzungen, geteilt durch **[!UICONTROL Sitzungen]**.
+2. Nennen Sie ihn „Interaktionsrate“ und legen Sie das Format auf **[!UICONTROL Prozent]** fest.
+3. Formel als Segment für interaktive Sitzungen definieren, geteilt durch **[!UICONTROL Sitzungen]**.
 4. Wählen Sie **[!UICONTROL Speichern]** aus.
 
 ### Absprungrate
 
-In GA4 ist ein Bounce das Gegenteil einer aktiven Sitzung, sodass die Bounce-Rate von GA4 `1 - Engagement Rate` beträgt. Erstellen Sie sie in Customer Journey Analytics als zweite berechnete Metrik unter Verwendung dieser Formel.
-
-Customer Journey Analytics bietet auch eine integrierte Metrik **[!UICONTROL Absprungrate]**, aber seine Standarddefinition unterscheidet sich: Sie zählt Sitzungen, in denen nur ein einziges Ereignis aufgezeichnet wurde, was der GA4-Definition für viele Sites direkt entgegengesetzt ist. Der Vergleich der Absprungrate von GA4 mit der Standardmetrik [!UICONTROL Absprungrate] - anstatt mit Ihrer `1 - Engagement Rate` Berechnung - erzeugt wesentlich andere Zahlen.
+In GA4 ist ein Bounce das Gegenteil einer aktiven Sitzung, sodass die Bounce-Rate von GA4 `1 - Engagement Rate` entspricht. Customer Journey Analytics bietet keine vordefinierte Metrik für die **[!UICONTROL Absprungrate]**. Sie können für jede Datenansicht eine Definition einer Metrik für die Absprungrate konfigurieren, die der Definition von GA4 ähnelt.
 
 >[!TIP]
 >
@@ -79,12 +77,12 @@ Da die Sitzungsdefinition von Customer Journey Analytics konfigurierbar ist, hä
 
 ## Personen und Aktive Benutzer
 
-Die primäre Benutzermetrik von GA4, **Aktive Benutzer**, zählt Benutzer, die mindestens eine engagierte Sitzung im Datumsbereich hatten. Die **[!UICONTROL Personen]**-Metrik in Customer Journey Analytics zählt eindeutige Personen-IDs im Datumsbereich.
+Die primäre Benutzermetrik von GA4, **Aktive Benutzer**, zählt Benutzer, die mindestens eine engagierte Sitzung im Datumsbereich hatten. Die Metrik **[!UICONTROL Personen]** in Customer Journey Analytics zählt eindeutige Personen-IDs im Datumsbereich.
 
 Es wird erwartet, dass diese Metriken aus verschiedenen Gründen unterschiedlich sind:
 
-* **Interaktionsschwellenwert**: Aktive GA4-Benutzer schließen Besucher aus, die keine [interaktive Sitzung](#engaged-sessions) hatten. Die [!UICONTROL Personen]-Metrik in Customer Journey Analytics enthält alle unabhängig vom Interaktionsniveau.
-* **[!UICONTROL Zuordnung]**: Wenn die Zuordnung aktiviert ist, kann eine Person, die sowohl von einem Mobilgerät als auch von einem Desktop aus besucht hat, in Customer Journey Analytics als eine Person gezählt werden, in GA4 jedoch zwei Benutzende. Beim Zusammenfügen ist die Metrik [!UICONTROL Personen] für zusammengeführte Datensätze in der Regel niedriger als bei GA4-Benutzern.
+* **Interaktionsschwellenwert**: GA4-Aktive Benutzer schließen Besucher aus, die keine [Interaktionssitzung](#engaged-sessions) hatten. Die Metrik [!UICONTROL Personen] in Customer Journey Analytics enthält alle, unabhängig von der Interaktionsstufe.
+* **[!UICONTROL Zusammenfügen]**: Wenn die Zusammenfügung aktiviert ist, kann eine Person, die sowohl von einem Mobilgerät als auch von einem Desktop aus besucht hat, in Customer Journey Analytics als eine Person gezählt werden, in GA4 jedoch als zwei Benutzende. Beim Zusammenfügen ist die Metrik [!UICONTROL Personen] für zusammengeführte Datensätze normalerweise niedriger als für GA4-Benutzer.
 * **Identitätsmodell**: GA4 verwendet ein kaskadierendes Identitätsmodell; Customer Journey Analytics verwendet die im Datensatz definierte Personen-ID. Diese Unterschiede beeinflussen die Anzahl der Personen unabhängig von der Zuordnung.
 
 ## Identität und Zuordnung
@@ -95,7 +93,7 @@ GA4 verwendet ein kaskadierendes Identitätsmodell, um Benutzer zu identifiziere
 2. Google-Signale (wenn die Benutzerin bzw. der Benutzer bei einem Google-Konto mit aktivierter Personalisierung angemeldet ist)
 3. Geräte-ID (Cookie-basierte Client-ID)
 
-In den meisten Implementierungen ist diese Personen-ID eine ECID. Die optionale **[!UICONTROL Stitching]**-Funktion kann dann geräte- und kanalübergreifende Identitäten mithilfe feldbasierter oder diagrammbasierter Methoden auflösen, sodass eine Mobile-App-Sitzung und eine Desktop-Browser-Sitzung derselben Person zugeordnet werden können.
+In den meisten Implementierungen ist diese Personen-ID eine ECID. Die optionale Funktion **[!UICONTROL Zuordnung]** kann dann geräte- und kanalübergreifende Identitäten mithilfe feldbasierter oder diagrammbasierter Methoden auflösen, sodass derselben Person eine Mobile-App-Sitzung und eine Desktop-Browser-Sitzung zugeordnet werden können.
 
 Da die Identitätsauflösung zwischen den Plattformen unterschiedlich ist, stimmen die Zahlen auf Benutzerebene selten genau überein. Diese Diskrepanz ist zu erwarten und weist nicht auf ein Datenqualitätsproblem hin.
 
@@ -106,7 +104,7 @@ GA4 wendet ein Attributionsmodell für Berichte an, das auf der Eigenschaftseben
 Customer Journey Analytics wendet die Attribution auch zum Zeitpunkt der Berichterstellung an, jedoch mit granularerer Steuerung. Es gibt zwei Stellen, an denen dies konfiguriert werden kann:
 
 * **Einstellungen für die Datenansicht**: Ein [Attributionsmodell](/help/data-views/component-settings/attribution.md) kann für jede Metrikkomponente in der Datenansicht festgelegt werden, wodurch der Standard für diese Metrik für alle Berichte festgelegt wird. Standardmäßig wird kein Attributionsmodell angewendet. Sie können eine Datenansicht so konfigurieren, dass sie mehrere Kopien derselben Metrik enthält, wobei jede Kopie ein anderes standardmäßiges Attributionsmodell verwendet.
-* **Überschreibung auf Komponentenebene**: Nachdem Sie eine Metrik in eine [!UICONTROL Freiformtabelle“ gezogen &#x200B;], klicken Sie mit der rechten Maustaste auf die Spaltenüberschrift und wählen Sie **[!UICONTROL Nicht-Standard-Attributionsmodell verwenden]** aus, um sie für diese Instanz zu überschreiben. Sie können dieselbe Metrik auch mehrmals in die Tabelle ziehen, wobei jeweils ein anderes Attributionsmodell für einen direkten Seitenvergleich verwendet wird.
+* **Überschreiben auf Komponentenebene**: Nachdem Sie eine Metrik in eine [!UICONTROL Freiformtabelle] gezogen haben, klicken Sie mit der rechten Maustaste auf die Spaltenüberschrift und wählen Sie **[!UICONTROL Nicht-standardmäßiges Attributionsmodell verwenden]** aus, um sie für diese Instanz zu überschreiben. Sie können dieselbe Metrik auch mehrmals in die Tabelle ziehen, wobei jeweils ein anderes Attributionsmodell für einen direkten Seitenvergleich verwendet wird.
 
 Da GA4 standardmäßig auf die datengesteuerte Attribution festgelegt ist und Customer Journey Analytics kein Modell anwendet, außer Sie konfigurieren eines, unterscheiden sich die Konversions- und Kanalmetriken wahrscheinlich, bis Sie sie anpassen. Das Festlegen von GA4 auf ein Modell mit dem letzten Klick und das Konfigurieren eines passenden Letztkontaktmodells in Customer Journey Analytics ist die zuverlässigste Methode, um eine ähnliche Baseline festzulegen. Jede Modelländerung in Customer Journey Analytics gilt rückwirkend für alle historischen Daten ohne erneute Verarbeitung.
 
@@ -117,4 +115,4 @@ Wenn die Zahlen die erwarteten Werte überschreiten, stehen drei Prüfpfade zur 
 * **Assurance**: Das produktinterne Validierungs-Tool von Adobe bestätigt, dass XDM-Ereignisse korrekt ausgelöst werden, den Edge Network erreichen und in Platform-Datensätze geschrieben werden. Verwenden Sie dieses Tool, um Ihre Implementierung zu überprüfen, bevor Sie die Berichtszahlen vergleichen.
 * **Datensatzvorschauen**: In der Platform-Benutzeroberfläche können Sie Rohzeilen in jedem Datensatz in der Vorschau anzeigen. Vergleichen Sie diese mit dem DebugView- oder BigQuery-Export von GA4, um die Genauigkeit auf Feldebene zu überprüfen.
 * **Adobe Consulting**: Bei anhaltenden, nicht erläuterten Diskrepanzen kann Ihr Adobe-Account-Team ein formelles Implementierungs-Audit mit einem Adobe-Berater arrangieren.
-* **Aufnahmeprüfung**: Wenn Sie vermuten, dass die Diskrepanz davon stammt, wie allgemeine Daten in Platform und nicht in Berichtsdefinitionen importiert wurden, überprüfen Sie die Aufnahmeeinrichtung in [Daten aus Google Analytics migrieren](/help/use-cases/third-party/ga/overview.md).
+* **Aufnahmeüberprüfung**: Wenn Sie vermuten, dass die Diskrepanz darauf zurückzuführen ist, wie allgemeine Daten in Platform und nicht in Berichtsdefinitionen importiert wurden, überprüfen Sie die Aufnahmeeinrichtung in [Daten aus Google Analytics migrieren](/help/use-cases/third-party/ga/overview.md).
