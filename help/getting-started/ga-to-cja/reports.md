@@ -244,7 +244,7 @@ Ziehen Sie eine dieser Dimensionen aus dem Bedienfeld Komponenten in eine [[!UIC
 
 >[!NOTE]
 >
->Da moderne Browser die Details in der Benutzeragenten-Zeichenfolge reduziert haben, hängen vollständige und genaue Werte davon ab, [Benutzeragenten-Client-Hinweise](https://experienceleague.adobe.com/en/docs/experience-platform/collection/use-cases/client-hints) in Ihrer Web SDK-Konfiguration zu erfassen.
+>Da moderne Browser die Details in der Benutzeragenten-Zeichenfolge reduziert haben, hängen vollständige und genaue Werte davon ab, [Benutzeragenten-Client-Hinweise](https://experienceleague.adobe.com/de/docs/experience-platform/collection/use-cases/client-hints) in Ihrer Web SDK-Konfiguration zu erfassen.
 
 +++
 
