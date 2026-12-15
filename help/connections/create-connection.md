@@ -33,10 +33,10 @@ topic_v2:
     internal-label: Troubleshooting
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: 7ffe9c7b8c59bbc67c4692f08ae3f6d14117c9f5
+source-git-commit: 95fa3554038b5e0e9336b8685a19c8fb783a8058
 workflow-type: tm+mt
-source-wordcount: '11011'
-ht-degree: 86%
+source-wordcount: '11058'
+ht-degree: 85%
 ---
 # Erstellen oder Bearbeiten einer Verbindung {#create-or-edit-a-connection}
 
@@ -728,27 +728,6 @@ Alle Datensätze und Datensatztypen verfügen über [allgemeine Einstellungen un
 
 #### Ereignisdatensatz {#event-dataset-settings}
 
-<!-- RIdM: Lengthy contextual help due to not yey allowed public facing docs. Modify when public facing docs are allowed. -->
-
->[!CONTEXTUALHELP]
->id="connection_eventdataset_rowfilter"
->title="Aktivieren von Zeilenfilterung"
->abstract="Zeilenfilter bestimmen, welche Ereignisse in Customer Journey Analytics aufgenommen werden. Es werden nur Ereignisse aufgenommen, die Ihren Einschlussregeln entsprechen. Alle anderen Ereignisse werden dauerhaft ausgeschlossen und stehen nicht für Berichte, Segmentierungen oder Analysen in Customer Journey Analytics zur Verfügung.<ul><li>Sie können bis zu 10 Filter erstellen.</li><li> Änderungen an Filtern gelten nur für neue Daten, die nach der Änderung aufgenommen werden, und wirken sich nicht rückwirkend auf zuvor aufgenommene Daten aus oder lösen eine historische Aufstockung aus.</li></ul>"
-
->[!CONTEXTUALHELP]
->id="connection_eventdataset_rowfilter_field"
->title="Feld"
->abstract="Select : Ein Feld aus dem Datensatz, das für die Bedingung verwendet werden soll. Sie können ein Feld eines beliebigen Typs verwenden."
-
->[!CONTEXTUALHELP]
->id="connection_eventdataset_rowfilter_operator"
->title="Bedingung"
->abstract="Wählen Sie einen Operator aus. Der Operator wird verwendet, um das ausgewählte Feld anhand der Werte zu überprüfen."
-
->[!CONTEXTUALHELP]
->id="connection_eventdataset_rowfilter_values"
->title="Werte"
->abstract="Geben Sie einen oder mehr Werte ein. Der genaue Zeichenfolgenwert wird verwendet. Trennen Sie die Werte durch Kommas. Jeder kommagetrennte Wert wird als eigenständig betrachtet und in die Bedingung eingeschlossen."
 
 Die spezifischen Einstellungen für einen Ereignisdatensatz hängen vom Verbindungstyp ab.
 
@@ -791,43 +770,67 @@ Für einen Ereignisdatensatz in einer kontobasierten Verbindung können Sie Folg
 
 ##### Aktivieren von Zeilenfilterung
 
+>[!CONTEXTUALHELP]
+>id="connection_eventdataset_rowfilter"
+>title="Aktivieren von Zeilenfilterung"
+>abstract="Zeilenfilter bestimmen, welche Ereignisse in Customer Journey Analytics aufgenommen werden. Es werden nur übereinstimmende Ereignisse aufgenommen. Alle anderen sind dauerhaft ausgeschlossen und stehen nicht für Berichte, Segmentierungen oder Analysen zur Verfügung.<ul><li>Sie können bis zu 10 Filter erstellen.</li><li> Änderungen an Bedingungen gelten nur für neue Daten und wirken sich nicht rückwirkend auf zuvor aufgenommene Daten oder den Trigger einer historischen Aufstockung aus.</li></ul>"
+
+>[!CONTEXTUALHELP]
+>id="connection_eventdataset_rowfilter_field"
+>title="Feld"
+>abstract="Select : Ein Feld aus dem Datensatz, das für die Bedingung verwendet werden soll. Sie können ein Feld eines beliebigen Typs verwenden."
+
+>[!CONTEXTUALHELP]
+>id="connection_eventdataset_rowfilter_operator"
+>title="Bedingung"
+>abstract="Wählen Sie einen Operator aus. Der Operator wird verwendet, um das ausgewählte Feld anhand der Werte zu überprüfen."
+
+>[!CONTEXTUALHELP]
+>id="connection_eventdataset_rowfilter_values"
+>title="Werte"
+>abstract="Geben Sie einen oder mehr Werte ein. Der genaue Zeichenfolgenwert wird verwendet. Trennen Sie die Werte durch Kommas. Jeder kommagetrennte Wert wird als eigenständig betrachtet und in die Bedingung eingeschlossen."
+
+Durch die Zeilenfilterung wird die Datenmenge begrenzt, die aus einem Ereignisdatensatz aufgenommen wird. Dadurch werden die Daten eingeschränkt, die im Customer Journey Analytics-Ereigniscontainer für Berichte und Analysen verfügbar sind. Erwägen Sie die Zeilenfilterung, wenn Sie nicht möchten, dass bestimmte Daten aus einem Ereignis-Datensatz in Customer Journey Analytics verfügbar sind.
+
 {{release-limited-testing-section}}
 
 Um zu bestimmen, welche Ereignisse in Customer Journey Analytics aufgenommen werden, aktivieren Sie die Zeilenfilterung. Es werden nur Ereignisse aufgenommen, die Ihren Bedingungen entsprechen. Alle anderen Ereignisse werden dauerhaft ausgeschlossen und stehen nicht für Berichte, Segmentierungen oder Analysen in Customer Journey Analytics zur Verfügung.
 
 * Sie können bis zu 10 Bedingungen erstellen.
-* Änderungen an den Bedingungen in der Zeilenfilterung gelten nur für neue Daten, die nach der Änderung aufgenommen werden, und wirken sich nicht auf zuvor aufgenommene Daten rückwirkend aus oder führen zum Trigger einer historischen Aufstockung.
+* Änderungen an den Bedingungen in der Zeilenfilterung gelten nur für neue Daten, die nach der Änderung aufgenommen werden, und wirken sich nicht auf frühere Daten oder den Trigger einer historischen Aufstockung aus.
 
 >[!CAUTION]
 >
 >Verwenden Sie Zeilenfilter sorgfältig. Zeilen, die während der Aufnahme ausgeschlossen wurden, können nicht durch Entfernen des Filters wiederhergestellt werden. Das Wiederherstellen ausgeschlossener historischer Daten erfordert eine vollständige Aufstockung.
 >
 
+Um die Zeilenfilterung zu aktivieren, wählen Sie **[!UICONTROL Zeilenfilterung aktivieren]**. Anschließend können Sie Bedingungen hinzufügen, ändern, kombinieren und löschen.
+
+![Zeilenfilter aktivieren](./assets/enable-row-filtering.png)
+
+* Hinzufügen einer Bedingung:
+
+  1. Select ![Kreis hinzufügen](/help/assets/icons/AddCircle.svg) **[!UICONTROL Bedingung hinzufügen]**.
+  1. Geben Sie Details für die Bedingung an.
+     1. Um ein Feld aus den Ereignisdaten auszuwählen, verwenden Sie das Dropdown-Menü **[!UICONTROL Feld]**. Alle Felder, die im mit dem Ereignis-Datensatz verknüpften Schema definiert sind, stehen zur Auswahl.
+     1. Um einen Benutzer auszuwählen, verwenden Sie das Dropdown-Menü **[!UICONTROL Benutzer]**. Folgende Optionen stehen zur Auswahl:
+        * **[!UICONTROL Gleich]**. Zeilen einschließen, bei denen das ausgewählte Feld dem angegebenen Wert entspricht.
+        * **[!UICONTROL Entspricht einem von]**. Zeilen einschließen, bei denen das ausgewählte Feld einem der angegebenen Werte entspricht.
+        * **[!UICONTROL Ist nicht gleich]**. Zeilen einschließen, bei denen das ausgewählte Feld nicht dem angegebenen Wert entspricht.
+        * **[!UICONTROL Entspricht keinem von]**. Zeilen einschließen, in denen das ausgewählte Feld keinem der angegebenen Werte entspricht.
+     1. Geben Sie einen oder mehr Werte ein. Die genauen Zeichenfolgenwerte werden verwendet. Werte mit einem Komma (`,`) trennen. Jeder kommagetrennte Wert wird als eigenständig betrachtet und in die Bedingung eingeschlossen. Ein grünes ![Häkchen](/help/assets/icons/Checkmark.svg) zeigt eine gültige Eingabe an.
+
+* Löschen einer Bedingung:
+
+  * Select ![CrossSize300](/help/assets/icons/CrossSize300.svg) innerhalb der Bedingung.
+
+* So kombinieren Sie Bedingungen:
+
+  * Jede zusätzliche Bedingung wird mit der vorherigen Bedingung durch einen Operator verbunden: **[!UICONTROL AND]** oder **[!UICONTROL OR]**. Select : Der Operator, der zwischen den Werten umschalten soll.
+
 Nachdem Sie Ihre Verbindung gespeichert haben, wird die Zeilenfilterung, die für jeden Ereignis-Datensatz aktiviert ist, auf neue Zeilen angewendet, die ab diesem Zeitpunkt aufgenommen werden. Aktuelle, aufgenommene Zeilen, die sich bereits in Customer Journey Analytics befinden, werden nicht aktualisiert.
 
 Vorhandene aufgenommene historische Daten werden nicht automatisch erneut verarbeitet. Wenn die Zeilenfilterbedingungen auf historische Daten angewendet werden müssen, ist eine Aufstockung des Datensatzes erforderlich. Vorerst benötigen historische Aufstockungen die Unterstützung des Engineering-Teams, und Kunden können keine historischen Aufstockungen direkt starten.
-
-
-![Zeilenfilter aktivieren](./assets/enable-row-filtering.png)
-Hinzufügen einer Bedingung:
-
-1. Select ![Kreis hinzufügen](/help/assets/icons/AddCircle.svg) **[!UICONTROL Bedingung hinzufügen]**.
-1. Geben Sie Details für die Bedingung an.
-   1. Um ein Feld aus den Ereignisdaten auszuwählen, verwenden Sie das Dropdown-Menü **[!UICONTROL Feld]**. Alle Felder, die im mit dem Ereignis-Datensatz verknüpften Schema definiert sind, stehen zur Auswahl.
-   1. Um einen Benutzer auszuwählen, verwenden Sie das Dropdown-Menü **[!UICONTROL Benutzer]**. Folgende Optionen stehen zur Auswahl:
-      * **[!UICONTROL Gleich]**. Zeilen einschließen, bei denen das ausgewählte Feld dem angegebenen Wert entspricht.
-      * **[!UICONTROL Entspricht einem von]**. Zeilen einschließen, bei denen das ausgewählte Feld einem der angegebenen Werte entspricht.
-      * **[!UICONTROL Ist nicht gleich]**. Zeilen einschließen, bei denen das ausgewählte Feld nicht dem angegebenen Wert entspricht.
-      * **[!UICONTROL Entspricht keinem von]**. Zeilen einschließen, in denen das ausgewählte Feld keinem der angegebenen Werte entspricht.
-   1. Geben Sie einen oder mehr Werte ein. Die genauen Zeichenfolgenwerte werden verwendet. Werte mit einem Komma (`,`) trennen. Jeder kommagetrennte Wert wird als eigenständig betrachtet und in die Bedingung eingeschlossen. Ein grünes ![Häkchen](/help/assets/icons/Checkmark.svg) zeigt eine gültige Eingabe an.
-
-Löschen einer Bedingung:
-
-* Select ![CrossSize300](/help/assets/icons/CrossSize300.svg) innerhalb der Bedingung.
-
-So kombinieren Sie Bedingungen:
-
-* Jede zusätzliche Bedingung wird mit der vorherigen Bedingung durch einen Operator verbunden: **[!UICONTROL AND]** oder **[!UICONTROL OR]**. Select : Der Operator, der zwischen den Werten umschalten soll.
 
 #### Profildatensatz
 
@@ -998,7 +1001,7 @@ Um eine Zuordnung der Beziehungen zwischen den Datensätzen anzuzeigen, die Teil
 
 ![Verbindungszuordnung](assets/connectionmap.png)
 
-Diese Zuordnung hilft Ihnen, besser zu verstehen, wie Sie Ihre Verbindung definiert haben. Und wie Sie die Beziehung zwischen Ihren Ereignis-, Profil-, Lookup- und Zusammenfassungsdatensätzen mithilfe von Containern und Kennungen eingerichtet haben.
+Diese Zuordnung hilft Ihnen zu verstehen, wie Sie Ihre Verbindung definiert haben. Und wie Sie die Beziehung zwischen Ihren Ereignis-, Profil-, Lookup- und Zusammenfassungsdatensätzen mithilfe von Containern und Kennungen eingerichtet haben.
 
 
 ## Verwenden Sie numerische Felder als Suchschlüssel und Nachschlagewerte {#numeric}
