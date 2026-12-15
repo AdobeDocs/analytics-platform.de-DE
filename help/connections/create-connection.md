@@ -5,7 +5,6 @@ exl-id: b4ac37ca-213b-4118-85e1-8e8f98553c6c
 solution: Customer Journey Analytics
 feature: Connections
 role: Admin
-hold: true
 TQID: 'https://experienceleague.adobe.com/90JULA8fFxPQSbVLHr3hJ8o5algJAfNz9SjjLFecyJc'
 product_v2:
   - id: e98b7246-966c-4318-9e95-cad2f7a17dc7
@@ -34,7 +33,7 @@ topic_v2:
     internal-label: Troubleshooting
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: ab6df3f1929a8a189878c3bdf394cf99b4b99230
+source-git-commit: 7ffe9c7b8c59bbc67c4692f08ae3f6d14117c9f5
 workflow-type: tm+mt
 source-wordcount: '11011'
 ht-degree: 86%
@@ -792,6 +791,8 @@ Für einen Ereignisdatensatz in einer kontobasierten Verbindung können Sie Folg
 
 ##### Aktivieren von Zeilenfilterung
 
+{{release-limited-testing-section}}
+
 Um zu bestimmen, welche Ereignisse in Customer Journey Analytics aufgenommen werden, aktivieren Sie die Zeilenfilterung. Es werden nur Ereignisse aufgenommen, die Ihren Bedingungen entsprechen. Alle anderen Ereignisse werden dauerhaft ausgeschlossen und stehen nicht für Berichte, Segmentierungen oder Analysen in Customer Journey Analytics zur Verfügung.
 
 * Sie können bis zu 10 Bedingungen erstellen.
@@ -826,7 +827,7 @@ Löschen einer Bedingung:
 
 So kombinieren Sie Bedingungen:
 
-* Jede zusätzliche Bedingung ist mit der vorherigen Bedingung verknüpft und enthält einen Operator: **[!UICONTROL <span style="color: white; background-color: #1473e6;">UND</span>]** ODER **[!UICONTROL <span style="color: white; background-color: #d83790;">ODER</span>]**. Select : Der Operator, der zwischen den Werten umschalten soll.
+* Jede zusätzliche Bedingung wird mit der vorherigen Bedingung durch einen Operator verbunden: **[!UICONTROL AND]** oder **[!UICONTROL OR]**. Select : Der Operator, der zwischen den Werten umschalten soll.
 
 #### Profildatensatz
 
