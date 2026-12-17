@@ -6,6 +6,7 @@ exl-id: 0a87518c-3608-44ad-b5e3-976f97560433
 solution: Customer Journey Analytics
 feature: Connections
 role: Admin
+hold: true
 autotag-review: '2026-05-19T08:50:02.853Z'
 TQID: 'https://experienceleague.adobe.com/iJ5jp3wtWSrJzCnJqIceIHwwLideF-U2puXvit5GFac'
 product_v2:
@@ -35,10 +36,10 @@ topic_v2:
     internal-label: Insights
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: 06501e010875aa3838948e7b977f85b508f66299
+source-git-commit: 04c2753d654733b9f66f5bf58385d3d51dc3b994
 workflow-type: tm+mt
-source-wordcount: '7127'
-ht-degree: 86%
+source-wordcount: '7300'
+ht-degree: 83%
 ---
 # Verwalten von Verbindungen {#manage-connections}
 
@@ -53,7 +54,7 @@ ht-degree: 86%
 >abstract="Deaktiviert die erweiterten Reporting-Funktionen von Customer Journey Analytics mit Journey Optimizer."
 
 
-Nachdem Sie [eine oder mehrere Verbindungen erstellt oder bearbeitet haben](/help/connections/create-connection.md), können Sie sie unter **[!UICONTROL Verbindungen]** verwalten. Die [!UICONTROL Verbindungen] ermöglicht Ihnen Folgendes:
+Nachdem Sie [eine oder mehrere Verbindungen erstellt oder bearbeitet haben](/help/connections/create-connection.md), können Sie sie unter **[!UICONTROL Verbindungen]** verwalten. Die Schnittstelle [!UICONTROL Verbindungen] ermöglicht Folgendes:
 
 * Zeigen Sie alle Ihre Verbindungen an, einschließlich des Besitzers, der Sandbox und des Zeitpunkts, zu dem die Verbindungen erstellt und geändert wurden.
 * Verbindungen bearbeiten.
@@ -94,11 +95,11 @@ Die folgenden Spalten oder Symbole sind in der Tabelle verfügbar.
 | **[!UICONTROL Integrationen]** | Zeigt alle Experience Platform-Anwendungen an, die für die Verbindung aktiviert sind. |
 | **[!UICONTROL In CJA verwenden]** | Zeigt an, ob die Verbindung für die Verwendung mit Customer Journey Analytics aktiviert wurde. |
 
-Um zu definieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![Spalteneinstellungen](/help/assets/icons/ColumnSetting.svg) aus. Wählen **[!UICONTROL Dialogfeld „Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Übernehmen]** aus.
+Um zu definieren, welche Spalten in der Tabelle angezeigt werden sollen, wählen Sie ![Spalteneinstellungen](/help/assets/icons/ColumnSetting.svg) aus. Wählen Sie im Dialogfeld **[!UICONTROL Tabelle anpassen]** die anzuzeigenden Spalten aus. Wählen Sie dann **[!UICONTROL Anwenden]**.
 
 ### Verbindungen suchen
 
-Sie können Verbindungen schnell mithilfe des Felds ![Suche](/help/assets/icons/Search.svg) suchen.
+Über das Feld ![Suchen](/help/assets/icons/Search.svg) können Sie schnell nach Verbindungen suchen.
 
 ### Verbindungen filtern
 
@@ -109,11 +110,11 @@ Um einen Filter auf die Liste der Verbindungen anzuwenden, wählen Sie ![Filter]
 | **[!UICONTROL Datensätze]** | Es werden nur Verbindungen angezeigt, die mit den von Ihnen ausgewählten Datensätzen verknüpft sind. |
 | **[!UICONTROL Inhabende]** | Es werden nur Verbindungen angezeigt, die den von Ihnen ausgewählten Personen gehören. |
 | **[!UICONTROL Sandbox]** | Es werden nur Verbindungen angezeigt, die in den von Ihnen ausgewählten Sandboxes verfügbar sind. |
-| **[!UICONTROL Verbindungstyp]** | Filtern Sie nach **[!UICONTROL &lbrace;person]**-basierten oder **[!UICONTROL account]**-basierten [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}Verbindungen. |
+| **[!UICONTROL Verbindungstyp]** | Filtern nach **[!UICONTROL Personen]**-basierten oder **[!UICONTROL Konto]**-basierten [!BADGE B2B edition]{type=Informative url="https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-overview/cja-b2b/cja-b2b-edition" newtab=true tooltip="Customer Journey Analytics B2B Edition"}-Verbindungen. |
 | **[!UICONTROL In CJA verwenden]** | Wählen Sie **[!UICONTROL Ein]** aus, um nur Verbindungen anzuzeigen, die für die Verwendung mit Customer Journey Analytics aktiviert sind. Wählen Sie **[!UICONTROL Aus]** aus, um nur Verbindungen anzuzeigen, die noch nicht für die Verwendung mit Customer Journey Analytics aktiviert sind. |
 | **[!UICONTROL Integrationen]** | Es werden nur Verbindungen mit ausgewählten Integrationen angezeigt. |
 
-Wählen Sie ![Filter](/help/assets/icons/Filter.svg) **[!UICONTROL Filter ausblenden]** aus, um den Filterbereich auszublenden.
+Select ![Filter](/help/assets/icons/Filter.svg) **[!UICONTROL Filter ausblenden]**, um den Filterbereich auszublenden.
 
 ### Bearbeiten einer Verbindung
 
@@ -304,8 +305,8 @@ Die Tabelle mit Datensätzen beinhaltet die folgenden Spalten für jeden Datensa
 | **[!UICONTROL Hinzugefügte Batches]** | Die Anzahl der Batches, die einer Verbindung im ausgewählten Datumsbereich hinzugefügt wurden. |
 | **[!UICONTROL Zuletzt hinzugefügt]** | Der Zeitstempel des letzten Batches, der einer Verbindung hinzugefügt wurde. |
 | **[!UICONTROL Datenquellentyp]** | Der Quelltyp. Sie definieren den Quelltyp, wenn Sie einen Datensatz zu einer Verbindung hinzufügen. |
-| **[!UICONTROL Typ des Datensatzes]** | Der [Datensatztyp](create-connection.md#dataset-types). Mögliche Typen sind **[!UICONTROL Ereignis]**, **[!UICONTROL Profil]**, **[!UICONTROL Lookup]** oder **[!UICONTROL Zusammenfassung]**. Ein Ad-hoc- oder relationaler Datensatz wird durch **[!UICONTROL (Ad-hoc)]** oder **[!UICONTROL (relationale)]** identifiziert. Zum Beispiel **[!UICONTROL Ereignis (Ad-hoc)]** oder **[!UICONTROL Lookup (Relational)]**. |
-| **[!UICONTROL Zusammengefügt]** | Wenn ein Datensatz [für das Zusammenfügen in der Verbindungs-Benutzeroberfläche aktiviert](/help/stitching/use-stitching-ui.md) ist, lautet der Wert **[!UICONTROL true]**. Andernfalls lautet der Wert **[!UICONTROL false]**. Zugeordnete Datensätze, die das Ergebnis der [Verknüpfungsanfrage“ sind](/help/stitching//use-stitching.md) werden in dieser Tabelle nicht als zugeordnet identifiziert und haben standardmäßig den Wert **[!UICONTROL false]**. |
+| **[!UICONTROL Typ des Datensatzes]** | Der [Datensatztyp](create-connection.md#dataset-types). Mögliche Typen sind **[!UICONTROL Ereignis]**, **[!UICONTROL Profil]**, **[!UICONTROL Lookup]** oder **[!UICONTROL Zusammenfassung]**. Ein Ad-hoc- oder relationaler Datensatz wird durch **[!UICONTROL (Adhoc)]** oder **[!UICONTROL (relational)]** identifiziert. Zum Beispiel **[!UICONTROL Ereignis (Ad-hoc)]** oder **[!UICONTROL Lookup (Relational)]**. |
+| **[!UICONTROL Zusammengefügt]** | Wenn ein Datensatz für das Zusammenfügen in der Verbindungs-Benutzeroberfläche [&#128279;](/help/stitching/use-stitching-ui.md)  aktiviert ist, lautet der Wert **[!UICONTROL true]**. Andernfalls ist der Wert **[!UICONTROL false]**. Zusammengefügte Datensätze, die das Ergebnis der [-Anfrage zum Zusammenfügen](/help/stitching//use-stitching.md) sind, werden in dieser Tabelle nicht als zusammengefügt gekennzeichnet und haben standardmäßig den Wert **[!UICONTROL false]**. |
 | **[!UICONTROL Schema]** | Das Adobe Experience Platform-Schema, auf dem der Datensatz basiert. |
 | **[!UICONTROL Importieren neuer Daten]** | Der Status des Imports neuer Daten für den Datensatz: <p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Ein]**, wenn der Datensatz für den Import neuer Daten konfiguriert ist,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _x Aus_]**, wenn der Datensatz so konfiguriert ist, dass keine neuen Daten importiert werden. |
 | **[!UICONTROL Umwandeln von Daten]** | Der Umwandlungsstatus von entsprechenden B2B-Lookup-Datensätzen. Weitere Informationen finden Sie unter [Umwandeln von Datensätzen für B2B-Suchen](transform-datasets-b2b-lookups.md).<p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Ein]**&#x200B;für entsprechende Datensätze, die für die Umwandlung aktiviert sind, <p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _x Aus_]** für entsprechende Datensätze, die nicht für die Umwandlung aktiviert sind,<p>**[!UICONTROL Nicht zutreffend]** für alle anderen Datensätze, nicht für eine Umwandlung in Frage kommen. |
@@ -361,7 +362,7 @@ Wenn eine Datensatzzeile in der Datensatztabelle ausgewählt ist, werden in eine
 | **[!UICONTROL Importieren neuer Daten]** | Der Status des Imports neuer Daten für den Datensatz: <p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Ein]**, wenn der Datensatz für den Import neuer Daten konfiguriert ist,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _x Aus_]**, wenn der Datensatz so konfiguriert ist, dass keine neuen Daten importiert werden. |
 | **[!UICONTROL Aufstockungsdaten]** | Der Status der Aufstockungsdaten für den Datensatz.<p>![Status red](assets/status-red.svg)   **[!UICONTROL _x _Aufstockungen fehlgeschlagen]**&#x200B;für die Anzahl der fehlgeschlagenen Aufstockungen,<p>![Status orange](assets/status-orange.svg)   **[!UICONTROL _x _Aufstockungen werden verarbeitet]**&#x200B;für die Anzahl der verarbeiteten Aufstockungen,<p>![Status green](assets/status-green.svg)   **[!UICONTROL _x _Aufstockungen abgeschlossen]**&#x200B;für die Anzahl der abgeschlossenen Aufstockungen,<p>![Status gray](assets/status-gray.svg)   **[!UICONTROL _Aus_]**, falls keine Aufstockungen konfiguriert sind.<p>Um ein Dialogfeld mit einer Übersicht über die früheren Aufstockungen für den Datensatz anzuzeigen, wählen Sie <img src="./assets/pastbackfill.svg" alt="Frühere Aufstockungen" width="15"/> **[!UICONTROL Frühere Aufstockungen]** aus. |
 | **[!UICONTROL Datenquellentyp]** | Der Datenquellentyp, wie beim Hinzufügen des Datensatzes zur Verbindung definiert. |
-| **[!UICONTROL Typ des Datensatzes]** | Der [Datensatztyp](create-connection.md#dataset-types). Mögliche Typen sind **[!UICONTROL Ereignis]**, **[!UICONTROL Profil]**, **[!UICONTROL Lookup]** oder **[!UICONTROL Zusammenfassung]**. Ein Ad-hoc- oder relationaler Datensatz wird durch **[!UICONTROL (Ad-hoc)]** oder **[!UICONTROL (relationale)]** identifiziert. Zum Beispiel **[!UICONTROL Ereignis (Ad-hoc)]** oder **[!UICONTROL Lookup (Relational)]**. |
+| **[!UICONTROL Typ des Datensatzes]** | Der [Datensatztyp](create-connection.md#dataset-types). Mögliche Typen sind **[!UICONTROL Ereignis]**, **[!UICONTROL Profil]**, **[!UICONTROL Lookup]** oder **[!UICONTROL Zusammenfassung]**. Ein Ad-hoc- oder relationaler Datensatz wird durch **[!UICONTROL (Adhoc)]** oder **[!UICONTROL (relational)]** identifiziert. Zum Beispiel **[!UICONTROL Ereignis (Ad-hoc)]** oder **[!UICONTROL Lookup (Relational)]**. |
 | **[!UICONTROL Schema]** | Das Experience Platform-Schema, auf dem dieser Datensatz basiert. |
 | **[!UICONTROL Datensatz-ID]** | Die Datensatz-ID, wie in Experience Platform generiert. |
 
@@ -469,22 +470,22 @@ Wenn eine Datensatzzeile in der Datensatztabelle ausgewählt ist, werden in eine
 
 
 >[!CONTEXTUALHELP]
->id="connections_b2b_coreportablebpp"
+>id="connections_b2b_coreportablebusinessperson profiles"
 >title="Berichtsfähige Zeilen für das Kernprofil von Geschäftspersonen"
 >abstract="Die Gesamtzahl der in den letzten 13 Monaten verfügbaren berichtsfähigen Zeilen für Unternehmensprofile für den aktuellen Monat, mit einer prozentualen Änderung im Vergleich zum Vormonat.  Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel von Januar 2023 bis Januar 2024 an."
 
 >[!CONTEXTUALHELP]
->id="connections_b2b_historicalreportablebpp"
+>id="connections_b2b_historicalreportablebusinessperson profiles"
 >title="Berichtsfähige Zeilen zu historischen Unternehmensprofilen"
 >abstract="Die Gesamtzahl der berichtsfähigen Zeilen für Unternehmensprofile über einen Zeitraum, der älter als 13 Monate ist, für den aktuellen Monat, mit einer prozentualen Änderung im Vergleich zum Vormonat. Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel an, der älter als Januar 2023 ist."
 
 >[!CONTEXTUALHELP]
->id="connections_breakdown_b2b_corereportablebpp"
+>id="connections_breakdown_b2b_corereportablebusinessperson profiles"
 >title="Berichtsfähige Zeilen zu wichtigen Unternehmensprofilen"
 >abstract="Berichtsfähige Zeilen zu wichtigen Unternehmensprofilen sind Momentaufnahmenwerte, keine aggregierten Gesamtwerte. Diese Werte werden basierend auf dem letzten Monat im ausgewählten Datumsbereich dynamisch aktualisiert. Die Werte spiegeln die Momentaufnahme für den ausgewählten Monat wider."
 
 >[!CONTEXTUALHELP]
->id="connections_breakdown_b2b_historicalreportablebpp"
+>id="connections_breakdown_b2b_historicalreportablebusinessperson profiles"
 >title="Berichtsfähige Zeilen zu historischen Unternehmensprofilen"
 >abstract="Berichtsfähige Zeilen zu historischen Unternehmensprofilen sind Momentaufnahmenwerte, keine aggregierten Gesamtwerte. Diese Werte werden basierend auf dem letzten Monat im ausgewählten Datumsbereich dynamisch aktualisiert. Die Werte spiegeln die Momentaufnahme für den ausgewählten Monat wider."
 
@@ -512,26 +513,25 @@ Diese Benutzeroberfläche unterstützt Sie bei der Feststellung, ob Ihre Nutzung
 
 Für jedes Modul, für das Sie eine Berechtigung haben, ist ein ausblendbarer Abschnitt mit Nutzungsdetails verfügbar.
 
-### CJA-Nutzung
+### Nutzung von Customer Journey Analytics
 
-Die Benutzeroberfläche **[!UICONTROL CJA-Nutzung]** verwendet die folgenden Metriken:
+
+Die Benutzeroberfläche **[!UICONTROL Customer Journey Analytics-Nutzung]** verwendet die folgenden Metriken:
 
 | Metrikname | Beschreibung |
 |---|---|
-| **Berichtsfähige Zeilen zu historischen Daten** | Die Anzahl der Zeilen für den Zeitraum, der länger als 13 Monate zurückliegt. |
-| **Berichtsfähige Zeilen zu Kerndaten** | Die Anzahl der Zeilen in den letzten 13 Monaten. |
+| **Berichtszeilen zu Kerndaten** | Die Anzahl der Zeilen in den letzten 13 Monaten. |
+| **Zeilen mit erweiterter Datenkapazität** | Anzahl der über einen Zeitraum von mehr als 13 Monaten verfügbaren Zeilen. |
+| **Aufgenommene Zeilen** | Wie viele Zeilen in einem bestimmten Zeitraum aufgenommen werden. |
 | **Kerndatenvolumen** | Gesamtzahl der auf der Festplatte gespeicherten Daten. |
 | **Durchschnittliche Zeilengröße** | Durchschnittliche Menge des belegten Speichers für jede aufgenommene und gespeicherte Datenzeile. |
-| **Aufgenommene Zeilen** | Die Anzahl der im jeweiligen Zeitraum aufgenommenen Zeilen. |
-| **Berichtsfähige Zeilen** | Die Anzahl der Datenzeilen, die als Teil der Verbindung für den angegebenen Zeitraum vorliegen. |
-| **Kumulative Zeilen** | Die Anzahl der Zeilen, die bis zum angegebenen Monat aufgenommen wurden. |
 
 >[!NOTE]
 >
 >Die Daten werden ab Juli 2024 für die Kern-, historischen und Gesamteinträge erfasst. Wenden Sie sich an Ihren Account Manager, wenn Sie frühere historische Daten benötigen.
 >
 
-Die Benutzeroberfläche von **[!UICONTROL CJA Usage]** besteht aus zwei Bereichen:
+Die Benutzeroberfläche von **[!UICONTROL Customer Journey Analytics-Nutzung]** besteht aus zwei Bereichen:
 
 * Das Panel **[!UICONTROL Schlüsselnutzungsmetriken]** mit folgenden Informationen:
 
@@ -543,7 +543,7 @@ Die Benutzeroberfläche von **[!UICONTROL CJA Usage]** besteht aus zwei Bereiche
     * **[!UICONTROL Kerndatenvolumen]**. Die Gesamtmenge der Daten (in TB), die auf der Festplatte gespeichert und mit einem Zeitstempel für den aktuellen Monat versehen sind, mit einer prozentualen Änderung im Vergleich zum Vormonat.
     * **[!UICONTROL Durchschnittliche Zeilengröße]**. Der durchschnittliche Speicherplatz, der von jeder aufgenommenen Zeile für den aktuellen Monat verbraucht wird (in kB), mit der prozentualen Änderung gegenüber dem Vormonat.
 
-  * Zwei vertikale Balkenvisualisierungen, die die **[!UICONTROL Core-Daten-]** Zeilen und **[!UICONTROL Zeilen mit erweiterter]**) für die letzten 13 Monate anzeigen.
+  * Zwei vertikale Balkenvisualisierungen, die die **[!UICONTROL Core-Daten-Berichtszeilen]** und **[!UICONTROL Zeilen mit erweiterter Datenkapazität]** für die letzten 13 Monate anzeigen.
 
     Wenn Sie den Mauszeiger über einen gestapelten Balken in der Visualisierung bewegen, wird in einem Popup die Anzahl der Zeilen für diesen bestimmten Teil des Balkens angezeigt.
 
@@ -561,7 +561,7 @@ Die Benutzeroberfläche von **[!UICONTROL CJA Usage]** besteht aus zwei Bereiche
 
   Die Visualisierung **[!UICONTROL Berichtsfähige Zeilen]** verfolgt die Anzahl der für die das Reporting verfügbaren Zeilen, indem übersprungene und gelöschte Zeilen von den aufgenommenen Zeilen subtrahiert werden. Dies dient als Schlüsselmetrik für die Abrechnung und die Datennutzung. Dieses Unter-Panel bietet zwei Zusammenfassungen:
 
-  * **[!UICONTROL Summe der berichtspflichtigen Zeilen]**: Eine Zusammenfassung der Gesamtzahl der berichtspflichtigen Zeilen bis zu diesem Monat.
+  * **[!UICONTROL Berichtspflichtige Zeilen insgesamt]**: Eine Zusammenfassung der insgesamt berichtspflichtigen Zeilen bis zu diesem Monat.
   * **[!UICONTROL Monatlich meldepflichtiger Monat]**: Eine Zusammenfassung der gesamten meldepflichtigen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
 
   Sie können den Mauszeiger über Datenpunkte in den Visualisierungen bewegen, um ein Popup mit weiteren Details anzuzeigen. Sie können einen **[!UICONTROL Zeitbereich]** auswählen, der sowohl für **[!UICONTROL aufgenommene Zeilen]** als auch für **[!UICONTROL meldepflichtige Zeilen]** gilt. Verwenden Sie ![Calendar](/help/assets/icons/Calendar.svg), um den Zeitraum auszuwählen.
@@ -583,14 +583,14 @@ Die Benutzeroberfläche von **[!UICONTROL CJA Usage]** besteht aus zwei Bereiche
     | **[!UICONTROL Sandbox]** | **[!UICONTROL Verbindung]** |
     | **[!UICONTROL Tag]** | **[!UICONTROL Verbindung]** |
 
-  Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Wählen Sie einen Monat aus **[!UICONTROL Aufschlüsselungsmonat]**.
+  Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Select einen Monat ab **[!UICONTROL Aufschlüsselungsmonat]**.
 
 
   +++
 
 ### Content Analytics-Nutzung
 
-Die Benutzeroberfläche **[!UICONTROL Content Analytics-Nutzung]** verwendet die folgenden Metriken:
+Die Schnittstelle **[!UICONTROL Nutzung von Content Analytics]** verwendet die folgenden Metriken:
 
 | Metrikname | Beschreibung |
 |---|---|
@@ -602,16 +602,16 @@ Die Benutzeroberfläche **[!UICONTROL Content Analytics-Nutzung]** verwendet die
 >Die Daten werden ab Juli 2024 für die Kern-, historischen und Gesamteinträge erfasst. Wenden Sie sich an Ihren Account Manager, wenn Sie frühere historische Daten benötigen.
 >
 
-Die Benutzeroberfläche von **[!UICONTROL Content Analytics Usage]** besteht aus zwei Bereichen:
+Die Benutzeroberfläche von **[!UICONTROL Content Analytics-Nutzung]** besteht aus zwei Bereichen:
 
 * Das Panel **[!UICONTROL Schlüsselnutzungsmetriken]** mit folgenden Informationen:
 
   * Zwei zusammenfassende Visualisierungen, die die gesamten und prozentualen Änderungen vom Vormonat für Folgendes anzeigen:
 
-    * **[!UICONTROL Core Analytics - Berichterstellbare]**. Die Gesamtzahl der in den letzten 13 Monaten verfügbaren Content Analytics-spezifischen Zeilen für den aktuellen Monat, mit einer prozentualen Änderung im Vergleich zum Vormonat.  Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel von Januar 2023 bis Januar 2024 an.
-    * **Monatliche Content Analytics-Zeilen**. Verfolgt die Anzahl der für das Reporting verfügbaren Content Analytics-Zeilen. Berichtsfähige Zeilen sind die aufgenommenen Zeilen abzüglich der Zeilen, die bei der Aufnahme übersprungen und gelöscht wurden. Berichtsfähige Zeilen dienen als Schlüsselmetrik für die Rechnungsstellung und Datennutzung.
+    * **[!UICONTROL Core Analytics Core Reporting-Zeilen]**. Die Gesamtzahl der in den letzten 13 Monaten verfügbaren Content Analytics-spezifischen Zeilen für den aktuellen Monat, mit einer prozentualen Änderung im Vergleich zum Vormonat.  Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel von Januar 2023 bis Januar 2024 an.
+    * **[!UICONTROL Monatliche Content Analytics-Zeilen]**. Verfolgt die Anzahl der für das Reporting verfügbaren Content Analytics-Zeilen. Berichtsfähige Zeilen sind die aufgenommenen Zeilen abzüglich der Zeilen, die bei der Aufnahme übersprungen und gelöscht wurden. Berichtsfähige Zeilen dienen als Schlüsselmetrik für die Rechnungsstellung und Datennutzung.
 
-  * Eine gestapelte vertikale Balkenvisualisierung, die die **[!UICONTROL Content Analytics Core Reporting-Zeilen]** der letzten 13 Monate anzeigt.
+  * Eine gestapelte vertikale Balkenvisualisierung, die die **[!UICONTROL Content Analytics Core Reporting-Zeilen]** für die letzten 13 Monate anzeigt.
 
     Wenn Sie den Mauszeiger über einen gestapelten Balken in der Visualisierung bewegen, wird in einem Popup die Anzahl der Zeilen für diesen bestimmten Teil des Balkens angezeigt.
 
@@ -619,9 +619,9 @@ Die Benutzeroberfläche von **[!UICONTROL Content Analytics Usage]** besteht aus
 
   +++ Monatliche Content Analytics-Zeilen
 
-  Das Unterbedienfeld **[!UICONTROL Monatliche Content Analytics-Zeilen]** misst die Gesamtzahl der monatlichen Content Analytics-Datensätze, die dem System jeden Monat hinzugefügt werden, und liefert insight in das Datenwachstum und die Aufnahmeraten. Dieses Unter-Panel bietet eine Zusammenfassung der insgesamt aufgenommenen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
+  Der Unterbereich **[!UICONTROL Monatliche Content Analytics-Zeilen]** misst die Gesamtzahl der monatlichen Content Analytics-Datensätze, die dem System jeden Monat hinzugefügt werden, und liefert insight Informationen zum Datenwachstum und zu den Aufnahmeraten. Dieses Unter-Panel bietet eine Zusammenfassung der insgesamt aufgenommenen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
 
-  Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen. Sie können einen **[!UICONTROL Zeitbereich“ auswählen]** den ![&#x200B; mithilfe von &#x200B;](/help/assets/icons/Calendar.svg)Kalender“ auswählen.
+  Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen. Sie können einen **[!UICONTROL Zeitbereich]** auswählen oder ![Kalender](/help/assets/icons/Calendar.svg) verwenden, um den Zeitbereich auszuwählen.
 
   +++
 
@@ -640,40 +640,44 @@ Die Benutzeroberfläche von **[!UICONTROL Content Analytics Usage]** besteht aus
     | **[!UICONTROL Sandbox]** | **[!UICONTROL Verbindung]** |
     | **[!UICONTROL Tag]** | **[!UICONTROL Verbindung]** |
 
-  Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Wählen Sie einen Monat aus **[!UICONTROL Aufschlüsselungsmonat]**.
+  Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Select einen Monat ab **[!UICONTROL Aufschlüsselungsmonat]**.
 
   +++
 
 
-### CJA B2B Edition-Nutzung
+### Nutzung von Customer Journey Analytics B2B Edition
 
-Die Benutzeroberfläche **[!UICONTROL Nutzung von CJA B2B edition]** verwendet die folgenden Metriken:
+Die Benutzeroberfläche **[!UICONTROL Nutzung von Customer Journey Analytics B2B edition]** verwendet die folgenden Metriken:
 
 | Metrikname | Beschreibung |
 |---|---|
-| **Core-BPP** | Die Gesamtzahl der berichtspflichtigen Geschäftspersonenprofil-Zeilen, die in den letzten 13 Monaten für den aktuellen Monat verfügbar waren, mit einer prozentualen Änderung im Vergleich zum Vormonat.  Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel von Januar 2023 bis Januar 2024 an. |
-| **Historisch meldepflichtige BPP** | Die Gesamtzahl der im Geschäftspersonenprofil berichteten Zeilen, die über einen Zeitraum verfügbar sind, der älter als 13 Monate für den aktuellen Monat ist, mit einer prozentualen Änderung im Vergleich zum Vormonat. Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel an, der älter als Januar 2023 ist. |
+| **Kernprofile für meldepflichtige Geschäftspersonen** | Die Gesamtzahl der berichtspflichtigen Geschäftspersonenprofil-Zeilen, die in den letzten 13 Monaten für den aktuellen Monat verfügbar waren, mit einer prozentualen Änderung im Vergleich zum Vormonat.  Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel von Januar 2023 bis Januar 2024 an. |
+| **Historisch meldepflichtige Profile von Geschäftsleuten** | Die Gesamtzahl der im Geschäftspersonenprofil berichteten Zeilen, die über einen Zeitraum verfügbar sind, der älter als 13 Monate für den aktuellen Monat ist, mit einer prozentualen Änderung im Vergleich zum Vormonat. Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Zeilen mit einem Ereignis-Zeitstempel an, der älter als Januar 2023 ist. |
+
+>[!IMPORTANT]
+>
+>Die Zahlen der gemeldeten Geschäftspersonenprofile sind die Summe der Geschäftspersonenprofile für jede Verbindung. Geschäftspersonenprofile werden nicht verbindungsübergreifend dedupliziert, sondern sind additiv.
 
 >[!NOTE]
 >
 >Die Daten werden ab Juli 2024 für die Kern-, historischen und Gesamteinträge erfasst. Wenden Sie sich an Ihren Account Manager, wenn Sie frühere historische Daten benötigen.
 >
 
-Die Benutzeroberfläche von **[!UICONTROL CJA B2B edition Usage]** besteht aus einem Bedienfeld, das Unterbedienfelder für Folgendes anzeigt:
+Die Benutzeroberfläche von **[!UICONTROL Customer Journey Analytics B2B edition Usage]** besteht aus einem Bedienfeld, das Unterbedienfelder für Folgendes anzeigt:
 
-+++ In: Core Reporting BPP.
++++ Kernprofile für berichtspflichtige Geschäftspersonen.
 
-Das **[!UICONTROL Core Reporting BPP]**-Unterbedienfeld misst die Gesamtzahl der monatlichen Core Reporting-Business-Person-Profildatensätze, die dem System jeden Monat hinzugefügt werden, und liefert insight in das Datenwachstum und die Aufnahmeraten. Dieses Unter-Panel bietet eine Zusammenfassung der insgesamt aufgenommenen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
+Das Unterbedienfeld **[!UICONTROL Core-Reporting-Profile für Geschäftsleute]** misst die Gesamtzahl der monatlichen Core-Reporting-Profile für Geschäftsleute, die dem System jeden Monat hinzugefügt werden, und liefert insight in das Datenwachstum und die Aufnahmeraten. Dieses Unter-Panel bietet eine Zusammenfassung der insgesamt aufgenommenen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
 
-Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen, die sowohl für **[!UICONTROL Core Reporting BPP]** als auch für **[!UICONTROL Historical Reporting BPP]** gelten. Verwenden Sie ![Calendar](/help/assets/icons/Calendar.svg), um den Zeitraum auszuwählen.
+Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen, die sowohl für **[!UICONTROL Core-Profile für berichtspflichtige Geschäftsleute]** als auch für **[!UICONTROL historische Profile für berichtspflichtige Geschäftsleute]** gelten. Verwenden Sie ![Calendar](/help/assets/icons/Calendar.svg), um den Zeitraum auszuwählen.
 
 +++
 
-+++ In: Historical Reporting BPP.
++++ Historische berichtspflichtige Geschäftspersonenprofile.
 
-Das Unterbedienfeld **[!UICONTROL Historical Reporting BPP]** misst die Gesamtzahl der monatlichen historischen berichtspflichtigen Profildatensätze für Geschäftsleute, die dem System jeden Monat hinzugefügt werden, und liefert insight in das Datenwachstum und die Aufnahmeraten. Dieses Unter-Panel bietet eine Zusammenfassung der insgesamt aufgenommenen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
+Das Unterbedienfeld **[!UICONTROL Historisch zu meldende Geschäftspersonenprofile]** misst die Gesamtzahl der monatlichen historischen zu meldenden Geschäftspersonenprofildatensätze, die dem System jeden Monat hinzugefügt werden, und liefert insight in das Datenwachstum und die Aufnahmeraten. Dieses Unter-Panel bietet eine Zusammenfassung der insgesamt aufgenommenen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
 
-Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen, die sowohl für **[!UICONTROL Core Reporting BPP]** als auch für **[!UICONTROL Historical Reporting BPP]** gelten. Verwenden Sie ![Calendar](/help/assets/icons/Calendar.svg), um den Zeitraum auszuwählen.
+Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen, die sowohl für **[!UICONTROL Core-Profile für berichtspflichtige Geschäftsleute]** als auch für **[!UICONTROL historische Profile für berichtspflichtige Geschäftsleute]** gelten. Verwenden Sie ![Calendar](/help/assets/icons/Calendar.svg), um den Zeitraum auszuwählen.
 
 +++
 
@@ -688,18 +692,35 @@ Seit Monaten vor September 2024 wurden Daten auf Datensatzebene erfasst. Sie we
   | Optionen **[!UICONTROL Anzeigen nach]** | Optionen **[!UICONTROL Aufschlüsselung nach]** |
   |---|---|
   | **[!UICONTROL Verbindung]** | **[!UICONTROL -]** und **[!UICONTROL Datensatz]** |
-  | **[!UICONTROL Datensatz]** | **[!UICONTROL -]** |
   | **[!UICONTROL Sandbox]** | **[!UICONTROL Verbindung]** |
   | **[!UICONTROL Tag]** | **[!UICONTROL Verbindung]** |
 
-Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Wählen Sie einen Monat aus **[!UICONTROL Aufschlüsselungsmonat]**.
+Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Select einen Monat ab **[!UICONTROL Aufschlüsselungsmonat]**.
 
 +++
 
 
+#### Geschäftspersonenprofile für eine Verbindung melden
+
+Sie können über einen einfachen Bericht ungefähre Geschäftspersonenprofile für eine einzelne Verbindung in Analysis Workspace abrufen.
+
+1. Verwenden Sie eine Datenansicht, die alle Ereignisse für eine einzelne Verbindung enthält, ohne dass Ereignisfilter angewendet werden.
+1. Erstellen Sie eine Freiformtabelle.
+   1. Verwenden Sie die Dimension **[!UICONTROL Monat]**.
+   1. Verwenden Sie die Metrik **[!UICONTROL Personen]**.
+   1. Wenden Sie eine Segmentierung nach Datensatz an, um die Profile von Geschäftspersonen nach Datensatz anzuzeigen.
+
+
+   ![Workspace-Projekt, um über Geschäftspersonenprofile bei einer einzelnen Verbindung zu berichten](assets/report-bpp-connection.png)
+
+Die monatliche Metrik **[!UICONTROL Personen]** stimmt mit den Profilen von Geschäftspersonen überein, da:
+
+* Bei einer kontobasierten Verbindung wird bei der Datenaufnahme eine eindeutige ID für jedes Konto- + Personenpaar erstellt, das im Ereignisdatensatz gefunden wird. Dieses Konto-Personen-Paar wird als Personenkennung für die Personen -Metrik verwendet. Wenn eine Personen-ID mit zwei verschiedenen Konten verknüpft ist, werden sie als zwei Personen behandelt.
+* Analysis Workspace berichtet nur über die Anzahl von Ereignissen, und die Abrechnung von Adobe berücksichtigt nur Ereignisdatensätze.
+
 ### Nutzung von Streaming-Medien
 
-Die **[!UICONTROL Nutzung von Streaming]** Medien) verwendet die folgenden Metriken:
+Die Schnittstelle **[!UICONTROL Nutzung von Streaming-Medien]** verwendet die folgenden Metriken:
 
 | Metrikname | Beschreibung |
 |---|---|
@@ -711,15 +732,15 @@ Die **[!UICONTROL Nutzung von Streaming]** Medien) verwendet die folgenden Metri
 >
 
 
-Die Benutzeroberfläche **[!UICONTROL Nutzung von Streaming]** Medien) besteht aus zwei Bereichen:
+Die Schnittstelle **[!UICONTROL Nutzung von Streaming-Medien]** besteht aus zwei Bereichen:
 
 * Das Panel **[!UICONTROL Schlüsselnutzungsmetriken]** mit folgenden Informationen:
 
-  * Eine zusammenfassende Visualisierung, die die gesamten und prozentualen Änderungen des Vormonats für &quot;**[!UICONTROL Medienstarts“]**.
+  * Eine zusammenfassende Visualisierung, die die gesamten und prozentualen Änderungen gegenüber dem Vormonat für **[!UICONTROL monatliche Medienstarts]** anzeigt.
 
     Die Gesamtzahl der in den letzten 13 Monaten verfügbaren monatlichen Medienstarts für den aktuellen Monat, mit einer prozentualen Änderung im Vergleich zum Vormonat.  Beispielsweise zeigt die Zahl am 1. Februar 2024 die Gesamtzahl der verfügbaren Medienstarts mit einem Ereignis-Zeitstempel von Januar 2023 bis Januar 2024 an.
 
-  * Eine gestapelte vertikale Balkenvisualisierung, die die &quot;**[!UICONTROL Medienstarts“]** die letzten 13 Monate anzeigt.
+  * Eine gestapelte vertikale Balkenvisualisierung, die die **[!UICONTROL monatlichen Medienstarts]** für die letzten 13 Monate anzeigt.
 
     Wenn Sie den Mauszeiger über einen gestapelten Balken in der Visualisierung bewegen, wird in einem Popup die Anzahl der Zeilen für diesen bestimmten Teil des Balkens angezeigt.
 
@@ -729,7 +750,7 @@ Die Benutzeroberfläche **[!UICONTROL Nutzung von Streaming]** Medien) besteht a
 
   Das Unterbedienfeld **[!UICONTROL Monatliche Medienstarts]** misst die Gesamtzahl der monatlichen Medienstarts, die dem System jeden Monat hinzugefügt werden, und liefert insight Informationen zum Datenwachstum und zu den Aufnahmeraten. Dieses Unter-Panel bietet eine Zusammenfassung der insgesamt aufgenommenen Zeilen dieses Monats und der Änderung gegenüber dem Vormonat.
 
-  Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen. Sie können einen **[!UICONTROL Zeitbereich“ auswählen]** den ![&#x200B; mithilfe von &#x200B;](/help/assets/icons/Calendar.svg)Kalender“ auswählen.
+  Sie können den Mauszeiger über Datenpunkte in der Visualisierung bewegen, um ein Popup mit weiteren Details anzuzeigen. Sie können einen **[!UICONTROL Zeitbereich]** auswählen oder ![Kalender](/help/assets/icons/Calendar.svg) verwenden, um den Zeitbereich auszuwählen.
 
   +++
 
@@ -748,7 +769,7 @@ Die Benutzeroberfläche **[!UICONTROL Nutzung von Streaming]** Medien) besteht a
     | **[!UICONTROL Sandbox]** | **[!UICONTROL Verbindung]** |
     | **[!UICONTROL Tag]** | **[!UICONTROL Verbindung]** |
 
-  Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Wählen Sie einen Monat aus **[!UICONTROL Aufschlüsselungsmonat]**.
+  Sie können einen Monat auswählen, für den Sie die Aufschlüsselung vornehmen möchten. Select einen Monat ab **[!UICONTROL Aufschlüsselungsmonat]**.
 
   +++
 
