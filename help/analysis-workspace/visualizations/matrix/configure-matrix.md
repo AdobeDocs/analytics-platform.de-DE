@@ -18,15 +18,15 @@ subfeature_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: d506cd3cb3024b970e4ef8af2fcd5be7d5ea3016
+source-git-commit: f0d52263c41937e480bca0da7f5884c49c3fec11
 workflow-type: tm+mt
-source-wordcount: '2073'
-ht-degree: 9%
+source-wordcount: '2077'
+ht-degree: 8%
 ---
 
 # Konfigurieren einer Matrix-Visualisierung
 
-Die Matrix-Visualisierung ist ein Raster von Werten, das zeigt, wie Dimensionselemente aus zwei Dimensionen sich überschneiden oder miteinander korrelieren. Jede Zelle zeigt die Schnittmenge des Dimensionselements der Zeile mit der des Dimensionselements der Spalte an.
+Die Matrix-Visualisierung ist ein Raster von Werten, das zeigt, wie Dimensionselemente aus zwei Dimensionen sich überschneiden oder miteinander korrelieren. Jede Zelle zeigt die Schnittmenge eines Zeilen- und eines Spaltendimensionselements an.
 
 ![Matrix-Visualisierung](assets/matrix-overview.png)
 
@@ -54,7 +54,7 @@ Weitere Informationen zur Matrixvisualisierung finden Sie unter [Matrix-Übersic
 
    | Feld | Funktion |
    |---------|----------|
-   | [!UICONTROL **Matrixtyp**] | Ob die Matrix-Visualisierung Überschneidungsanzahl oder Korrelationsstärke zeigt. Einige Einstellungen sind nur für einen Typ verfügbar.<ul><li>[!UICONTROL **Überschneidungsanzahl**]: Jede Zelle zeigt an, wie stark sich das Zeilendimensionselement und das Spaltendimensionselement als Wert der ausgewählten Metrik überschneiden.</li><li>[!UICONTROL **Korrelationsstärke**]: Jede Zelle zeigt, wie eng sich die ausgewählte Metrik für das Zeilendimensionselement und das Spaltendimensionselement im Zeitverlauf zusammen entwickeln.</li></ul><p>Weitere Informationen finden Sie unter [Überschneidungsanzahl und Korrelationsstärke verstehen](#understand-overlap-count-and-correlation-strength).</p><!-- FOLLOW-UP: Placeholder. The field name, its options, its position in the build settings, and the default type are TBD. --> |
+   | [!UICONTROL **Matrixtyp**] | Ob die Matrix-Visualisierung Überschneidungsanzahl oder Korrelationsstärke zeigt. Einige Einstellungen sind nur für einen Typ verfügbar.<ul><li>[!UICONTROL **Überschneidungsanzahl**]: Jede Zelle zeigt an, wie stark sich das Zeilendimensionselement und das Spaltendimensionselement als Wert der ausgewählten Metrik überschneiden.</li><li>[!UICONTROL **Korrelationsstärke**]: Jede Zelle zeigt an, wie nah das Zeilendimensionselement und das Spaltendimensionselement im Zeitverlauf für die ausgewählte Metrik zusammen tendieren.</li></ul><p>Weitere Informationen finden Sie unter [Überschneidungsanzahl und Korrelationsstärke verstehen](#understand-overlap-count-and-correlation-strength).</p><!-- FOLLOW-UP: Placeholder. The field name, its options, its position in the build settings, and the default type are TBD. --> |
    | [!UICONTROL **Zeilendimension**] | Die Dimension, deren Elemente als Zeilen in der Matrix angezeigt werden. |
    | [!UICONTROL **Spaltendimension**] | Die Dimension, deren Elemente als Spalten in der Matrix angezeigt werden. <p>Wenn Sie dieselbe Dimension sowohl für die Zeilendimension als auch für die Spaltendimension auswählen, vergleicht die Matrixvisualisierung die Dimensionselemente miteinander. Wenn beispielsweise beide Dimensionen _Gerätetyp_ sind, zeigt jede Zelle die Überschneidung oder Korrelation zwischen zwei Gerätetypen an, z. B. _Mobiltelefon_ und _Tablet_. Die Werte über und unter der Diagonale spiegeln sich gegenseitig.</p> |
    | [!UICONTROL **Metrik**] | Die Metrik, die jede Zelle für die Kombination ihres Zeilen- und Spaltendimensionselements anzeigt.<ul><li>**Überschneidungsanzahl:** Die Metrik wird für die Personen, Sitzungen oder Ereignisse (je nach Container) berechnet, die sowohl das Zeilendimensionselement als auch das Spaltendimensionselement enthielten. Mit dem Personen- oder Sitzungs-Container umfasst dies alle Ereignisse aus diesen Personen oder Sitzungen, einschließlich Ereignisse mit anderen Dimensionselementen. Um die Personen oder Sitzungen selbst zu zählen, wählen Sie _Personen_ oder _Sitzungen_.</li><li>**Korrelationsstärke:** Die Metrik wird für jedes Dimensionselement im Zeitverlauf beobachtet.</li></ul><p>Weitere Informationen finden Sie unter [Überschneidungsanzahl und Korrelationsstärke verstehen](#understand-overlap-count-and-correlation-strength).</p> |
@@ -62,7 +62,7 @@ Weitere Informationen zur Matrixvisualisierung finden Sie unter [Matrix-Übersic
 
 1. (Optional) Wählen Sie aus, welche Dimensionselemente als Zeilen oder Spalten angezeigt werden. Standardmäßig zeigt die Matrix-Visualisierung die Dimensionselemente mit den höchsten Werten für die ausgewählte Metrik an. So zeigen Sie stattdessen bestimmte Dimensionselemente oder nur Dimensionselemente an, die einer Suche entsprechen:
 
-   1. Select das Symbol **Filter** ![Filter](/help/assets/icons/Filter.svg) neben den Feldern der [!UICONTROL **Zeilendimension**] oder der [!UICONTROL **Spaltendimension**]. Das Symbol wird angezeigt, nachdem Sie eine Dimension ausgewählt haben. Für Zeitdimensionen wie _Tag_ oder _Woche_ ist sie nicht verfügbar.
+   1. Select das Symbol **Filter** ![Filter](/help/assets/icons/Filter.svg) neben dem Feld [!UICONTROL **Zeilendimension**] oder dem Feld [!UICONTROL **Spaltendimension**]. Das Symbol wird angezeigt, nachdem Sie eine Dimension ausgewählt haben. Für Zeitdimensionen wie _Tag_ oder _Woche_ ist sie nicht verfügbar.
 
    1. Geben Sie im Dialogfeld [!UICONTROL **Suchen**] ein Wort oder eine Phrase in [!UICONTROL **Wort oder Phrase suchen**] ein.
 
@@ -99,7 +99,7 @@ Weitere Informationen zur Matrixvisualisierung finden Sie unter [Matrix-Übersic
 >[!CONTEXTUALHELP]
 >id="cja_matrix_overlap_correlation"
 >title="Anzahl der Überschneidungen im Vergleich zur Korrelationsstärke"
->abstract="<p>**Überschneidungsanzahl** ist der Wert der ausgewählten Metrik für die Personen, Sitzungen oder Ereignisse (je nach Container), die sowohl das Zeilendimensionselement als auch das Spaltendimensionselement enthielten. Bei Personen und Sitzungen umfasst dies alle ihre Ereignisse, nicht nur die Ereignisse mit diesen beiden Dimensionselementen.</p><p>**Korrelationsstärke** ist eine lineare Korrelation von -1 bis +1, die angibt, wie eng sich die Metrik der beiden Dimensionselemente im Zeitverlauf miteinander bewegt. Ein Wert von +1 bedeutet, dass sie gemeinsam steigen und fallen, 0 bedeutet, dass es keine Beziehung gibt, und -1 bedeutet, dass sie sich in entgegengesetzte Richtungen bewegen. Die Korrelationsstärke wird getrennt von der Überschneidung berechnet, sodass Dimensionselemente mit geringer Überschneidung weiterhin eine starke Korrelation aufweisen können.</p>"
+>abstract="<p>**Überschneidungsanzahl** ist der Wert der ausgewählten Metrik für die Personen, Sitzungen oder Ereignisse (je nach Container), die sowohl das Zeilendimensionselement als auch das Spaltendimensionselement enthielten. Bei Personen und Sitzungen umfasst dies alle ihre Ereignisse, nicht nur die Ereignisse mit diesen beiden Dimensionselementen.</p><p>Die **Korrelationsstärke** ist eine lineare Korrelation, die von -1 bis +1 angibt, wie stark sich die beiden Dimensionselemente im Zeitverlauf für die Metrik gemeinsam bewegen. Ein Wert von +1 bedeutet, dass sie gemeinsam steigen und fallen, 0 bedeutet, dass es keine Beziehung gibt, und -1 bedeutet, dass sie sich in entgegengesetzte Richtungen bewegen. Die Korrelationsstärke wird getrennt von der Überschneidung berechnet, sodass Dimensionselemente mit geringer Überschneidung weiterhin eine starke Korrelation aufweisen können.</p>"
 
 <!-- markdownlint-enable MD034 -->
 
@@ -107,7 +107,7 @@ Beim [Erstellen einer Matrixvisualisierung](#build-a-matrix-visualization) legen
 
 * [!UICONTROL **Überschneidungsanzahl**]: Zeigt an, wie viele Überschneidungen für jedes Zeilendimensionselement mit jedem Spaltendimensionselement innerhalb des ausgewählten Containers vorhanden sind. Jede Zelle zeigt den Wert der ausgewählten Metrik für die Personen, Sitzungen oder Ereignisse (je nach Container) an, die sowohl das Zeilendimensionselement als auch das Spaltendimensionselement enthielten. Mit dem Personen- oder Sitzungs-Container umfasst dies alle Ereignisse aus diesen Personen oder Sitzungen, einschließlich Ereignisse mit anderen Dimensionselementen. Um zu ändern, welche Personen, Sitzungen oder Ereignisse als Überschneidungen gelten, ändern Sie die Einstellung [!UICONTROL **Container**]. Weitere Informationen finden Sie unter [Erstellen einer Matrixvisualisierung](#build-a-matrix-visualization).
 
-* [!UICONTROL **Korrelationsstärke**]: Zeigt an, wie genau sich die ausgewählte Metrik für jedes Zeilendimensionselement und jedes Spaltendimensionselement über den Datumsbereich des Bedienfelds zusammenbewegt, als lineare Korrelation von -1 bis +1. Ein Wert von +1 bedeutet, dass die beiden Dimensionselemente immer ansteigen und zusammenfallen, 0 bedeutet, dass es keine Beziehung gibt, und -1 bedeutet, dass sie sich immer in entgegengesetzte Richtungen bewegen. Die Korrelationsstärke wird getrennt von der Überschneidung berechnet, sodass Dimensionselemente mit geringer Überschneidung weiterhin eine starke Korrelation aufweisen können. <!-- SME CHECK: Confirm that the linear correlation is Pearson. -->
+* [!UICONTROL **Korrelationsstärke**]: Zeigt an, wie genau sich jedes Zeilendimensionselement und jedes Spaltendimensionselement über den Datumsbereich des Bedienfelds für die ausgewählte Metrik gemeinsam bewegen, und zwar als lineare Korrelation von -1 bis +1. Ein Wert von +1 bedeutet, dass die beiden Dimensionselemente immer ansteigen und zusammenfallen, 0 bedeutet, dass es keine Beziehung gibt, und -1 bedeutet, dass sie sich immer in entgegengesetzte Richtungen bewegen. Die Korrelationsstärke wird getrennt von der Überschneidung berechnet, sodass Dimensionselemente mit geringer Überschneidung weiterhin eine starke Korrelation aufweisen können. <!-- SME CHECK: Confirm that the linear correlation is Pearson. -->
 
   Die Korrelation wird anhand der Zeitgranularität berechnet, die in der Einstellung [!UICONTROL **Korrelationsgranularität**] ausgewählt wird. Dies kann sich auf das Ergebnis auswirken. Beispielsweise schwanken Tagesdaten in der Regel stärker als monatliche Daten, sodass dieselben beiden Dimensionselemente eine schwächere Korrelation mit der Granularität von Tagen und eine stärkere Korrelation mit der Granularität von Monaten aufweisen können. Standardmäßig basiert die Granularität auf dem Datumsbereich des Bedienfelds. Daher kann eine Änderung des Datumsbereichs auch die Korrelationsstärke ändern. Um die Korrelation mit einer anderen Granularität anzuzeigen, ändern Sie die Einstellung [!UICONTROL **Korrelationsgranularität**]. Weitere Informationen finden Sie unter [Bearbeiten der Matrixeinstellungen](#edit-the-matrix-settings).
 
@@ -135,7 +135,7 @@ Nachdem Sie eine Matrix-Visualisierung erstellt haben, können Sie deren Einstel
 
 So bearbeiten Sie die Matrix-Einstellungen:
 
-1. Wählen Sie in einer Matrix-Visualisierung ![Bearbeiten](/help/assets/icons/Edit.svg) neben dem Untertitel oben in der Visualisierung aus. Der Untertitel fasst die aktuellen Einstellungen wie die Metrik und die Dimensionen zusammen.
+1. Wählen Sie in einer Matrixvisualisierung das Symbol **Bearbeiten** ![Bearbeiten](/help/assets/icons/Edit.svg) neben dem Untertitel oben in der Visualisierung aus. Der Untertitel fasst die aktuellen Einstellungen wie die Metrik und die Dimensionen zusammen.
 
 1. Ändern Sie eine der Einstellungen, die unter [Erstellen einer Matrixvisualisierung](#build-a-matrix-visualization) beschrieben sind.
 
@@ -201,7 +201,7 @@ So erstellen Sie ein Segment:
 
 1. Select [!UICONTROL **Segment erstellen**].
 
-   Der Segment Builder wird angezeigt. Im Abschnitt [!UICONTROL **Definition**] wird die Segmentdefinition basierend auf dem Zeilendimensionselement und dem Spaltendimensionselement für die ausgewählte Zelle erstellt.
+   Segment Builder wird geöffnet. Im Abschnitt [!UICONTROL **Definition**] wird die Segmentdefinition basierend auf dem Zeilendimensionselement und dem Spaltendimensionselement für die ausgewählte Zelle erstellt.
 
 1. Geben Sie einen Titel für das Segment an und nehmen Sie bei Bedarf weitere Änderungen vor. Weitere Informationen zum Erstellen eines Segments finden Sie unter [Segment Builder](/help/components/segments/seg-builder.md).
 
