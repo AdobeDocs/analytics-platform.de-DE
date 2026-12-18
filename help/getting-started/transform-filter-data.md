@@ -3,11 +3,10 @@ title: Transformieren und Filtern von Daten für Customer Journey Analytics
 description: Vergleichen Sie die Optionen zum Transformieren und Filtern von Daten in Experience Platform und Customer Journey Analytics und erfahren Sie, welche Änderungen für historische Daten gelten.
 feature: Basics
 role: Admin
-hold: true
-source-git-commit: ca980188c272e8c84787f877e54855d9e827aa9e
+source-git-commit: acf1605d9a65fb7b9dde7cd890e3ebfb3acd6274
 workflow-type: tm+mt
-source-wordcount: '979'
-ht-degree: 10%
+source-wordcount: '1185'
+ht-degree: 9%
 ---
 # Daten transformieren und filtern
 
@@ -31,7 +30,7 @@ In der folgenden Tabelle sind die einzelnen Optionen in der Datenflussreihenfolg
 | # | Option | Funktion | Dabei wird | Typ | Gilt für |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Erkennung von Datenstrom-Bots](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/bot-detection) | Fügt jedem über die Edge Network erfassten Ereignis einen Bot-Wert hinzu. | Edge Network | Transform | Nur Weiterleitungsdaten |
-| 2 | [Dynamische Datenstromkonfigurationen](https://experienceleague.adobe.com/de/docs/experience-platform/datastreams/configure-dynamic-datastream) | Löscht Ereignisse oder leitet sie basierend auf Regeln an andere Datensätze oder Dienste weiter. | Edge Network | Filter | Nur Weiterleitungsdaten |
+| 2 | [Dynamische Datenstromkonfigurationen](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure-dynamic-datastream) | Löscht Ereignisse oder leitet sie basierend auf Regeln an andere Datensätze oder Dienste weiter. | Edge Network | Filter | Nur Weiterleitungsdaten |
 | 3 | [Datenvorbereitung](https://experienceleague.adobe.com/de/docs/experience-platform/data-prep/home) | Ordnet Feldwerte zu und wandelt sie um, bevor sie in einen Datensatz geschrieben werden. | Edge Network- oder Quell-Connectoren | Transform | Nur Weiterleitungsdaten |
 | 4 | [Daten-Distiller](https://experienceleague.adobe.com/de/docs/experience-platform/query/data-distiller/overview) | Verwendet SQL, um umgewandelte Daten in neue Datensätze zu schreiben. Erfordert das Data Distiller-Add-on. | Data Lake | Transform | Historische Daten und weiterführende Daten, die in einen neuen Datensatz geschrieben wurden |
 | 5 | [Filtern nach Verbindungen](/help/connections/create-connection.md#enable-row-filtering) (Beta) | Schließt Ereigniszeilen aus, die nicht Ihren Bedingungen entsprechen, bevor sie aufgenommen werden. | Verbindung | Filter | Nur Weiterleitungsdaten, sofern Adobe keine Aufstockung ausführt |
@@ -49,18 +48,26 @@ In der folgenden Tabelle sind die einzelnen Optionen in der Datenflussreihenfolg
 
 ## Festlegen, wann die einzelnen Transformations- und Filteroptionen verwendet werden sollen {#choose}
 
-Beachten Sie die folgenden Vorteile und Einschränkungen bei der Entscheidung, welche Optionen für die Datenumwandlung und -filterung verwendet werden sollen. Beginnen Sie nach Möglichkeit in der Datenansicht.
+Beachten Sie die folgenden Vorteile und Einschränkungen bei der Entscheidung, welche Optionen für die Datenumwandlung und -filterung verwendet werden sollen.
+
+>[!TIP]
+>
+>Optionen auf Datenansichtsebene sind am flexibelsten beim Transformieren und Filtern von Daten, da alle Einstellungen, die Sie in einer Datenansicht auswählen oder ändern, rückwirkend und nicht zerstörerisch sind. Mit anderen Worten: Änderungen an Ihrer Datenansicht ändern Ihre zugrunde liegenden Daten nicht dauerhaft.
+>
+>Jede Option hat jedoch ihre eigenen Vorteile und Einschränkungen.
 
 | Dabei wird | Verwenden Sie wenn | Vorteile | Einschränkungen |
 | --- | --- | --- | --- |
-| Datenansicht<ul><li>Abgeleitete Felder</li><li>Komponenteneinstellungen</li><li>Werte ein-/ausschließen</li><li>Datenansichtssegmente</li></ul> | Sie möchten, dass die Änderung für jeden Bericht gilt, der die Datenansicht verwendet, einschließlich historischer Daten. | <ul><li>Gilt für Verlaufs- und Go-Forward-Daten.</li><li>Sie können Optionen jederzeit ändern oder entfernen, ohne Daten erneut zu verarbeiten.</li></ul> | <ul><li>Nur Berichte, die die Datenansicht verwenden, sehen die Änderung.</li><li>Komplexe abgeleitete Felder können Berichte verlangsamen. Verschieben Sie in diesem Fall die Logik in die Datenvorbereitung oder einen Lookup-Datensatz. Eine Anleitung finden Sie unter [Richtlinien für abgeleitete Felder](/help/use-cases/data-views/derived-fields/guidelines.md).</li></ul> |
-| Verbindung<ul><li>In Verbindungen filtern</li><li>Einverständnisfilterung</li></ul> | Daten sollten nicht in Customer Journey Analytics gespeichert werden. | <ul><li>Verringert die Datenmenge, die in Customer Journey Analytics aufgenommen wird.</li><li>Hilft Ihnen bei der Erfüllung der Einverständnisanforderungen.</li></ul> | <ul><li>Ausgeschlossene Daten können nicht durch Entfernen des Filters wiederhergestellt werden.</li><li>Ein neuer Zeilenfilter gilt nur dann für Verlaufsdaten, wenn Adobe eine Aufstockung durchführt.</li></ul> |
-| Edge Network- oder Quell-Connectoren<ul><li>Erkennung von Datenstrom-Bots</li><li>Dynamische Datenstromkonfigurationen</li><li>Datenvorbereitung</li></ul> | Andere Experience Platform-Anwendungen müssen geändert werden. | Ändert Daten, bevor sie in einen Datensatz geschrieben werden, sodass jede Anwendung, die den Datensatz verwendet, das Ergebnis sieht. | <ul><li>Gilt nur für weiterführende Daten.</li><li>Die Konfiguration der Datenstrom-Bot-Erkennung und des dynamischen Datenstroms gelten nur für Daten, die über die Edge Network erfasst werden.</li></ul> |
-| Data Lake<ul><li>Data Distiller</li></ul> | Sie müssen historische Daten transformieren, bevor sie Customer Journey Analytics erreichen. | Transformiert historische und zukünftige Daten, ohne die vorhandenen Datensätze zu ändern. | <ul><li>schreibt die Ergebnisse in einen neuen Datensatz, den Sie Ihrer Verbindung hinzufügen müssen.</li><li>Wenn Ihre Verbindung auch den ursprünglichen Datensatz enthält, entfernen Sie ihn, damit Ereignisse nicht zweimal gezählt werden.</li><li>Erfordert das Data Distiller-Add-on.</li></ul> |
+| Datenansicht<ul><li>Abgeleitete Felder</li><li>Komponenteneinstellungen</li><li>Werte ein-/ausschließen</li><li>Datenansichtssegmente</li></ul> | Sie möchten, dass die Änderung für jeden Bericht gilt, der die Datenansicht verwendet, einschließlich historischer Daten. | <ul><li>Gilt für Verlaufs- und Go-Forward-Daten, ohne die vorhandenen Datensätze zu ändern.</li><li>Sie können Optionen jederzeit ändern oder entfernen, ohne Daten erneut zu verarbeiten.</li></ul> | <ul><li>Nur Berichte, die die Datenansicht verwenden, sehen die Änderung.</li><li>Komplexe abgeleitete Felder können Berichte verlangsamen. Verschieben Sie in diesem Fall die Logik in die Datenvorbereitung oder einen Lookup-Datensatz. Eine Anleitung finden Sie unter [Richtlinien für abgeleitete Felder](/help/use-cases/data-views/derived-fields/guidelines.md).</li></ul> |
+| Verbindung (Filtern)<ul><li>In Verbindungen filtern</li><li>Einverständnisfilterung</li></ul> | Daten sollten nicht in Customer Journey Analytics gespeichert werden. | <ul><li>Verringert die Datenmenge, die in Customer Journey Analytics aufgenommen wird.</li><li>Hilft Ihnen bei der Erfüllung der Einverständnisanforderungen.</li></ul> | <ul><li>Gilt nur für weiterführende Daten (ein neuer Zeilenfilter gilt nur für historische Daten, wenn Adobe eine Aufstockung durchführt).</li><li>Ausgeschlossene Daten können nicht durch Entfernen des Filters wiederhergestellt werden.</li></ul> |
+| Verbindung (Suchdaten)<ul><li>Lookup-Daten</li></ul> | Sie möchten Ihren Ereignissen Attribute aus einem separaten Datensatz hinzufügen, z. B. Produkt- oder Kampagnendetails. | <ul><li>Gilt für Verlaufs- und Go-Forward-Daten, ohne die Ereignis-Datensätze zu ändern.</li><li>Kann komplexe abgeleitete Felder ersetzen, die Berichte verlangsamen.</li></ul> | <ul><li>Erfordert ein Schlüsselfeld, das mit einem Feld im Ereignis-Datensatz übereinstimmt.</li><li>Lookup-Werte sind nicht zeitbasiert. Eine Änderung an einem Lookup-Datensatz gilt für alle historischen Daten.</li></ul> |
+| Edge Network- oder Quell-Connectoren<ul><li>Erkennung von Datenstrom-Bots</li><li>Dynamische Datenstromkonfigurationen</li><li>Datenvorbereitung</li></ul> | Sie möchten, dass andere Experience Platform-Programme die Änderung sehen. | Ändert Daten, bevor sie in einen Datensatz geschrieben werden, sodass jede Anwendung, die den Datensatz verwendet, die Änderung sieht. | <ul><li>Gilt nur für weiterführende Daten.</li><li>Die Konfiguration der Datenstrom-Bot-Erkennung und des dynamischen Datenstroms gelten nur für Daten, die über die Edge Network erfasst werden.</li></ul> |
+| Data Lake<ul><li>Data Distiller</li></ul> | Sie möchten historische Daten umwandeln, bevor sie Customer Journey Analytics erreichen. | Gilt für Verlaufs- und Go-Forward-Daten, ohne die vorhandenen Datensätze zu ändern. | <ul><li>schreibt die Ergebnisse in einen neuen Datensatz, den Sie Ihrer Verbindung hinzufügen müssen.</li><li>Wenn Ihre Verbindung auch den ursprünglichen Datensatz enthält, entfernen Sie ihn, damit Ereignisse nicht zweimal gezählt werden.</li><li>Erfordert das Data Distiller-Add-on.</li></ul> |
+| Workspace und APIs<ul><li>Segmente</li></ul> | Sie möchten, dass die Änderung nur für ein bestimmtes Bedienfeld, eine bestimmte Visualisierung oder eine bestimmte API-Anfrage gilt. | <ul><li>Gilt für historische und künftige Daten, ohne die vorhandenen Datensätze oder die Datenansicht zu ändern.</li><li>Wirkt sich nur auf die Berichte aus, auf die Sie sie anwenden.</li></ul> | <ul><li>Sie müssen das Segment auf jedes Bedienfeld, jede Visualisierung oder jede Anfrage an der gewünschten Stelle anwenden.</li><li>In anderen Berichten, die die Datenansicht verwenden, wird die Änderung nicht angezeigt.</li></ul> |
 
 {style="table-layout:auto"}
 
-<!-- SME CHECK: Confirm that keeping both the original dataset and the Data Distiller output dataset in a connection counts events twice. -->
+<!-- SME CHECK: Confirm that keeping both the original dataset and the Data Distiller output dataset in a connection counts events twice. Confirm that lookup values aren't time-based, so a change to a lookup record applies to all historical data. -->
 
 ## Beispiel: Bot-Traffic ausschließen {#bot-example}
 
