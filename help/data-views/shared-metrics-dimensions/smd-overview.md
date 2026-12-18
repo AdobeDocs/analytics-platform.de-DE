@@ -39,7 +39,7 @@ Freigegebene Dimensionen und Metriken ermöglichen zwar die Verwendung gemeinsam
 
 ## Berechtigungen
 
-* [Produktadministratoren](https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/access-control#product-administrator-role) benötigen außerdem die Berechtigungen **Datennutzungsrichtlinien verwalten** und **Datennutzungsrichtlinien anzeigen** für alle Sandboxes in [Experience Platform-Berechtigungen](https://experienceleague.adobe.com/en/docs/experience-platform/access-control/home#permissions).
+* [Produktadministratoren](https://experienceleague.adobe.com/de/docs/analytics-platform/using/technotes/access-control#product-administrator-role) benötigen außerdem die Berechtigungen **Datennutzungsrichtlinien verwalten** und **Datennutzungsrichtlinien anzeigen** für alle Sandboxes in [Experience Platform-Berechtigungen](https://experienceleague.adobe.com/de/docs/experience-platform/access-control/home#permissions).
 
 ## Workflow
 
