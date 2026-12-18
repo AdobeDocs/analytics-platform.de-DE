@@ -64,14 +64,14 @@ Beim Importieren von Daten in die Platform können folgende Tipps hilfreich sein
 
 ## Verknüpfen Sie die Personen-IDs miteinander
 
-Customer Journey Analytics erfordert eine gemeinsame Kennung, um einen [kombinierten Datensatz“ &#x200B;](/help/connections/combined-dataset.md).
+Customer Journey Analytics erfordert eine gemeinsame Kennung, um einen [kombinierten Datensatz](/help/connections/combined-dataset.md) zu generieren.
 
 * Wenn Ihre Datensätze bereits für jedes Ereignis in beiden Datensätzen eine gemeinsame Kennung aufweisen, können Sie diesen Schritt überspringen und eine Verbindung erstellen.
-* Wenn einer Ihrer Datensätze nur für einige Ereignisse eine gemeinsame Kennung hat, können Sie Daten mithilfe von [Zusammenfügung](/help/stitching/overview.md) für Schritte zusammenfügen, um die kanalübergreifende Analyse für diese beiden Datensätze zu aktivieren.
+* Wenn einer Ihrer Datensätze nur für einige Ereignisse eine gemeinsame Kennung hat, können Sie Daten mithilfe von [Zusammenfügungen](/help/stitching/overview.md) für Schritte zusammenfügen, um die kanalübergreifende Analyse für diese beiden Datensätze zu aktivieren.
 
 ## Erstellen einer Verbindung in Customer Journey Analytics
 
-[Erstellen einer Verbindung](/help/connections/create-connection.md) in Customer Journey Analytics.
+[Verbindung herstellen](/help/connections/create-connection.md) in Customer Journey Analytics.
 
 * Wenn CCA verwendet wird, steht Ihnen ein neuer verknüpfter Datensatz zur Verfügung. Verwenden Sie das neu erstellte Feld für die zugeordnete ID als die Personen-ID.
 * Andernfalls können Sie sowohl die ursprünglichen Web- als auch die Callcenter-Datensätze für die Verbindung auswählen.
@@ -91,11 +91,11 @@ Die folgenden Visualisierungen können verwendet werden, um Einblicke aus Ihrem 
 
 Diese Visualisierung hilft Ihnen zu verstehen, wie gut CCA Daten zusammenführt.
 
-1. Erstellen Sie zwei Segmente. Die in diesen beiden Segmenten verwendete Variable ist dieselbe oben erwähnte Variable, die die Datenquelle jedes Ereignisses widerspiegelt. Weitere [&#x200B; finden Sie unter &#x200B;](/help/components/segments/seg-create.md) erstellen .
+1. Erstellen Sie zwei Segmente. Die in diesen beiden Segmenten verwendete Variable ist dieselbe oben erwähnte Variable, die die Datenquelle jedes Ereignisses widerspiegelt. Weitere Informationen finden Sie unter [Segment erstellen](/help/components/segments/seg-create.md).
    * Personen-Container, bei dem die Datensatz-ID mit Ihren Web-Daten übereinstimmt
    * Personen-Container, bei dem die Datensatz-ID mit Ihren Callcenter-Daten übereinstimmt
 2. Ziehen Sie in Analysis Workspace eine [Venn](/help/analysis-workspace/visualizations/venn.md)-Visualisierung auf die Arbeitsbereich-Arbeitsfläche.
-3. Ziehen Sie die beiden neu erstellten Segmente in den Bereich **[!UICONTROL Segment hinzufügen]** und die Metrik „Personen“ in den Bereich **[!UICONTROL Metrik hinzufügen]**.
+3. Ziehen Sie die beiden neu erstellten Segmente in den Bereich **[!UICONTROL Segment hinzufügen]** und die Metrik Personen in den Bereich **[!UICONTROL Metrik hinzufügen]**.
 
 In der entsprechenden Venn-Visualisierung wird die Anzahl der Personen in Ihrem Datensatz angezeigt, die sowohl Web- als auch Callcenter-Daten enthalten. Je größer die Überschneidung, desto mehr Personen wurden erfolgreich zugeordnet. Die Bereiche, die sich nicht überschneiden, stellen Personen dar, die sich ausschließlich in einem der beiden Datensätze befinden.
 
