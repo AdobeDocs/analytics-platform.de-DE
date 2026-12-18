@@ -79,7 +79,7 @@ Wählen Sie [!UICONTROL **Überschneidungsanzahl**], wenn Sie die Matrixvisualis
 
 ### Korrelation
 
-Wählen Sie [!UICONTROL **Korrelationsstärke**], wenn Sie die Matrixvisualisierung erstellen, um Dimensionselemente zu finden, deren Trendlinien sich zusammen oder in entgegengesetzte Richtungen bewegen. Sie können mit der rechten Maustaste auf eine beliebige Zelle in der Visualisierung klicken, um die Trenddaten ](/help/analysis-workspace/visualizations/matrix/configure-matrix.md#view-trend-data) anzuzeigen.[
+Wählen Sie [!UICONTROL **Korrelationsstärke**], wenn Sie die Matrixvisualisierung erstellen, um Dimensionselemente zu finden, deren Trendlinien sich zusammen oder in entgegengesetzte Richtungen bewegen. Sie können mit der rechten Maustaste auf eine beliebige Zelle in der Visualisierung klicken, um die Trenddaten [&#128279;](/help/analysis-workspace/visualizations/matrix/configure-matrix.md#view-trend-data) anzuzeigen.
 
 | Erkenntnisse | Beispiele | Matrix-Konfiguration |
 |---------|----------|---------|
