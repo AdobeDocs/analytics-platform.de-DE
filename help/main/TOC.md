@@ -2,9 +2,9 @@
 user-guide-title: Handbuch zu Customer Journey Analytics
 user-guide-description: Hier erhalten Sie Informationen zu Adobe Customer Journey Analytics und Erläuterungen zur Nutzung von Analysis Workspace mit Daten aus Adobe Experience Platform.
 breadcrumb-title: Handbuch zu Customer Journey Analytics
-source-git-commit: 3199a70eee577f4e283208e2c5089c05fe20ed0d
+source-git-commit: acf1605d9a65fb7b9dde7cd890e3ebfb3acd6274
 workflow-type: tm+mt
-source-wordcount: '1528'
+source-wordcount: '1535'
 ht-degree: 88%
 ---
 
@@ -32,6 +32,7 @@ ht-degree: 88%
     + [Landingpage](../getting-started/landing.md)
     + [Häufig gestellte Fragen](../getting-started/cja-faq.md)
     + [Vergleichen mit BI-Lösungen](../getting-started/cja-vs-bi.md)
+    + [Daten transformieren und filtern](../getting-started/transform-filter-data.md)
     + {hide-from-toc}[Analytics-Produktvergleich](/help/getting-started/analytics-product-comparison.md)
   + Customer Journey Analytics B2B Edition {#cja-b2b}
     + [Überblick](/help/getting-started/cja-b2b-edition.md)
@@ -442,6 +443,7 @@ ht-degree: 88%
       + {hide-from-toc}[Spalten zuordnen](/help/components/exports/cja-data-feeds/df-column-mapping-prep.md)
       + {hide-from-toc}[Spalten zuordnen](/help/components/exports/cja-data-feeds/aa-cja-column-reference.md)
       + {hide-from-toc}[Daten-Feeds erstellen](/help/components/exports/cja-data-feeds/create-feed.md)
+      + {hide-from-toc}[Daten-Feeds verwalten](/help/components/exports/cja-data-feeds/df-manage-feeds.md)
       + {hide-from-toc}[Segmentierung in Daten-Feeds](/help/components/exports/cja-data-feeds/df-segmentation.md)
       + {hide-from-toc}[Datenumwandlungen anwenden](/help/components/exports/cja-data-feeds/df-data-transformations.md)
       + {hide-from-toc}[Komponenten von Unterereignissen](/help/components/exports/cja-data-feeds/df-sub-event.md)

@@ -30,10 +30,10 @@ topic_v2:
     internal-label: Reporting
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: ff8dd2ce69882beaf23249929b0a3803dbec3550
+source-git-commit: 2da1c7c78e46205bb143a287e7d24431deb76af7
 workflow-type: tm+mt
-source-wordcount: '632'
-ht-degree: 92%
+source-wordcount: '629'
+ht-degree: 90%
 ---
 # Verarbeitungsregeln, VISTA und Klassifizierungen im Vergleich zur Datenvorbereitung
 
@@ -43,7 +43,7 @@ Die [Datenvorbereitung](https://experienceleague.adobe.com/docs/experience-platf
 
 ## Weitere Umwandlung mithilfe der Datenvorbereitung {#data-prep}
 
-Daten, die erfasst und in Adobe Analytics gespeichert werden, können durch Verarbeitungsregeln oder VISTA-Regeln oder beide umgewandelt werden. Report Suites, die dann über den Analytics-Quell-Connector an Platform weitergeleitet werden, können jedoch mithilfe der Datenvorbereitung erneut umgewandelt werden. Dies kann aus verschiedenen Gründen sinnvoll sein:
+Daten, die erfasst und in Adobe Analytics gespeichert werden, können durch Verarbeitungsregeln oder VISTA-Regeln oder beide umgewandelt werden. Report Suites, die dann über den Analytics-Quell-Connector an Platform weitergeleitet werden, können jedoch mithilfe der Datenvorbereitung erneut umgewandelt werden. Dies kann für eine Reihe von Zwecken wünschenswert sein:
 
 * **Beheben von Schemaunterschieden zwischen Report Suites zur Verwendung in Customer Journey Analytics und/oder RTCDP**. Beispiel: Report Suite A definiert `eVar1` als „Suchbegriff“ und Report Suite B definiert `eVar2` als „Suchbegriff“. Sie können die Datenvorbereitung verwenden, um die beiden unterschiedlichen eVars einem gemeinsamen Feld zuzuordnen, das Daten aus beiden eVars enthält. Dies ermöglicht es, [Report Suites mit verschiedenen Schemata](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-usecases/combine-report-suites.html?lang=de) in einer [Customer Journey Analytics-Verbindung](/help/connections/overview.md) oder zur Verwendung in [Real-time Customer Data Platform](https://experienceleague.adobe.com/docs/platform-learn/tutorials/application-services/rtcdp/understanding-the-real-time-customer-data-platform.html?lang=de) zu kombinieren.
 * **Zuordnen von `eVars`-Feldern zu semantisch aussagekräftigen Namen**. `eVars` und `props` aus dem Analytics-Quell-Connector werden Feldern wie _\_ experience.analytics.customDimensions.eVars.eVar1_ zugeordnet. Die Datenvorbereitung kann für die Zuordnung von `eVar`- und `prop`-Feldern zu neuen Feldern verwendet werden, die aussagekräftigere Namen für Ihre Benutzenden haben oder Namen entsprechen, die aus anderen Datenquellen stammen. (Dies lässt sich auch auf andere Weise erreichen, z. B. durch Umbenennen der Felder in einer [Customer Journey Analytics-Datenansicht](/help/data-views/create-dataview.md).)
@@ -55,4 +55,4 @@ Die Datenvorbereitung hat in bestimmten Situationen Überscheidungen mit [Klassi
 
 Beispielsweise können Sie in einem durch Trennzeichen getrennten Feld mithilfe von Datenvorbereitung dieses Feld in mehrere einzelne Felder aufteilen, ohne Klassifizierungen zu verwenden. Im Allgemeinen bieten Klassifizierungen die Möglichkeit, einem Feld Metadaten hinzuzufügen, indem eine Suchdatei hochgeladen wird, die außerhalb des Streams eingehender Analytics-Ereignisse bereitgestellt wird.
 
-Sie können beispielsweise eine Klassifizierungsdatei hochladen, in der SKUs nach „Größe“, „Marke“, „Farbe“ usw. gruppiert sind. Ein weiterer Unterschied zwischen Klassifizierungen und der Datenvorbereitung besteht darin, dass Klassifizierungen für Daten gelten _sowohl historisch als auch in Zukunft_. Zuordnungen der Datenvorbereitung werden hingegen auf Daten angewendet, die _nach_ dem Zeitpunkt liegen, zu dem die Zuordnung erstellt wurde.
+Sie können beispielsweise eine Klassifizierungsdatei hochladen, in der SKUs nach „Größe“, „Marke“, „Farbe“ usw. gruppiert sind. Ein weiterer Unterschied zwischen Klassifizierungen und der Datenvorbereitung besteht darin, dass Klassifizierungen für Daten _sowohl in der Vergangenheit als auch in der Zukunft_ gelten. Zuordnungen der Datenvorbereitung werden hingegen auf Daten angewendet, die _nach_ dem Zeitpunkt liegen, zu dem die Zuordnung erstellt wurde.

@@ -33,13 +33,13 @@ ht-degree: 3%
 ---
 # Übersicht über freigegebene Metriken und Dimensionen
 
-Freigegebene Metriken und Dimensionen bieten einen zentralen Speicherort zum Verwalten von Dimensionen und Metriken, die in einer beliebigen Anzahl von Datenansichten verwendet werden können. Diese Komponenten sind besonders für Organisationen nützlich, die mehrere Datenansichten nutzen, insbesondere wenn diese Datenansichten gemeinsame Komponenteneinstellungen aufweisen. Änderungen an freigegebenen Metriken und Dimensionen werden sofort auf alle Datenansichten angewendet, für die sie freigegeben sind. Beim Bearbeiten einer einzelnen Datenansicht können Sie freigegebene Dimensionen und Metriken durch ein Symbol ![Freigegebene Komponente](/help/assets/icons/CCLibrary.svg) neben dem Komponentennamen identifizieren.
+Freigegebene Metriken und Dimensionen bieten einen zentralen Speicherort zum Verwalten von Dimensionen und Metriken, die in einer beliebigen Anzahl von Datenansichten verwendet werden können. Diese Komponenten sind besonders für Organisationen nützlich, die mehrere Datenansichten nutzen, insbesondere wenn diese Datenansichten gemeinsame Komponenteneinstellungen aufweisen. Änderungen an freigegebenen Metriken und Dimensionen werden sofort auf alle Datenansichten angewendet, für die sie freigegeben sind. Beim Bearbeiten einer einzelnen Datenansicht können Sie freigegebene Dimensionen und Metriken anhand eines ![Symbols für freigegebene Komponenten](/help/assets/icons/CCLibrary.svg) neben dem Komponentennamen identifizieren.
 
 Freigegebene Dimensionen und Metriken ermöglichen zwar die Verwendung gemeinsamer Komponenten in vielen Datenansichten, sie können jedoch nicht verbindungsübergreifend freigegeben werden.
 
 ## Berechtigungen
 
-* [Produktadministratoren](https://experienceleague.adobe.com/de/docs/analytics-platform/using/technotes/access-control#product-administrator-role) benötigen außerdem die **Verwalten von Datennutzungsrichtlinien** und **Anzeigen von Datennutzungsrichtlinien** Berechtigungen für alle Sandboxes in [Experience Platform-Berechtigungen](https://experienceleague.adobe.com/de/docs/experience-platform/access-control/home#permissions).
+* [Produktadministratoren](https://experienceleague.adobe.com/de/docs/analytics-platform/using/technotes/access-control#product-administrator-role) benötigen außerdem die Berechtigungen **Datennutzungsrichtlinien verwalten** und **Datennutzungsrichtlinien anzeigen** für alle Sandboxes in [Experience Platform-Berechtigungen](https://experienceleague.adobe.com/de/docs/experience-platform/access-control/home#permissions).
 
 ## Workflow
 
@@ -56,7 +56,7 @@ Die meisten Unternehmen verwenden den folgenden übergeordneten Workflow, um Dim
 Wenn Sie zu dieser Benutzeroberfläche navigieren, werden alle aktuellen Dimensionen und Metriken angezeigt, die für die Freigabe über mehrere Datenansichten hinweg verfügbar sind. Oben rechts befinden sich zwei Schaltflächen zum Hinzufügen von Komponenten zu dieser Benutzeroberfläche:
 
 * **[!UICONTROL Importieren]**: Öffnet ein modales Fenster, in dem Sie eine Datenansicht auswählen und anschließend Komponenten auswählen können, die für die Freigabe zur Verfügung gestellt werden sollen.
-* **[!UICONTROL Neu erstellen]**: Öffnet den [Freigegebenen Komponenten-Editor](shared-component-editor.md).
+* **[!UICONTROL Neu erstellen]**: Öffnet den [freigegebenen Komponenten-Editor](shared-component-editor.md).
 
 Direkt unter diesen beiden Schaltflächen sind vier Übersichtskarten zu sehen:
 
@@ -64,49 +64,49 @@ Direkt unter diesen beiden Schaltflächen sind vier Übersichtskarten zu sehen:
 
 * **Metriken**: Die Gesamtzahl der Metriken, die für die Freigabe in Datenansichten für diese Verbindung verfügbar sind. Jede Verbindung kann bis zu 10.000 freigegebene Metriken enthalten.
 * **Dimensionen**: Die Gesamtzahl der Dimensionen, die für die Freigabe in Datenansichten für diese Verbindung verfügbar sind. Jede Verbindung kann bis zu 10.000 gemeinsame Dimensionen enthalten.
-* **Zu überprüfende Komponenten duplizieren**: Beim Importieren von Komponenten über mehrere Datenansichten hinweg können einige Dimensionen oder Metriken dieselbe Komponenten-ID aufweisen. Die Zahl in dieser Übersichtskarte zeigt die Gesamtzahl der Komponenten an, die dieselbe Komponenten-ID, aber unterschiedliche Komponenteneinstellungen haben. Wenn Sie **[!UICONTROL Überprüfen]** auswählen, können Sie einen Filter einrichten, mit dem Sie die gewünschte Komponente auswählen können, die als Datenquelle für alle anderen Komponenten mit derselben ID dient.
-* **Komponenten können zusammengeführt werden**: Wenn eine Dimension oder Metrik dieselbe Komponenten-ID und dieselben Komponenteneinstellungen hat, sind sie effektiv identisch und können dedupliziert werden. Wenn Sie **[!UICONTROL Überprüfen]** auswählen, können Sie alle Komponenten mit derselben Komponenten-ID zu einer einzigen freigegebenen Dimension oder Metrik zusammenführen.
+* **Komponenten duplizieren, die überprüft werden sollen**: Beim Importieren von Komponenten über mehrere Datenansichten hinweg können einige Dimensionen oder Metriken dieselbe Komponenten-ID aufweisen. Die Zahl in dieser Übersichtskarte zeigt die Gesamtzahl der Komponenten an, die dieselbe Komponenten-ID, aber unterschiedliche Komponenteneinstellungen haben. Durch die Auswahl von **[!UICONTROL Überprüfen]** wird ein Filter aktiviert, mit dem Sie die gewünschte Komponente auswählen können, die als Datenquelle für alle anderen Komponenten mit derselben ID fungieren soll.
+* **Komponenten, die zusammengeführt werden können**: Wenn eine Dimension oder Metrik dieselbe Komponenten-ID und dieselben Komponenteneinstellungen hat, sind sie effektiv identisch und können dedupliziert werden. Durch die Auswahl von **[!UICONTROL Überprüfen]** können Sie alle Komponenten mit derselben Komponenten-ID zu einer einzigen freigegebenen Dimension oder Metrik zusammenführen.
 
 Alle freigegebenen Dimensionen und Metriken werden unter den vier Übersichtskarten angezeigt.
 
-![Vorschau für verfügbare Dimensionen und Metriken](assets/shared-metrics-dimensions.png)
+![Vorschau der verfügbaren Dimensionen und Metriken](assets/shared-metrics-dimensions.png)
 
-* **Filter**: Wählen Sie das Symbol ![Filter](../../assets/icons/Filter.svg) aus, um verfügbare Filter ein- oder auszublenden. Folgende Filter sind verfügbar:
+* **Filter**: Klicken Sie auf das Symbol ![Filter](../../assets/icons/Filter.svg), um die verfügbaren Filter ein- oder auszublenden. Select Folgende Filter sind verfügbar:
   * **[!UICONTROL Komponententyp]**: Nur Dimensionen oder nur Metriken anzeigen.
   * **[!UICONTROL Datensatz]**: Nur Komponenten anzeigen, bei denen der Datensatz in den Datenansichten enthalten ist, für die eine Komponente freigegeben ist.
   * **[!UICONTROL Datenansicht]**: Nur Komponenten anzeigen, die für diese Datenansicht freigegeben sind.
   * **[!UICONTROL Erstellt von]**: Nur Komponenten anzeigen, die von einem bestimmten Benutzer erstellt wurden.
   * **[!UICONTROL Duplikate]**: Nur Komponenten anzeigen, die dieselbe Komponenten-ID wie eine andere Komponente haben. Diese Filter sind identisch mit dem Überprüfen von Komponenten über die Übersichtskarten.
-* **Suche**: Verwenden Sie das Symbol ![Suchen](../../assets/icons/Search.svg), um nach einer Komponente anhand des Namens zu suchen.
-* **[!UICONTROL Verbindung]**: Ein Dropdown-Menü, das die [Verbindung“ &#x200B;](/help/connections/overview.md). Freigegebene Dimensionen und Metriken sind immer spezifisch für eine einzelne Verbindung.
-* **[!UICONTROL Tabelle anpassen]**: Wählen Sie das Symbol ![Tabelle anpassen](/help/assets/icons/ColumnSetting.svg) aus, um Spalten in der Tabelle ein- oder auszublenden. Verfügbare Optionen sind:
+* **Suchen**: Verwenden Sie das Symbol ![Suchen](../../assets/icons/Search.svg), um nach einer Komponente anhand des Namens zu suchen.
+* **[!UICONTROL Verbindung]**: Ein Dropdown-Menü, das die [Verbindung](/help/connections/overview.md) ändert. Freigegebene Dimensionen und Metriken sind immer spezifisch für eine einzelne Verbindung.
+* **[!UICONTROL Tabelle anpassen]**: Select verwendet das Symbol ![Tabelle anpassen](/help/assets/icons/ColumnSetting.svg), um Spalten in der Tabelle ein- oder auszublenden. Verfügbare Optionen sind:
   * **[!UICONTROL Feldname]**: Der Name der freigegebenen Dimension oder Metrik. Dieses Feld ist immer sichtbar.
   * **[!UICONTROL Typ]**: Gibt an, ob die Komponente eine Dimension oder eine Metrik ist. Dieses Feld ist immer sichtbar.
-  * **[!UICONTROL Datensatztyp]**: Der Typ des Datensatzes. Die meisten Datensätze sind Ereignis-Datensätze.
-  * **[!UICONTROL Für Datenansicht freigegeben]**: Alle Datenansichten, für die diese Komponente freigegeben ist. Dieses Feld ist immer sichtbar. Wählen Sie den Link aus, um ein modales Fenster zu öffnen, in dem alle Datenansichten aufgelistet werden, in denen diese Komponente verfügbar ist.
-  * **[!UICONTROL Datensätze]**: Alle Datensätze, die in jeder Datenansicht enthalten sind, für die diese Komponente freigegeben ist. Wählen Sie den Link aus, um ein modales Fenster zu öffnen, in dem alle Datensätze für die Komponente aufgelistet werden.
+  * **[!UICONTROL Datensatztyp]**: Der Datensatztyp. Die meisten Datensätze sind Ereignis-Datensätze.
+  * **[!UICONTROL In Datenansicht freigegeben]**: Alle Datenansichten, für die diese Komponente freigegeben ist. Dieses Feld ist immer sichtbar. Select enthält den Link zum Öffnen eines modalen Fensters, in dem alle Datenansichten aufgelistet sind, in denen diese Komponente verfügbar ist.
+  * **[!UICONTROL Datensätze]**: Alle Datensätze, die in jeder Datenansicht enthalten sind, für die diese Komponente freigegeben ist. Select enthält den Link zum Öffnen eines modalen Fensters, in dem alle Datensätze für die Komponente aufgelistet sind.
   * **[!UICONTROL Erstellt von]**: Der Name der Person, die die Komponente erstellt oder in die Oberfläche für freigegebene Metriken und Dimensionen importiert hat.
   * **[!UICONTROL Schematyp]**: Das Format, in dem Daten gespeichert werden. Beispiele sind `string`, `double` oder `boolean`.
-  * **[!UICONTROL Komponenten-]**: Die Komponenten-ID der Dimension oder Metrik. Alle Komponenten, die in dieser Benutzeroberfläche dieselbe Komponenten-ID aufweisen, müssen überprüft und dedupliziert werden.
+  * **[!UICONTROL Komponenten-ID]**: Die Komponenten-ID der Dimension oder Metrik. Alle Komponenten, die in dieser Benutzeroberfläche dieselbe Komponenten-ID aufweisen, müssen überprüft und dedupliziert werden.
   * **[!UICONTROL Schema]**: Der Schemapfad für die Dimension oder Metrik. Zum Beispiel `web.webPageDetails.URL`.
   * **[!UICONTROL Beschreibung]**: Die [Beschreibung](/help/data-views/component-settings/overview.md) der Komponente.
   * **[!UICONTROL Kontextkennzeichnungen]**: Die [Kontextkennzeichnungen](/help/data-views/component-settings/overview.md) für die Komponente.
-  * **[!UICONTROL Werte einschließen/ausschließen]**: Listet die Anzahl der Regeln auf, die unter &quot;[/ausschließen](/help/data-views/component-settings/include-exclude-values.md) angegeben sind.
-  * **[!UICONTROL Datennutzungsbezeichnungen]**: Die [Datennutzungsbezeichnungen](https://experienceleague.adobe.com/de/docs/experience-platform/data-governance/labels/overview) für das Schemafeld.
-  * **[!UICONTROL Veraltet]**: Gibt an, ob das veraltete Flag gesetzt ist.
-  * **[!UICONTROL Format]**: Das Format, in dem Werte angezeigt werden. Boolesche Werte werden in der Regel als `True | False`, Metriken als `Decimal` usw. angezeigt.
+  * **[!UICONTROL Werte einschließen/ausschließen]**: Listet die Anzahl der Regeln auf, wie unter [Werte einschließen/ausschließen](/help/data-views/component-settings/include-exclude-values.md) angegeben.
+  * **[!UICONTROL Datennutzungskennzeichnungen]**: Die [Datennutzungskennzeichnungen](https://experienceleague.adobe.com/de/docs/experience-platform/data-governance/labels/overview) für das Schemafeld.
+  * **[!UICONTROL Veraltet]**: Gibt an, ob die Markierung „Veraltet“ gesetzt ist.
+  * **[!UICONTROL Format]**: Das Format, in dem Werte angezeigt werden. Boolesche Werte werden normalerweise als `True | False`, Metriken als `Decimal` usw. angezeigt.
   * **[!UICONTROL Metrik-Deduplizierung]**: Die [Metrik-Deduplizierung](/help/data-views/component-settings/metric-deduplication.md) der Komponente.
-  * **[!UICONTROL Verhalten]**: Die Einstellungen [Verhalten](/help/data-views/component-settings/behavior.md) der Komponente.
-  * **[!UICONTROL Attribution]**: Die Einstellungen [Attribution](/help/data-views/component-settings/attribution.md) der Komponente.
-  * **[!UICONTROL Option „Kein Wert]**: Die [Optionen für keinen Wert](/help/data-views/component-settings/no-value-options.md).
-  * **[!UICONTROL Wert-Bucketing]**: Die Einstellungen [Wert-Bucketing](/help/data-views/component-settings/value-bucketing.md) der Komponente.
-  * **[!UICONTROL Persistenz]**: Die Einstellungen [Persistenz](/help/data-views/component-settings/persistence.md) der Komponente.
-  * **[!UICONTROL Kleinbuchstaben]**: Gibt an, ob die Komponente basierend auf den Einstellungen (Verhalten[&#x200B; der Komponente &#x200B;](/help/data-views/component-settings/behavior.md) Kleinbuchstaben aktiviert ist.
-  * **[!UICONTROL Teilzeichenfolge]**: Die Einstellungen [Teilzeichenfolge](/help/data-views/component-settings/substring.md) der Komponente.
-  * **[!UICONTROL Zusammenfassungsdatengruppe]**: Die Einstellungen [Zusammenfassungsdatengruppe“ &#x200B;](/help/data-views/component-settings/summary-data-group.md) Komponente.
+  * **[!UICONTROL Verhalten]**: Die [Verhaltenseinstellungen](/help/data-views/component-settings/behavior.md) der Komponente.
+  * **[!UICONTROL Attribution]**: Die [Attribution](/help/data-views/component-settings/attribution.md)-Einstellungen der Komponente.
+  * **[!UICONTROL Option für keinen Wert]**: Die [Optionen für keinen Wert](/help/data-views/component-settings/no-value-options.md) der Komponente.
+  * **[!UICONTROL Wert-Bucketing]**: Die [Wert-Bucketing](/help/data-views/component-settings/value-bucketing.md)-Einstellungen der Komponente.
+  * **[!UICONTROL Persistenz]**: Die [Persistenz](/help/data-views/component-settings/persistence.md)-Einstellungen der Komponente.
+  * **[!UICONTROL Kleinbuchstaben]**: Gibt an, ob die Komponente basierend auf den [Verhaltenseinstellungen](/help/data-views/component-settings/behavior.md) der Komponente in Kleinbuchstaben aktiviert ist.
+  * **[!UICONTROL Teilzeichenfolge]**: Die Einstellungen der [Teilzeichenfolge](/help/data-views/component-settings/substring.md) der Komponente.
+  * **[!UICONTROL Zusammenfassungsdatengruppe]**: Die [Zusammenfassungsdatengruppe](/help/data-views/component-settings/summary-data-group.md)-Einstellungen der Komponente.
   * **[!UICONTROL Erstellungsdatum]**: Das Datum, an dem die Komponente erstellt oder importiert wurde.
   * **[!UICONTROL Zuletzt geändert]**: Wenn die Komponente nach ihrer Erstellung geändert wurde, das Datum der letzten Änderung.
-* **[!UICONTROL Vorgangsverlauf]**: Wenn Sie eine große Anzahl von Komponenten importieren oder freigeben, wird automatisch ein Vorgang erstellt. Wählen Sie das Symbol ![Verlauf](/help/assets/icons/History.svg) aus, um ein modales Fenster zu öffnen, das alle Instanzen des Imports von Dimensionen und Metriken aus einzelnen Datenansichten anzeigt. Wenn keine der Import- oder Freigabeaktionen groß genug ist, um einen Auftrag Trigger, wird diese Schaltfläche nicht angezeigt.
+* **[!UICONTROL Vorgangsverlauf]**: Wenn Sie eine große Anzahl von Komponenten importieren oder freigeben, wird automatisch ein Vorgang erstellt. Select das Symbol ![Verlauf](/help/assets/icons/History.svg) zum Öffnen eines modalen Fensters, das alle Instanzen des Imports von Dimensionen und Metriken aus einzelnen Datenansichten anzeigt. Wenn keine der Import- oder Freigabeaktionen groß genug ist, um einen Auftrag Trigger, wird diese Schaltfläche nicht angezeigt.
 
 ## Bearbeiten von Komponenten oder Freigeben von Komponenten für Datenansichten
 
@@ -114,8 +114,8 @@ Aktivieren Sie das Kontrollkästchen neben einer Komponente, um alle verfügbare
 
 ![Vorschau der verfügbaren Aktionen](assets/smd-actions.png)
 
-* ![Bleistiftsymbol](/help/assets/icons/Edit.svg) **[!UICONTROL Bearbeiten]**: Öffnen Sie die ausgewählten Dimensionen und Metriken im [freigegebenen Komponenten-Editor](shared-component-editor.md), mit dem Sie ihre [&#x200B; anpassen können](/help/data-views/component-settings/overview.md). Wenn Sie mehrere Komponenten zur Bearbeitung auswählen, werden sie alle im Komponenten-Editor geöffnet. Sie können im Komponenten-Editor Komponenten umschalten und auf sie klicken, um dasselbe Feld für mehrere Komponenten zu bearbeiten.
-* ![Freigabesymbol](/help/assets/icons/ShareAlt.svg) **[!UICONTROL Für Datenansicht(en) freigeben]**: Öffnet ein Fenster, das alle in der ausgewählten Verbindung verfügbaren Datenansichten anzeigt. Aktivieren Sie das Kontrollkästchen für jede Datenansicht, in der Sie diese Komponente verfügbar machen möchten, und klicken Sie dann auf **[!UICONTROL Freigeben]**.
-* ![Symbol „Freigabe aufheben](/help/assets/icons/SaveTo.svg) **[!UICONTROL Freigabe für Datenansicht(en) aufheben]**: Öffnet ein Fenster, das alle Datenansichten anzeigt, für die diese Komponente derzeit freigegeben ist. Aktivieren Sie das Kontrollkästchen für jede Datenansicht, aus der Sie die Verfügbarkeit dieser Komponente entfernen möchten, und klicken Sie dann auf **[!UICONTROL Freigabe aufheben]**.
-* ![Symbol „Duplizieren](/help/assets/icons/Copy.svg) **[!UICONTROL Duplizieren]**: Erstellt eine Kopie der ausgewählten Komponenten. Für duplizierte Komponenten wird eine neue Komponenten-ID generiert.
-* ![Löschsymbol](/help/assets/icons/Delete.svg) **[!UICONTROL Löschen]**: Entfernt die ausgewählten Komponenten aus der Benutzeroberfläche. Wenn die ausgewählten Komponenten für Datenansichten freigegeben sind, werden sie aufgehoben.
+* ![Bleistiftsymbol](/help/assets/icons/Edit.svg) **[!UICONTROL Bearbeiten]**: Öffnen Sie die ausgewählten Dimensionen und Metriken im [freigegebenen Komponenten-Editor](shared-component-editor.md), mit dem Sie die [Komponenteneinstellungen](/help/data-views/component-settings/overview.md) anpassen können. Wenn Sie mehrere Komponenten zur Bearbeitung auswählen, werden sie alle im Komponenten-Editor geöffnet. Sie können im Komponenten-Editor Komponenten umschalten und auf sie klicken, um dasselbe Feld für mehrere Komponenten zu bearbeiten.
+* ![Freigabesymbol](/help/assets/icons/ShareAlt.svg) **[!UICONTROL Für Datenansicht(en) freigeben]**: Öffnet ein Fenster, das alle in der ausgewählten Verbindung verfügbaren Datenansichten anzeigt. Aktivieren Sie in Select das Kontrollkästchen für jede Datenansicht, in der Sie diese Komponente verfügbar machen möchten, und wählen Sie dann **[!UICONTROL Freigeben]**.
+* ![Symbol zum Aufheben der Freigabe](/help/assets/icons/SaveTo.svg) **[!UICONTROL Freigabe für Datenansicht(en) aufheben]**: Öffnet ein Fenster, das alle Datenansichten anzeigt, für die diese Komponente derzeit freigegeben ist. Aktivieren Sie in Select das Kontrollkästchen für jede Datenansicht, deren Verfügbarkeit diese Komponente entfernt werden soll, und wählen Sie dann **[!UICONTROL Freigabe aufheben]** aus.
+* ![Symbol „Duplizieren“](/help/assets/icons/Copy.svg) **[!UICONTROL Duplizieren]**: Erstellt eine Kopie der ausgewählten Komponente(n). Für duplizierte Komponenten wird eine neue Komponenten-ID generiert.
+* ![Symbol „Löschen“](/help/assets/icons/Delete.svg) **[!UICONTROL Löschen]**: Entfernt die ausgewählten Komponenten aus der Benutzeroberfläche. Wenn die ausgewählten Komponenten für Datenansichten freigegeben sind, werden sie aufgehoben.

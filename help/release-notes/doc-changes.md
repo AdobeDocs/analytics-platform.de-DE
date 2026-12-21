@@ -55,9 +55,9 @@ topic_v2:
     internal-label: Administration
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: e182afd27c3541b9cf06170e75d63b6b3082c724
+source-git-commit: acf1605d9a65fb7b9dde7cd890e3ebfb3acd6274
 workflow-type: tm+mt
-source-wordcount: '7581'
+source-wordcount: '7634'
 ht-degree: 90%
 ---
 
@@ -70,6 +70,7 @@ Die folgenden Aktualisierungen wurden seit der ersten Erstellung der Customer Jo
 | Funktion | Beschreibung |
 |---|---|
 | **Dezember 2026** | |
+| Daten transformieren und filtern | Es wurden [Daten transformieren und filtern](/help/getting-started/transform-filter-data.md) hinzugefügt, die die Optionen zum Transformieren und Filtern von Daten in Experience Platform und Customer Journey Analytics vergleichen. Für jede Option wird in dem Artikel erläutert, wo sie im Datenfluss gilt, ob sie sich auf historische Daten und andere Experience Platform-Anwendungen auswirkt und welche Vorteile und Einschränkungen sie hat. |
 | Leitplanken für die Zuordnung von B2B-Personen zu Konten | Es wurden [Leitplanken](/help/technotes/guardrails.md) für berichtspflichtige Zeilen pro Konto und für die B2B-Person zum Kontozuordnungs-Lookback-Fenster und zur Wiederholungshäufigkeit hinzugefügt. Entfernte auch doppelte Zeilen und präzisierte die Namen der Datenansichts-Leitplanken. |
 | Leitplanken für Zeilen pro Verbindung pro Jahr | Die [Leitplanke für Zeilen pro Verbindung pro Jahr](/help/technotes/guardrails.md#data-transfer-limits) mit höheren Grenzwerten für einige Rechenzentren wurde aktualisiert. |
 | **November 2026** | |
@@ -301,7 +302,7 @@ Die folgenden Aktualisierungen wurden seit der ersten Erstellung der Customer Jo
 | Erstellen von Projekten | Es wurde ein neuer Artikel erstellt, in dem das [Erstellen von Projekten](/help/analysis-workspace/build-workspace-project/create-projects.md) in Analysis Workspace ausführlich erklärt wird. |
 | Sortieren der Komponenten in der linken Leiste | Es wurden Informationen zum Sortieren der Komponentenliste in der linken Leiste hinzugefügt.Siehe Abschnitt „Suchen, Filtern und Sortieren der Komponentenliste“ in [Komponentenübersicht](/help/components/overview.md). |
 | Löschen von Zeilen, die dynamische Dimensionen enthalten, aus einer Freiformtabelle | Informationen hinzugefügt, wie Sie mithilfe des Symbols „x“ schnell bestimmte Zeilen löschen können, die dynamische Dimensionen enthalten. Siehe den Abschnitt „Schnelles Ausschließen bestimmter Zeilen aus einer Tabelle“ in [Tabellen filtern und sortieren](/help/analysis-workspace/visualizations/freeform-table/filter-and-sort.md). |
-| Schaltfläche zum Hinzufügen einer Visualisierung in einem Panel | Es wurden Informationen zu einer neuen Schaltfläche am unteren Rand jedes Bedienfelds in Analysis Workspace hinzugefügt, mit der Sie schnell eine Visualisierung hinzufügen können. Siehe den Abschnitt „Hinzufügen von Visualisierungen zu einem Bedienfeld“ in [Überblick über Visualisierungen](/help/analysis-workspace/visualizations/freeform-analysis-visualizations.md). |
+| Schaltfläche zum Hinzufügen einer Visualisierung in einem Panel | Es wurden Informationen zu einer neuen Schaltfläche am unteren Rand jedes Panels in Analysis Workspace hinzugefügt, mit der Sie schnell eine Visualisierung hinzufügen können. Siehe den Abschnitt „Hinzufügen von Visualisierungen zu einem Panel“ in [Überblick über Visualisierungen](/help/analysis-workspace/visualizations/freeform-analysis-visualizations.md). |
 | Dokumentation zu intelligenten Untertiteln | Bereichern Sie mit der Zusammenfassung einer Linienvisualisierung in [natürlicher Sprache](/help/analysis-workspace/visualizations/intelligent-captions.md) das Storytelling für Benutzerinnen und Benutzer. |
 | Abgeleitete Felder | Es wurde eine Dokumentation für die Funktion [Abgeleitete Felder](../data-views/derived-fields/derived-fields.md) hinzugefügt. |
 | **April 2023** |  |
@@ -320,7 +321,7 @@ Die folgenden Aktualisierungen wurden seit der ersten Erstellung der Customer Jo
 | Vergleichen von Customer Journey Analytics mit BI-Lösungen | Neues Dokument über einen [Vergleich](../getting-started/cja-vs-bi.md) von Customer Journey Analytics mit typischen BI-Lösungen. |
 | Aktualisierung der Zielgruppen-Dokumentation | Neuer Abschnitt zu [Latenzüberlegungen](https://experienceleague.adobe.com/de/docs/analytics-platform/using/cja-components/audiences/publish#latency). |
 | Aktualisierung der Zielgruppen-Dokumentation | Nachdem Sie eine Zielgruppe erstellt haben, erstellt Adobe für Experience Platform ein [Streaming-Segment für jede neue Customer Journey Analytics-Zielgruppe](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-components/audiences/publish.html?lang=de#after-audience-created). |
-| Workspace-Kalender und Datumsbereiche | Inhalt aktualisiert, um relative Datumsbereiche, Aktualisierungen der Formelberechnung und Änderungen an der Kalenderbenutzeroberfläche zu beschreiben. Siehe [Über relative Bedienfelddatumsbereiche](/help/components/date-ranges/overview.md#custom-date-ranges). |
+| Workspace-Kalender und Datumsbereiche | Inhalt aktualisiert, um relative Datumsbereiche, Aktualisierungen der Formelberechnung und Änderungen an der Kalenderbenutzeroberfläche zu beschreiben. Siehe [Über relative Panel-Datumsbereiche](/help/components/date-ranges/overview.md#custom-date-ranges). |
 | Mobile Scorecards | Neuer Dokumentationsabschnitt, um zu beschreiben, wie Sie Vergleichsdatumsbereiche ein- und ausblenden. Siehe [Anzeigen von Vergleichsdatumsbereichen](/help/mobile-app/create-scorecard.md#show-comparison-dates) in Customer Journey Analytics. |
 | **Januar 2023** | |
 | Filtern und Sortieren von Tabellen | Inhalt (einschließlich des Hinzufügens von Verfahren und der Erläuterung der verfügbaren Optionen) im Artikel [Filtern und Sortieren von Tabellen](/help/analysis-workspace/visualizations/freeform-table/filter-and-sort.md) aktualisiert. Dieser Artikel wurde von „Paginierung, Filterung und Sortierung von Tabellen“ umbenannt. |
@@ -351,7 +352,7 @@ Die folgenden Aktualisierungen wurden seit der ersten Erstellung der Customer Jo
 | **September 2022** | |
 | September 2022 | Neuer Anwendungsfall zum [Migrieren von Google Analytics-Daten nach Customer Journey Analytics](/help/use-cases/third-party/ga/overview.md). |
 | September 2022 | Neues Thema zu [Kombinationsdiagrammen](/help/analysis-workspace/visualizations/combo-charts.md) in Workspace. |
-| September 2022 | Neues Thema zu [Experimentationsbereich](/help/analysis-workspace/c-panels/experimentation.md) in Workspace. |
+| September 2022 | Neues Thema zu [Experimentations-Panel](/help/analysis-workspace/c-panels/experimentation.md) in Workspace. |
 | **August 2022** | |
 | August 2022 | Adobe Experience Platform-Artikel zum Thema [Regionsübergreifende Unterstützung für den Analytics-Quell-Connector](https://experienceleague.adobe.com/docs/experience-platform/sources/ui-tutorials/create/adobe-applications/analytics.html?lang=de). |
 | August 2022 | Erheblich aktualisierter Artikel über die [Customer Journey Analytics-Zugriffskontrolle](/help/technotes/access-control.md). |
@@ -359,8 +360,8 @@ Die folgenden Aktualisierungen wurden seit der ersten Erstellung der Customer Jo
 | August 2022 | Neuer Artikel zum Thema [Vergleich der Terminologie für Analytics-Daten, die durch den Analytics-Quell-Connector übergeben werden](/help/getting-started/aa-vs-cja/terminology.md). |
 | August 2022 | Neue Dokumentation zu [Zielgruppenveröffentlichung im Echtzeit-Kundenprofil](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-components/audiences/audiences-overview.html?lang=de). |
 | **Juli 2022** | |
-| Juli 2022 | Dokumentation zum [Bedienfeld „Mit Medienwiedergabe verbrachte Zeit“](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-workspace/panels/media-playback-timespent/media-playback-time-spent.html?lang=de). |
-| Juli 2022 | Dokumentation zum [Bedienfeld „Gleichzeitige Medienbetrachter“](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-workspace/panels/media-concurrent-viewers.html?lang=de). |
+| Juli 2022 | Dokumentation zum [Panel „Mit Medienwiedergabe verbrachte Zeit“](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-workspace/panels/media-playback-timespent/media-playback-time-spent.html?lang=de). |
+| Juli 2022 | Dokumentation zum [Panel „Gleichzeitige Medienbetrachter“](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-workspace/panels/media-concurrent-viewers.html?lang=de). |
 | Juli 2022 | [Erste Sitzung](https://experienceleague.adobe.com/docs/analytics-platform/using/cja-dataviews/data-views-usecases.html?lang=de#new-repeat) mit der Reporting-Dokumentation. |
 | **Juni 2022** | |
 | Juni 2022 | Neuer Artikel zum Thema [AAID, ECID, AACUSTOMID und der Analytics-Quell-Connector](https://experienceleague.adobe.com/docs/analytics-platform/using/compare-aa-cja/cja-aa-comparison/aaid-ecid-adc.html?lang=de) |

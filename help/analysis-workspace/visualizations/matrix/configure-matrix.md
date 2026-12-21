@@ -21,7 +21,7 @@ role_v2:
 source-git-commit: f0d52263c41937e480bca0da7f5884c49c3fec11
 workflow-type: tm+mt
 source-wordcount: '2077'
-ht-degree: 8%
+ht-degree: 11%
 ---
 
 # Konfigurieren einer Matrix-Visualisierung
@@ -30,7 +30,7 @@ Die Matrix-Visualisierung ist ein Raster von Werten, das zeigt, wie Dimensionsel
 
 ![Matrix-Visualisierung](assets/matrix-overview.png)
 
-## Matrix-Übersicht
+## Matrixüberblick
 
 Weitere Informationen zur Matrixvisualisierung finden Sie unter [Matrix-Übersicht](/help/analysis-workspace/visualizations/matrix/matrix.md), einschließlich:
 
@@ -90,7 +90,7 @@ Weitere Informationen zur Matrixvisualisierung finden Sie unter [Matrix-Übersic
 
 1. Fahren Sie mit dem folgenden Abschnitt fort: [Überschneidungszählung und Korrelationsstärke verstehen](#understand-overlap-count-and-correlation-strength).
 
-## Überschneidungszählung und Korrelationsstärke verstehen
+## Anzahl der Überschneidungen und Korrelationsstärke
 
 <!-- FOLLOW-UP: This popover was written for the info icon on the overlap/correlation toggle, which was removed. Confirm where the info icon appears now (for example, next to the Matrix type field in the build settings). -->
 
@@ -99,7 +99,7 @@ Weitere Informationen zur Matrixvisualisierung finden Sie unter [Matrix-Übersic
 >[!CONTEXTUALHELP]
 >id="cja_matrix_overlap_correlation"
 >title="Anzahl der Überschneidungen im Vergleich zur Korrelationsstärke"
->abstract="<p>**Überschneidungsanzahl** ist der Wert der ausgewählten Metrik für die Personen, Sitzungen oder Ereignisse (je nach Container), die sowohl das Zeilendimensionselement als auch das Spaltendimensionselement enthielten. Bei Personen und Sitzungen umfasst dies alle ihre Ereignisse, nicht nur die Ereignisse mit diesen beiden Dimensionselementen.</p><p>Die **Korrelationsstärke** ist eine lineare Korrelation, die von -1 bis +1 angibt, wie stark sich die beiden Dimensionselemente im Zeitverlauf für die Metrik gemeinsam bewegen. Ein Wert von +1 bedeutet, dass sie gemeinsam steigen und fallen, 0 bedeutet, dass es keine Beziehung gibt, und -1 bedeutet, dass sie sich in entgegengesetzte Richtungen bewegen. Die Korrelationsstärke wird getrennt von der Überschneidung berechnet, sodass Dimensionselemente mit geringer Überschneidung weiterhin eine starke Korrelation aufweisen können.</p>"
+>abstract="<p>**Anzahl der Überschneidungen** ist der Wert der ausgewählten Metrik für die Personen, Sitzungen oder Ereignisse (je nach Container), die sowohl das Zeilendimensionselement als auch das Spaltendimensionselement aufwiesen. Bei Personen und Sitzungen umfasst dies alle ihre Ereignisse und nicht nur die Ereignisse mit diesen beiden Dimensionselementen.</p><p>Die **Korrelationsstärke** ist eine lineare Korrelation, die von -1 bis +1 angibt, wie stark sich die beiden Dimensionselemente im Zeitverlauf für die Metrik gemeinsam bewegen. Ein Wert von +1 bedeutet, dass sie gemeinsam steigen und fallen, 0 bedeutet, dass es keine Beziehung gibt, und -1 bedeutet, dass sie sich in entgegengesetzte Richtungen bewegen. Die Korrelationsstärke wird getrennt von der Überschneidung berechnet, sodass Dimensionselemente mit geringer Überschneidung weiterhin eine starke Korrelation aufweisen können.</p>"
 
 <!-- markdownlint-enable MD034 -->
 

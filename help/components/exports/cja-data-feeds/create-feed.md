@@ -26,9 +26,9 @@ topic_v2:
     internal-label: Implementation
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: 16e9418d605faa198af3eea3608ba907d23ae4cc
+source-git-commit: 4b9c0d74867a21ec8a77e007030b15b1325b0fcd
 workflow-type: tm+mt
-source-wordcount: '4344'
+source-wordcount: '4403'
 ht-degree: 14%
 ---
 # Erstellen eines Daten-Feeds
@@ -97,8 +97,8 @@ Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von
    | Feld | Funktion |
    |---------|----------|
    | [!UICONTROL **Name**] | Der Name des Datenfeeds. Namen müssen in der ausgewählten Datenansicht eindeutig sein und können bis zu 255 Zeichen lang sein. <!--[Learn more](/help/export/analytics-data-feed/df-faq.md#must-feed-names-be-unique)--> |
-   | [!UICONTROL **Tags**] | Wenden Sie beliebige Tags auf den Daten-Feed an, um die Kategorisierung zu erleichtern. <!--You can filter on tags as described in [Filter and search the list of data feeds](/help/export/analytics-data-feed/df-manage-feeds.md#filter-and-search-the-list-of-data-feeds) in [Manage data feeds](/help/export/analytics-data-feed/df-manage-feeds.md).--> |
-   | [!UICONTROL **Beschreibung**] | Geben Sie eine Beschreibung für den Daten-Feed ein (bis zu 500 Zeichen). Die von Ihnen hinzugefügte Beschreibung ist beim Bearbeiten des Daten-Feeds sichtbar. |
+   | [!UICONTROL **Tags**] | Wenden Sie beliebige Tags auf den Daten-Feed an, um die Kategorisierung zu erleichtern. Sie können Tags auch später hinzufügen, wie unter [Taggen eines Daten-Feeds](/help/components/exports/cja-data-feeds/df-manage-feeds.md#tag-a-data-feed) beschrieben. |
+   | [!UICONTROL **Beschreibung**] | Geben Sie eine Beschreibung für den Daten-Feed ein (bis zu 500 Zeichen). Die hinzugefügte Beschreibung ist sichtbar, wenn Sie [die Daten-Feed-Details anzeigen](/help/components/exports/cja-data-feeds/df-manage-feeds.md#view-data-feed-details) oder [den Daten-Feed bearbeiten](/help/components/exports/cja-data-feeds/df-manage-feeds.md#edit-a-data-feed). |
    | [!UICONTROL **Datenansicht**] | Select : Die Datenansicht, die die zu exportierenden Daten enthält.<p>Beachten Sie bei der Auswahl einer Datenansicht Folgendes:</p> <ul><li>Wenn mehrere Daten-Feeds für dieselbe Datenansicht erstellt werden, muss jeder Daten-Feed unterschiedliche Spaltendefinitionen haben.</li><li>Die Liste der verfügbaren Spalten hängt vom Anmeldeunternehmen ab, zu dem die ausgewählte Datenansicht gehört. Wenn Sie die Datenansicht ändern, kann sich die Liste der verfügbaren Spalten ändern. </li></ul> |
 
 1. Wählen Sie [!UICONTROL **Weiter**] aus.
@@ -230,6 +230,8 @@ Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von
    | [!UICONTROL **Manifest aktivieren**] | Wählen Sie aus, ob bei jeder Daten-Feed-Bereitstellung eine Manifestdatei enthalten sein soll. Die Manifestdatei enthält Informationen für jede Datei, die im Daten-Feed enthalten ist. |
 
 1. Wählen Sie **[!UICONTROL Speichern]** aus.
+
+   Der Daten-Feed wird der Registerkarte [!UICONTROL Daten-Feeds] der Seite [!UICONTROL Exporte] hinzugefügt. Informationen zum Bearbeiten, Beenden, Anhalten, Aktivieren, Markieren und Archivieren von Daten-Feeds sowie zum Anzeigen des Auftragsverlaufs finden Sie unter [Verwalten von Daten-Feeds](/help/components/exports/cja-data-feeds/df-manage-feeds.md).
 
 ## Erläuterung des Verarbeitungsfensters {#data-feed-processing-window}
 

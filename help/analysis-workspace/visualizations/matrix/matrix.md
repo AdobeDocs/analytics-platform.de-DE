@@ -21,17 +21,17 @@ role_v2:
 source-git-commit: f0d52263c41937e480bca0da7f5884c49c3fec11
 workflow-type: tm+mt
 source-wordcount: '1816'
-ht-degree: 1%
+ht-degree: 2%
 ---
 
-# Matrix-Übersicht {#matrix-overview}
+# Matrixüberblick {#matrix-overview}
 
 <!-- markdownlint-disable MD034 -->
 
 >[!CONTEXTUALHELP]
 >id="cja_matrix_button"
 >title="Matrix"
->abstract="Zeigt, wie sich Dimensionselemente aus zwei Dimensionen basierend auf einer von Ihnen ausgewählten Metrik überschneiden oder korrelieren."
+>abstract="Zeigt basierend auf einer von Ihnen ausgewählten Metrik die Überschneidung oder Korrelation von Dimensionselementen aus zwei Dimensionen an."
 
 <!-- markdownlint-enable MD034 -->
 
