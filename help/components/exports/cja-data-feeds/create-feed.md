@@ -45,7 +45,7 @@ Stellen Sie Adobe beim Erstellen eines Daten-Feeds Folgendes zur Verfügung:
 
 Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von Datenfeeds verstehen und sicherstellen, dass Sie alle Voraussetzungen erfüllen. Weitere Informationen finden Sie unter [Datenfeeds – Überblick](data-feed-overview.md).
 
->[!VIDEO](https://video.tv.adobe.com/v/3510442/?quality=12&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3510459/?captions=ger&quality=12&learn=on)
 
 ## Erstellen und Konfigurieren eines Daten-Feeds {#create-and-configure-data-feed}
 
