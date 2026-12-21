@@ -1,6 +1,6 @@
 ---
 title: Customer Journey Analytics - Produktvergleich
-description: Kundenattribute von Reporting- und Export-Tools für Journey Analytics wie Analysis Workspace, Report Builder, Full Table Export, Daten-Feeds, APIs und MCP vergleichen.
+description: Attribute von Reporting- und Export-Tools in Customer Journey Analytics vergleichen, z. B. Analysis Workspace, Report Builder, vollständiger Tabellenexport, Daten-Feeds, APIs und MCP.
 keywords: Clickstream;Daten-Feed;Datenfeed;Produktvergleich;Analysis Workspace;Report Builder;vollständiger Tabellenexport
 feature: Components
 hold: true
@@ -23,10 +23,10 @@ topic_v2:
     internal-label: Reporting
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: 15411e8ab3a6c728ee5788a7f8ded22dbc49c71e
+source-git-commit: 4b9c0d74867a21ec8a77e007030b15b1325b0fcd
 workflow-type: tm+mt
-source-wordcount: '399'
-ht-degree: 43%
+source-wordcount: '411'
+ht-degree: 42%
 ---
 
 # Analytics-Produktvergleich
@@ -43,13 +43,13 @@ Auf dieser Seite können Sie die Berichts- und Exportwerkzeuge von Customer Jour
 | **Wo die Bot-Filterung angewendet wird** <br> [Weitere Informationen](/help/data-views/create-dataview.md#segment-settings) | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht | Datenansicht |
 | **Begrenzung der sichtbaren Zeilen (vor der Paginierung)** | 400 | 50,000 | Je nach Stufe ein Limit von 3 Millionen, 30 Millionen, 150 Millionen oder 300 Millionen | Abhängig von Stufe | 50,000 | 50,000 | 50,000 | 50,000 |
 | **Mehrere Datenansichten** | Ja, ein Projekt kann Daten aus mehreren Datenansichten enthalten | Ja, ein Projekt kann Daten aus mehreren Datenansichten enthalten | Nein, ein Export kann nur Daten aus einer Datenansicht enthalten | Nein, ein Export kann nur Daten aus einer Datenansicht enthalten | Nein, jede Abfrage kann nur auf eine Datenansicht verweisen | Nein, jede Abfrage kann nur auf eine Datenansicht verweisen | Nein, jede Abfrage kann nur auf eine Datenansicht verweisen | Ja, wenn vom Benutzer dazu aufgefordert |
-| **Anzahl der Dimensionsspalten** | Bis zu 5 | ? | Bis zu 10 | Unbegrenzt | Bis zu 5 | ? | ? | ? |
-| **Anzahl der Metrikspalten** | ? | ? | Bis zu 10 | Unbegrenzt | ? | ? | ? | ? |
+| **Anzahl der Dimensionsspalten** | Bis zu 5 | ? | Bis zu 10 | Unbegrenzt, für [unterstützte Dimensionen](/help/components/exports/cja-data-feeds/df-components.md#unsupported-dimensions) | Bis zu 5 | ? | ? | ? |
+| **Anzahl der Metrikspalten** | ? | ? | Bis zu 10 | Unbegrenzt, für [unterstützte Metriken](/help/components/exports/cja-data-feeds/df-components.md#unsupported-metrics) | ? | ? | ? | ? |
 | **Segmentierung** <br> [Weitere Informationen](/help/components/segments/seg-overview.md) | Ja | Ja | Ja | Ja, mit [Einschränkungen](/help/components/exports/cja-data-feeds/df-segmentation.md) | Ja | Ja | Ja | Ja |
 | **Berechnete Metriken** <br> [Weitere Informationen](/help/components/calc-metrics/calc-metr-overview.md) | Ja | Ja | Ja, mit [Einschränkungen](/help/analysis-workspace/export/export-cloud.md#calculated-metric-functions-support) | Nein | Ja | Ja | Ja | Ja |
 | **Abgeleitete Felder** <br> [Weitere Informationen](/help/data-views/derived-fields/derived-fields.md) | Ja | Ja | Ja | Ja | Ja | Ja | Ja | Ja |
-| **Attribution** <br> [Weitere Informationen](/help/analysis-workspace/attribution/overview.md) | Ja | Begrenzt | Ja, mit [Einschränkungen](/help/analysis-workspace/export/export-cloud.md#attribution-behavior) | Nein | Ja | Ja | Ja | Ja |
-| **Geplanter Versand** | Ja | Ja | Ja | Ja | — | — | — | — |
+| **Attribution** <br> [Weitere Informationen](/help/analysis-workspace/attribution/overview.md) | Ja | Begrenzt | Ja, mit [Einschränkungen](/help/analysis-workspace/export/export-cloud.md#attribution-behavior) | Nein<p>Einstellungen für die Datenansichts-Persistenz werden angewendet.</p> | Ja | Ja | Ja | Ja |
+| **Geplanter Versand** | Ja | Ja | Ja | Ja | — | — | — | – |
 | **Versandziele** | E-Mail | E-Mail | Amazon S3, Azure RBAC, Azure SAS, GCP | Amazon S3, Azure RBAC, Azure SAS, GCP | — | — | — | — |
 
 {style="table-layout:auto"}

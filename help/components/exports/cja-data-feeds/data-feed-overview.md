@@ -26,9 +26,9 @@ topic_v2:
     internal-label: Implementation
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: bd396cb4909d131ed60c97e7101cf85946555e38
+source-git-commit: 4b9c0d74867a21ec8a77e007030b15b1325b0fcd
 workflow-type: tm+mt
-source-wordcount: '562'
+source-wordcount: '582'
 ht-degree: 1%
 ---
 # Übersicht über Daten-Feeds
@@ -37,7 +37,7 @@ ht-degree: 1%
 
 Daten-Feeds exportieren Rohdaten auf Ereignisebene von Customer Journey Analytics in ein Cloud-Ziel. Sie können diese Daten auf anderen Plattformen außerhalb von Adobe verwenden, z. B. in einem Data Warehouse.
 
-Daten-Feeds werden aus den Komponenten in einer Datenansicht erstellt. Jede Dimension und Metrik, die Sie einbeziehen, wird zu einer Spalte im Daten-Feed, und Einstellungen der Datenansicht wie Persistenz, abgeleitete Felder und Segmente werden auf die Daten angewendet. Die Dateien werden im [Parquet-Format](/help/components/exports/cja-data-feeds/df-parquet.md) ausgeliefert.
+Daten-Feeds werden aus den Komponenten in einer Datenansicht erstellt. Jede Dimension und Metrik, die Sie einbeziehen, wird zu einer Spalte im Daten-Feed, und Einstellungen der Datenansicht wie Persistenz, abgeleitete Felder und Segmente werden auf die Daten angewendet. Die Dateien werden im [Parquet-Format](/help/components/exports/cja-data-feeds/df-parquet.md) bereitgestellt.
 
 Sie können die folgenden Arten von Daten-Feeds erstellen:
 
@@ -55,7 +55,7 @@ Stellen Sie sicher, dass Sie alle folgenden Anforderungen erfüllen, bevor Sie D
 
 * Ihr Konto ist ein Customer Journey Analytics-Produktadministrator oder gehört zu einem Produktprofil mit der Berechtigung [!UICONTROL **Daten-Feeds**] (in der Kategorie [!UICONTROL **Datenansichts-Tools**]) für die Datenansicht, die Sie verwenden möchten. Weitere Informationen finden Sie unter [Zugriffssteuerung](/help/technotes/access-control.md). <!--Add a Data Feeds row to the Data View Tools permissions table in access-control.md.-->
 
-* Ein Cloud-Exportkonto und ein Speicherort sind für [!DNL Amazon S3], [!DNL Google Cloud Platform], [!DNL Azure RBAC] oder [!DNL Azure SAS] konfiguriert. Weitere Informationen finden Sie unter [Konfigurieren von Cloud](/help/components/exports/cloud-export-accounts.md)Exportkonten und [Konfigurieren von Cloud-Exportspeicherorten](/help/components/exports/cloud-export-locations.md).
+* Ein Cloud-Exportkonto und ein Speicherort sind für [!DNL Amazon S3], [!DNL Google Cloud Platform], [!DNL Azure RBAC] oder [!DNL Azure SAS] konfiguriert. Weitere Informationen finden Sie unter [Konfigurieren von Cloud-Exportkonten](/help/components/exports/cloud-export-accounts.md) und [Konfigurieren von Cloud-Exportspeicherorten](/help/components/exports/cloud-export-locations.md).
 
 >[!TIP]
 >
@@ -67,7 +67,7 @@ Stellen Sie sicher, dass Sie alle folgenden Anforderungen erfüllen, bevor Sie D
 
 ## Erste Schritte
 
-Verwenden Sie die folgenden Artikel, um Ihre Daten-Feeds zu planen, zu migrieren und zu erstellen.
+Verwenden Sie die folgenden Artikel, um Ihre Daten-Feeds zu planen, zu migrieren, zu erstellen und zu verwalten.
 
 ### Planen von Daten-Feeds
 
@@ -79,17 +79,19 @@ Verwenden Sie die folgenden Artikel, um Ihre Daten-Feeds zu planen, zu migrieren
 
 ### Migrieren von Adobe Analytics-Daten-Feeds
 
-1. [Vergleichen von Daten-Feeds in Customer Journey Analytics und Adobe Analytics](/help/components/exports/cja-data-feeds/df-comparison.md): Verstehen Sie Unterschiede bei Funktionen und Konzepten, wenn Sie zuvor Adobe Analytics-Daten-Feeds verwendet haben.
+1. [Daten-Feeds in Customer Journey Analytics und Adobe Analytics vergleichen](/help/components/exports/cja-data-feeds/df-comparison.md): Verstehen Sie Unterschiede bei Funktionen und Konzepten, wenn Sie zuvor Daten-Feeds von Adobe Analytics verwendet haben.
 
-1. [Vorbereiten der Zuordnung von Daten-Feed-Spalten](/help/components/exports/cja-data-feeds/df-column-mapping-prep.md): Verstehen Sie die Faktoren, die die Zuordnung von Adobe Analytics-Spalten zu Customer Journey Analytics beeinflussen.
+1. [Vorbereiten der Zuordnung von Daten-Feed-Spalten](/help/components/exports/cja-data-feeds/df-column-mapping-prep.md): Machen Sie sich mit den Faktoren vertraut, die die Zuordnung von Adobe Analytics-Spalten zu Customer Journey Analytics beeinflussen.
 
-1. [Zuordnen von Adobe Analytics-Daten-Feed-Spalten zu Customer Journey Analytics](/help/components/exports/cja-data-feeds/aa-cja-column-reference.md): Suchen Sie das Customer Journey Analytics-Äquivalent jeder Adobe Analytics-Spalte, die Sie beibehalten möchten.
+1. [Zuordnen der Daten-Feed-Spalten von Adobe Analytics zu Customer Journey Analytics](/help/components/exports/cja-data-feeds/aa-cja-column-reference.md): Suchen Sie nach der Customer Journey Analytics-Entsprechung jeder Adobe Analytics-Spalte, die Sie beibehalten möchten.
 
-### Erstellen und Konfigurieren von Daten-Feeds
+### Erstellen, Konfigurieren und Verwalten von Daten-Feeds
 
-* [Erstellen eines Daten-Feeds](/help/components/exports/cja-data-feeds/create-feed.md): Wählen Sie Komponenten aus, konfigurieren Sie den Zeitplan und richten Sie den Versand ein.
+* [Daten-Feed erstellen](/help/components/exports/cja-data-feeds/create-feed.md): Wählen Sie Komponenten, konfigurieren Sie den Zeitplan und richten Sie den Versand ein.
 
-* [Segmentierung in Daten-Feeds](/help/components/exports/cja-data-feeds/df-segmentation.md): Anwenden von Segmenten zum Filtern der Daten in einem Daten-Feed.
+* [Daten-Feeds verwalten](/help/components/exports/cja-data-feeds/df-manage-feeds.md): Daten-Feeds bearbeiten, stoppen, pausieren, aktivieren, taggen und archivieren. Zeigen Sie auch den Verlauf der Daten-Feed-Aufträge an.
+
+* [Segmentierung in Daten-Feeds](/help/components/exports/cja-data-feeds/df-segmentation.md): Wenden Sie Segmente an, um die Daten in einem Daten-Feed zu filtern.
 
 * [Datenumwandlungen anwenden](/help/components/exports/cja-data-feeds/df-data-transformations.md): Umwandeln von Daten mithilfe von Komponenteneinstellungen, abgeleiteten Feldern oder SQL.
 

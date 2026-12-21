@@ -26,9 +26,9 @@ topic_v2:
     internal-label: Implementation
   - id: d00e9f03-e50b-4162-b143-0c0817c937c2
     internal-label: Customer journeys
-source-git-commit: 16e9418d605faa198af3eea3608ba907d23ae4cc
+source-git-commit: 4b9c0d74867a21ec8a77e007030b15b1325b0fcd
 workflow-type: tm+mt
-source-wordcount: '4344'
+source-wordcount: '4403'
 ht-degree: 14%
 ---
 # Erstellen eines Daten-Feeds
@@ -45,7 +45,7 @@ Stellen Sie Adobe beim Erstellen eines Daten-Feeds Folgendes zur Verfügung:
 
 Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von Datenfeeds verstehen und sicherstellen, dass Sie alle Voraussetzungen erfüllen. Weitere Informationen finden Sie unter [Datenfeeds – Überblick](data-feed-overview.md).
 
->[!VIDEO](https://video.tv.adobe.com/v/3510459/?captions=ger&quality=12&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3510442/?quality=12&learn=on)
 
 ## Erstellen und Konfigurieren eines Daten-Feeds {#create-and-configure-data-feed}
 
@@ -97,8 +97,8 @@ Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von
    | Feld | Funktion |
    |---------|----------|
    | [!UICONTROL **Name**] | Der Name des Datenfeeds. Namen müssen in der ausgewählten Datenansicht eindeutig sein und können bis zu 255 Zeichen lang sein. <!--[Learn more](/help/export/analytics-data-feed/df-faq.md#must-feed-names-be-unique)--> |
-   | [!UICONTROL **Tags**] | Wenden Sie beliebige Tags auf den Daten-Feed an, um die Kategorisierung zu erleichtern. <!--You can filter on tags as described in [Filter and search the list of data feeds](/help/export/analytics-data-feed/df-manage-feeds.md#filter-and-search-the-list-of-data-feeds) in [Manage data feeds](/help/export/analytics-data-feed/df-manage-feeds.md).--> |
-   | [!UICONTROL **Beschreibung**] | Geben Sie eine Beschreibung für den Daten-Feed ein (bis zu 500 Zeichen). Die von Ihnen hinzugefügte Beschreibung ist beim Bearbeiten des Daten-Feeds sichtbar. |
+   | [!UICONTROL **Tags**] | Wenden Sie beliebige Tags auf den Daten-Feed an, um die Kategorisierung zu erleichtern. Sie können Tags auch später hinzufügen, wie unter [Taggen eines Daten-Feeds](/help/components/exports/cja-data-feeds/df-manage-feeds.md#tag-a-data-feed) beschrieben. |
+   | [!UICONTROL **Beschreibung**] | Geben Sie eine Beschreibung für den Daten-Feed ein (bis zu 500 Zeichen). Die hinzugefügte Beschreibung ist sichtbar, wenn Sie [die Daten-Feed-Details anzeigen](/help/components/exports/cja-data-feeds/df-manage-feeds.md#view-data-feed-details) oder [den Daten-Feed bearbeiten](/help/components/exports/cja-data-feeds/df-manage-feeds.md#edit-a-data-feed). |
    | [!UICONTROL **Datenansicht**] | Select : Die Datenansicht, die die zu exportierenden Daten enthält.<p>Beachten Sie bei der Auswahl einer Datenansicht Folgendes:</p> <ul><li>Wenn mehrere Daten-Feeds für dieselbe Datenansicht erstellt werden, muss jeder Daten-Feed unterschiedliche Spaltendefinitionen haben.</li><li>Die Liste der verfügbaren Spalten hängt vom Anmeldeunternehmen ab, zu dem die ausgewählte Datenansicht gehört. Wenn Sie die Datenansicht ändern, kann sich die Liste der verfügbaren Spalten ändern. </li></ul> |
 
 1. Wählen Sie [!UICONTROL **Weiter**] aus.
@@ -231,6 +231,8 @@ Bevor Sie einen Datenfeed erstellen, ist es wichtig, dass Sie die Grundlagen von
 
 1. Wählen Sie **[!UICONTROL Speichern]** aus.
 
+   Der Daten-Feed wird der Registerkarte [!UICONTROL Daten-Feeds] der Seite [!UICONTROL Exporte] hinzugefügt. Informationen zum Bearbeiten, Beenden, Anhalten, Aktivieren, Markieren und Archivieren von Daten-Feeds sowie zum Anzeigen des Auftragsverlaufs finden Sie unter [Verwalten von Daten-Feeds](/help/components/exports/cja-data-feeds/df-manage-feeds.md).
+
 ## Erläuterung des Verarbeitungsfensters {#data-feed-processing-window}
 
 Das **Verarbeitungsfenster** ist ein rollierender Zeitraum von 30 Tagen, der zum ausgewählten Häufigkeitsfenster (Stunde oder Tag) führt und dieses einschließt. Customer Journey Analytics verwendet die Daten im Verarbeitungsfenster, um jeden Daten-Feed-Versand zu verarbeiten. Das Verarbeitungsfenster beträgt immer 30 Tage und kann nicht geändert werden.
@@ -307,7 +309,7 @@ In diesem Fall wird die ursprüngliche Kampagne nur dann in der Daten-Feed-Ausga
 
 * Der Benutzer hat sich irgendwann im Verarbeitungsfenster **für die ursprüngliche Kampagne** qualifiziert.
 
-  Wenn sich der Benutzer vor 9 Tagen für die ursprüngliche Kampagne qualifiziert hat, wird die ursprüngliche Kampagne **&#x200B;**&#x200B;in den Daten-Feed aufgenommen. Wenn sich der Benutzer vor 45 Tagen qualifiziert hat, ist die ursprüngliche Kampagne **nicht enthalten**, da sie außerhalb des 30-tägigen Verarbeitungsfensters liegt.
+  Wenn sich der Benutzer vor 9 Tagen für die ursprüngliche Kampagne qualifiziert hat, wird die ursprüngliche Kampagne **** in den Daten-Feed aufgenommen. Wenn sich der Benutzer vor 45 Tagen qualifiziert hat, ist die ursprüngliche Kampagne **nicht enthalten**, da sie außerhalb des 30-tägigen Verarbeitungsfensters liegt.
 
 >[!ENDSHADEBOX]
 
